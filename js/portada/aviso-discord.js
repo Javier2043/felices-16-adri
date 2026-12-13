@@ -49,9 +49,16 @@
       return;
     }
 
-    const etiqueta = boton.getAttribute('aria-label')?.trim() || boton.textContent.trim()
+    const tarjeta = boton.closest('.track');
+    const cancion = tarjeta?.querySelector('h3')?.textContent.replace(/\s+/g, ' ').trim();
+    const contexto = cancion ? ' (' + cancion + ')' : '';
+    let etiqueta = boton.getAttribute('aria-label')?.trim() || boton.textContent.trim()
       || boton.getAttribute('title')?.trim() || boton.id || 'Botón';
-    avisar('boton_pulsado', crearIdAviso(), etiqueta.replace(/\s+/g, ' ').trim().slice(0, 100));
+    if (cancion && boton.matches('summary')) {
+      etiqueta = boton.parentElement.open ? 'Cerrar tarjeta' : 'Abrir tarjeta';
+    }
+    const nombreBoton = etiqueta.replace(/\s+/g, ' ').slice(0, 100 - contexto.length).trimEnd();
+    avisar('boton_pulsado', crearIdAviso(), nombreBoton + contexto);
   }
 
   document.addEventListener('click', event => {

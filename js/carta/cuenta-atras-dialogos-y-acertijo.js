@@ -118,6 +118,7 @@ q('#secret-form').addEventListener('submit', event => {
   event.preventDefault();
   if (current >= 0) return;
   riddleUnlocked = true;
+  document.dispatchEvent(new Event('adri-entry-riddle-solved'));
   q('#entry-riddle').close();
   locked.fill('');
   letterPreview.open = false;

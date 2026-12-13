@@ -43,5 +43,10 @@
   }
 
   document.addEventListener('adri-envelope-opened', () => avisar('sobre_abierto'));
+  document.addEventListener('adri-entry-riddle-solved', () => avisar('acertijo_resuelto'));
+  document.addEventListener('adri-letter-last-page', () => avisar('ultima_pagina'));
+  document.addEventListener('adri-constellation-completed', () => avisar('constelacion_completada'));
+  document.addEventListener('adri-final-surprise-opened', () => avisar('sorpresa_abierta'));
+  document.querySelector('.letter-playlist-link')?.addEventListener('click', () => avisar('enlace_playlist_pulsado'));
   avisar('visita', idDeVisita());
 })();

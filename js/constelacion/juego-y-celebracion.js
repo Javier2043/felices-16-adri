@@ -325,7 +325,19 @@ function partyError(){status.hidden=false;status.textContent='No se ha podido ab
 function makePartyAudio(){if(partyAudio){partyAudio.pause();partyAudio.removeAttribute('src');partyAudio.load();}const a=new Audio();partyAudio=a;a.preload='auto';window.adriSetLevel(a,0);a.src=partySource;a.addEventListener('loadedmetadata',()=>{if(a!==partyAudio)return;if(a.duration<=PARTY_START){partyError();a.pause();return;}if(partyFresh){a.currentTime=PARTY_START;partyFresh=false;}partyUI();});a.addEventListener('playing',()=>{if(a!==partyAudio||!partyActive)return;status.hidden=true;window.adriFade?.(a,1);partyUI();partyBurst();if(!partyRaf)partyFrame();});for(const ev of ['pause','timeupdate','seeked'])a.addEventListener(ev,()=>{if(a===partyAudio){partyUI();if(ev==='pause'&&!a.ended)partyUnlock();}});a.addEventListener('ended',()=>{if(a===partyAudio&&partyActive){a.currentTime=0;partyPlay();}});a.addEventListener('error',()=>{if(a===partyAudio&&partyActive){partyUnlock();partyError();}});return a;}
 function partyPlay(){if(document.hidden)return;partyLock();let a=partyAudio||makePartyAudio();if(partyFresh&&a.readyState>=1){a.currentTime=PARTY_START;partyFresh=false;}else if(a.ended){a.currentTime=0;}a.play().catch(err=>{if(err.name!=='AbortError'&&a===partyAudio&&partyActive){partyUnlock();partyError();}});}
 function partyStop(){clearTimeout(partyTimer);cancelAnimationFrame(partyRaf);partyRaf=0;partyActive=false;partyFresh=true;if(partyAudio){const a=partyAudio;window.adriFade(a,0).then(ok=>{if(ok&&!partyActive)a.pause();});}party.classList.remove('burst','party-playing');party.style.setProperty('--beat',0);updatePartyLyric(-1);partyLyricEl?.replaceChildren();party.hidden=true;surprise.hidden=!root.classList.contains('complete');root.classList.remove('party-mode');partyUnlock();}
-partyBtn.onclick=()=>{cinemaStart=performance.now();cinemaEnergy=0;partyActive=true;partyFresh=true;surprise.hidden=true;party.hidden=false;root.classList.add('party-mode');partyPlay();party.scrollIntoView({block:'center',behavior:'smooth'});};
+partyBtn.onclick = () => {
+  if (surprise.hidden) return;
+  cinemaStart = performance.now();
+  cinemaEnergy = 0;
+  partyActive = true;
+  partyFresh = true;
+  surprise.hidden = true;
+  party.hidden = false;
+  root.classList.add('party-mode');
+  document.dispatchEvent(new Event('adri-final-surprise-opened'));
+  partyPlay();
+  party.scrollIntoView({block: 'center', behavior: 'smooth'});
+};
 function silenceConstellationAudio(){clearTimeout(clipTimer);if(clip)clip.pause();if(partyAudio&&!partyAudio.paused){cancelAnimationFrame(partyRaf);partyRaf=0;party.classList.remove('party-playing');partyAudio.pause();}}
 window.addEventListener('pagehide',silenceConstellationAudio);
 partyControl.onclick=()=>{if(partyAudio&&!partyAudio.paused){const a=partyAudio;partyUnlock();window.adriFade(a,0).then(ok=>{if(ok&&a===partyAudio)a.pause();});}else partyPlay();};progress.oninput=()=>{const val=Number(progress.value);if(partyAudio&&Number.isFinite(partyAudio.duration))partyAudio.currentTime=val;updatePartyLyric(val);};fileInput.onchange=()=>{const f=fileInput.files[0];if(!f)return;if(partyURL)URL.revokeObjectURL(partyURL);partyURL=URL.createObjectURL(f);partySource=partyURL;partyFresh=true;makePartyAudio();partyPlay();};document.addEventListener('visibilitychange',()=>{if(document.hidden)silenceConstellationAudio();else if(partyActive&&partyAudio&&!partyAudio.paused&&!partyRaf)partyFrame();});
@@ -448,7 +460,29 @@ function success(){
   if (solved.size === questions.length) finish();
   else scrollPanelIntoView('center',40);
 }
-function finish(){stopClip();panel.hidden=true;root.classList.add('complete');$('cg-final').hidden=false;clearTimeout(partyTimer);surprise.hidden=false;party.hidden=true;saveProgress();const msg='Gracias por todos los recuerdos que compartimos. Ojalá todavía nos queden muchos más por crear. Te deseo un año lleno de alegría, nuevas aventuras y momentos especiales. Felices 16, Adri.';const d=$('cg-dedication');d.textContent='';let i=0;clearInterval(typing);typing=setInterval(()=>{d.textContent=msg.slice(0,++i);if(i>=msg.length)clearInterval(typing);},35);document.getElementById('cg-final').scrollIntoView({block:'start',behavior:'smooth'});}form.onsubmit=e=>{e.preventDefault();if(current<0||form.hidden)return;if(isCorrectAnswer(currentRiddle(),input.value))success();else{feedback.textContent='No es esa palabra. Prueba otra vez o utiliza una pista.';saveProgress();}};hintBtn.onclick=()=>revealHint();$('cg-start').onclick=()=>open(0);nextBtn.onclick=()=>{
+function finish() {
+  stopClip();
+  panel.hidden = true;
+  const newlyCompleted = !root.classList.contains('complete');
+  root.classList.add('complete');
+  $('cg-final').hidden = false;
+  clearTimeout(partyTimer);
+  surprise.hidden = false;
+  party.hidden = true;
+  saveProgress();
+  if (newlyCompleted) document.dispatchEvent(new Event('adri-constellation-completed'));
+  const msg = 'Gracias por todos los recuerdos que compartimos. Ojalá todavía nos queden muchos más por crear. Te deseo un año lleno de alegría, nuevas aventuras y momentos especiales. Felices 16, Adri.';
+  const d = $('cg-dedication');
+  d.textContent = '';
+  let i = 0;
+  clearInterval(typing);
+  typing = setInterval(() => {
+    d.textContent = msg.slice(0, ++i);
+    if (i >= msg.length) clearInterval(typing);
+  }, 35);
+  document.getElementById('cg-final').scrollIntoView({block: 'start', behavior: 'smooth'});
+}
+form.onsubmit=e=>{e.preventDefault();if(current<0||form.hidden)return;if(isCorrectAnswer(currentRiddle(),input.value))success();else{feedback.textContent='No es esa palabra. Prueba otra vez o utiliza una pista.';saveProgress();}};hintBtn.onclick=()=>revealHint();$('cg-start').onclick=()=>open(0);nextBtn.onclick=()=>{
   if(solved.size===questions.length)finish();
   else if(current===lastStar&&firstRiddleOfLastStarSolved&&!solved.has(lastStar))open(lastStar);
   else open(questions.findIndex((_,i)=>!solved.has(i)));

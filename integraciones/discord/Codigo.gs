@@ -9,19 +9,28 @@ function doPost(e) {
 
   var parametros = e && e.parameter ? e.parameter : {};
   var evento = parametros.evento;
-  if (evento !== 'visita' && evento !== 'sobre_abierto') {
+  var eventos = {
+    visita: { mensaje: '👀 Alguien entró en la web', clave: 'ULTIMA_VISITA' },
+    sobre_abierto: { mensaje: '💌 Alguien abrió el sobre', clave: 'ULTIMO_AVISO' },
+    acertijo_resuelto: { mensaje: '🔑 Alguien resolvió el acertijo de entrada', clave: 'ULTIMO_ACERTIJO' },
+    ultima_pagina: { mensaje: '📖 Alguien llegó a la última página de la carta', clave: 'ULTIMA_PAGINA' },
+    constelacion_completada: { mensaje: '⭐ Alguien completó la constelación', clave: 'ULTIMA_CONSTELACION' },
+    sorpresa_abierta: { mensaje: '🎁 Alguien abrió la sorpresa final', clave: 'ULTIMA_SORPRESA' },
+    enlace_playlist_pulsado: { mensaje: '🎵 Alguien pulsó el enlace a la lista de YouTube', clave: 'ULTIMO_ENLACE_PLAYLIST' }
+  };
+  if (!Object.prototype.hasOwnProperty.call(eventos, evento)) {
     return responder('Evento desconocido');
   }
+  var avisoConfigurado = eventos[evento];
 
   var propiedades = PropertiesService.getScriptProperties();
   var webhook = propiedades.getProperty('DISCORD_WEBHOOK_URL');
   if (!webhook) return responder('Falta configurar el webhook');
 
-  var esVisita = evento === 'visita';
   var aviso = parametros.aviso;
   if (aviso && !/^[a-f0-9]{24}$/.test(aviso)) return responder('Aviso invalido');
 
-  var clave = esVisita ? 'ULTIMA_VISITA' : 'ULTIMO_AVISO';
+  var clave = avisoConfigurado.clave;
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return responder('Espera unos segundos');
 
@@ -43,9 +52,7 @@ function doPost(e) {
     var hora = Utilities.formatDate(
       new Date(ahora), 'Europe/Madrid', 'dd/MM/yyyy HH:mm'
     );
-    var mensaje = esVisita
-      ? '\uD83D\uDC40 Alguien entr\u00F3 en la web'
-      : '\uD83D\uDC8C Alguien abri\u00F3 el sobre';
+    var mensaje = avisoConfigurado.mensaje;
     var confirmar = webhook.indexOf('?') >= 0 ? '&wait=true' : '?wait=true';
     UrlFetchApp.fetch(webhook + confirmar, {
       method: 'post',

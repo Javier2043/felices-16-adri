@@ -58,6 +58,7 @@
   nav.after(hint);
 
   let index = 0;
+  let lastPageReached = false;
   let turning = null;
   let gesture = null;
   let frame = 0;
@@ -394,6 +395,10 @@
     display(index);
     updateControls();
     dialog.dispatchEvent(new Event('adri-letter-view'));
+    if (dialog.open && !lastPageReached && !pages[pages.length - 1].hidden) {
+      lastPageReached = true;
+      document.dispatchEvent(new Event('adri-letter-last-page'));
+    }
   }
 
   function canTurn(destination) {
@@ -638,6 +643,7 @@
     images.forEach(image => image?.decode?.().catch(() => {}));
   });
   dialog.addEventListener('close', () => {
+    lastPageReached = false;
     if (zoomed) setZoom(false);
     settle(index);
   });

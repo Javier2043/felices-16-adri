@@ -6,10 +6,9 @@ const questions=[
   {q:'No se puede ver ni tocar, pero acompaña cada página de esta carta; a veces basta escuchar una sola nota para sentir más cerca a alguien. ¿Qué soy?',a:['musica','la musica','cancion','una cancion','la cancion'],h:'Suena de fondo en esta página y da vida a las nueve tarjetas de la carta.'},
   {q:'Intercambia dos piezas pulsándolas para ordenar el cielo del 1 al 9. Cuando estén ordenadas, se revelará la segunda letra.',a:[],h:'Lee las filas de izquierda a derecha, de arriba abajo.'},
   {q:'Coloca las palabras en orden para construir un deseo.',a:['que nunca te falten motivos para sonreir'],h:'Empieza por «Que».'},
-  // ==========================================================
-  // PON AQUÍ TU PREGUNTA (Estrella 4)
-  // ==========================================================
-  {q:'ESCRIBE AQUÍ TU PREGUNTA',a:['recta y bonita'],requiredWords:['recta','bonita'],h:'tu eres tonto? como no vas a saber lo que tienes?'},
+  {q:'¿Como tienes el Miembro viril?',a:['recta y bonita'],requiredWords:['recta','bonita'],h:'tu eres tonto? como no vas a saber como tienes la polla? Espabila tt.'},
+  {q:'Coloca las palabras en orden para construir un deseo.',a:['que nunca te falten motivos para sonreir'],h:'Empieza por «Que».'},
+  {q:'Intercambia dos piezas pulsándolas para ordenar el cielo del 1 al 9. Cuando estén ordenadas, se revelará la cuarta letra.',a:[],h:'Lee las filas de izquierda a derecha, de arriba abajo.'},
   {q:'No tengo precio, no se me puede envolver y no ocupo sitio en ningún armario. Me construyen las risas, la confianza y cada paseo sin rumbo. ¿Qué soy?',a:['amistad','la amistad','nuestra amistad'],h:'Es el vínculo entre dos personas que se quieren y se cuidan bien, y aparece en una de las canciones de la carta.'},
   {q:'No soy un objeto ni se puede envolver. Puedo nacer de una mirada o de un abrazo y acompañarte mucho tiempo. ¿Qué palabra me describe?',a:['recuerdo','recuerdos'],h:'Es también el nombre de esta constelación.'}
 ];

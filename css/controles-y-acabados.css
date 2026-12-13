@@ -26,16 +26,8 @@
   text-underline-offset: .2em;
   cursor: pointer;
 }
-#fusion-full-title {
-  box-sizing: border-box;
-  width: max-content;
-  max-width: min(32ch, calc(100vw - 32px));
-  padding: 10px 14px;
-  border: 1px solid #c6a575;
-  border-radius: 12px;
-  background: #fffaf1;
-  color: #752b42;
-  font: 600 1rem/1.4 Georgia, serif;
+#fusion-mini.expanded #fusion-mini-title {
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 .postscript-funds button[aria-pressed="true"] span { color: #822e46; }

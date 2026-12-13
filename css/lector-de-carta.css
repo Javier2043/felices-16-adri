@@ -381,14 +381,16 @@
 .phrase-return { border: 0; background: transparent; text-decoration: underline; font: inherit; }
 .letter-paragraph.ink-return { text-decoration: underline; text-decoration-color: #b67a62; text-underline-offset: .22em; }
 #fusion-mini .mini-fold { display: none; }
+#fusion-mini.expanded #fusion-mini-info { grid-column: 2/-1; }
+#fusion-mini.expanded .fusion-transport { grid-column: 1/-1; grid-row: 2; justify-content: space-evenly; }
+#fusion-mini.expanded .fusion-seek { grid-column: 1/-1; grid-row: 3; }
 @media (max-width:640px) {
   #fusion-mini { grid-template-columns: 44px minmax(0,1fr) auto 44px; }
   #fusion-mini .mini-fold { display: block; grid-column: 4; grid-row: 1; }
   #fusion-mini:not(.expanded) .fusion-seek,
   #fusion-mini:not(.expanded) #fusion-mini-time,
   #fusion-mini:not(.expanded) .fusion-button:not([data-action=play]) { display: none; }
-  #fusion-mini.expanded .fusion-transport { grid-column: 1/-1; grid-row: 2; justify-content: space-evenly; }
-  #fusion-mini.expanded .fusion-seek { grid-column: 1/-1; grid-row: 3; }
+  #fusion-mini.expanded #fusion-mini-info { grid-column: 2/4; }
 }
 
 @media (max-width: 759px) {

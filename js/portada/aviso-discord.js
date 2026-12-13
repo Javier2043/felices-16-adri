@@ -10,10 +10,28 @@
     });
   }
 
-  function avisar(evento) {
-    // This value is specific to one event and is reused only for its retry.
+  function crearIdAviso() {
     const bytes = crypto.getRandomValues(new Uint8Array(12));
-    const aviso = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+    return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  function idDeVisita() {
+    const clave = 'adri-aviso-visita';
+    const ahora = Date.now();
+    const id = crearIdAviso();
+    try {
+      const visita = JSON.parse(sessionStorage.getItem(clave));
+      if (visita && ahora >= visita.hora && ahora - visita.hora < 10000) {
+        return visita.id;
+      }
+      sessionStorage.setItem(clave, JSON.stringify({ id, hora: ahora }));
+    } catch {
+      // Si el navegador bloquea el almacenamiento, se puede enviar el aviso igualmente.
+    }
+    return id;
+  }
+
+  function avisar(evento, aviso = crearIdAviso()) {
     const body = new URLSearchParams({ evento, aviso });
     const reintentar = () => enviar(body).catch(error => {
       console.warn('No se pudo solicitar el aviso de Discord.', error);
@@ -25,5 +43,5 @@
   }
 
   document.addEventListener('adri-envelope-opened', () => avisar('sobre_abierto'));
-  avisar('visita');
+  avisar('visita', idDeVisita());
 })();

@@ -1,4 +1,18 @@
-(()=>{'use strict';const $=id=>document.getElementById(id),root=$('constellation'),sky=$('cg-sky'),panel=$('cg-panel'),form=$('cg-form'),input=$('cg-answer'),extra=$('cg-extra'),feedback=$('cg-feedback'),hintBtn=$('cg-hint'),hintText=$('cg-hint-text'),nextBtn=$('cg-next');const norm=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');const coords=[[160,234],[49,128],[72,24],[160,71],[248,24],[271,128]],letters=['G','R','A','C','I','A','S'],titles=['Un lenguaje sin palabras','El mensaje cifrado','Palabras en desorden','El cielo partido','Lo que nos une','La última luz'];const tracks=Array.from(document.querySelectorAll('#playlist .track'));const files={'66IRBm1bKJY':'assets/audio/canciones/se-de-ti.m4a','RDul2PPB2LE':'assets/audio/canciones/especial-bb.mp3','gavOTxXGUJw':'assets/audio/canciones/contigo.m4a','jqDEKHwpOJ0':'assets/audio/canciones/que-bonito-es-querer.mp3','XH9jnG1Ylwc':'assets/audio/canciones/el-principio-de-algo.m4a'};const questions=[{q:'No se puede ver ni tocar, pero acompaña cada página de esta carta; a veces basta escuchar una sola nota para sentir más cerca a alguien. ¿Qué soy?',a:['musica','la musica','cancion','una cancion','la cancion'],h:'Suena de fondo en esta página y da vida a las nueve tarjetas de la carta.'},{q:'Cada letra de DBMNB se ha desplazado un lugar hacia delante en el alfabeto (A → B). Descifra la palabra original.',a:['calma'],h:'D vuelve a ser C; utiliza el alfabeto sin Ñ.'},{q:'Coloca las palabras en orden para construir un deseo.',a:['que nunca te falten motivos para sonreir'],h:'Empieza por «Que».'},{q:'Intercambia dos piezas pulsándolas para ordenar el cielo del 1 al 9. Cuando estén ordenadas, se revelará la cuarta letra.',a:[],h:'Lee las filas de izquierda a derecha, de arriba abajo.'},{q:'No tengo precio, no se me puede envolver y no ocupo sitio en ningún armario. Me construyen las risas, la confianza y cada paseo sin rumbo. ¿Qué soy?',a:['amistad','la amistad','nuestra amistad'],h:'Es el vínculo entre dos personas que se quieren y se cuidan bien, y aparece en una de las canciones de la carta.'},{q:'No soy un objeto ni se puede envolver. Puedo nacer de una mirada o de un abrazo y acompañarte mucho tiempo. ¿Qué palabra me describe?',a:['recuerdo','recuerdos'],h:'Es también el nombre de esta constelación.'}];
+(()=>{'use strict';const $=id=>document.getElementById(id),root=$('constellation'),sky=$('cg-sky'),panel=$('cg-panel'),form=$('cg-form'),input=$('cg-answer'),extra=$('cg-extra'),feedback=$('cg-feedback'),hintBtn=$('cg-hint'),hintText=$('cg-hint-text'),nextBtn=$('cg-next');const norm=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');const coords=[[160,234],[49,128],[72,24],[160,71],[248,24],[271,128]],letters=['G','R','A','C','I','A','S'],titles=['Un lenguaje sin palabras','El mensaje cifrado','Palabras en desorden','El cielo partido','Lo que nos une','La última luz'];
+function hasWords(value,required){const words=value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];return required.every(w=>words.includes(w));}
+function isCorrectAnswer(riddle,value){return riddle.requiredWords?hasWords(value,riddle.requiredWords):riddle.a.some(a=>norm(a)===norm(value));}
+const tracks=Array.from(document.querySelectorAll('#playlist .track'));const files={'66IRBm1bKJY':'assets/audio/canciones/se-de-ti.m4a','RDul2PPB2LE':'assets/audio/canciones/especial-bb.mp3','gavOTxXGUJw':'assets/audio/canciones/contigo.m4a','jqDEKHwpOJ0':'assets/audio/canciones/que-bonito-es-querer.mp3','XH9jnG1Ylwc':'assets/audio/canciones/el-principio-de-algo.m4a'};
+const questions=[
+  {q:'No se puede ver ni tocar, pero acompaña cada página de esta carta; a veces basta escuchar una sola nota para sentir más cerca a alguien. ¿Qué soy?',a:['musica','la musica','cancion','una cancion','la cancion'],h:'Suena de fondo en esta página y da vida a las nueve tarjetas de la carta.'},
+  // ==========================================================
+  // PON AQUÍ TU PREGUNTA (Estrella 2)
+  // ==========================================================
+  {q:'ESCRIBE AQUÍ TU PREGUNTA',a:['recta y bonita'],requiredWords:['recta','bonita'],h:'tu eres tonto? como no vas a saber lo que tienes?'},
+  {q:'Coloca las palabras en orden para construir un deseo.',a:['que nunca te falten motivos para sonreir'],h:'Empieza por «Que».'},
+  {q:'Intercambia dos piezas pulsándolas para ordenar el cielo del 1 al 9. Cuando estén ordenadas, se revelará la cuarta letra.',a:[],h:'Lee las filas de izquierda a derecha, de arriba abajo.'},
+  {q:'No tengo precio, no se me puede envolver y no ocupo sitio en ningún armario. Me construyen las risas, la confianza y cada paseo sin rumbo. ¿Qué soy?',a:['amistad','la amistad','nuestra amistad'],h:'Es el vínculo entre dos personas que se quieren y se cuidan bien, y aparece en una de las canciones de la carta.'},
+  {q:'No soy un objeto ni se puede envolver. Puedo nacer de una mirada o de un abrazo y acompañarte mucho tiempo. ¿Qué palabra me describe?',a:['recuerdo','recuerdos'],h:'Es también el nombre de esta constelación.'}
+];
 
 const cursi = $('apartado-cursi');
 const cursiToggle = cursi?.querySelector('.cursi-toggle');
@@ -115,7 +129,7 @@ function currentRiddle(){
 }
 
 let hintsUsed = 0;
-const solutions = ['música', 'calma', 'Que nunca te falten motivos para sonreír',
+const solutions = ['música', 'recta y bonita', 'Que nunca te falten motivos para sonreír',
   '1 · 2 · 3 / 4 · 5 · 6 / 7 · 8 · 9', 'amistad', 'recuerdo'];
 
 function solution() {
@@ -166,7 +180,8 @@ function tailoredHint(level) {
   }
   const answer = norm(input.value);
   const riddle = currentRiddle();
-  if (riddle.a.some(a => norm(a) === answer)) return '¡Lo tienes! Pulsa «Comprobar».';
+  if (isCorrectAnswer(riddle, input.value)) return '¡Lo tienes! Pulsa «Comprobar».';
+  if (current === 1) return riddle.h;
   const guess = norm(input.value.trim().replace(/^(la|el|un|una|nuestra)\s+/i, ''));
   for (const candidate of new Set([target, ...riddle.a.filter(a => !a.includes(' '))])) {
     const hint = spellingHint(guess, candidate, level);
@@ -181,13 +196,6 @@ function tailoredHint(level) {
   const word = current === 0 && prefix('canción') > prefix(target) ? 'canción' : target;
   const n = prefix(word);
   if (n === word.length) return 'Ya has escrito «' + word + '». Prueba con esa palabra sola.';
-  if (current === 1) {
-    const cipher = 'DBMNB'[n];
-    const start = n ? 'Conserva «' + word.slice(0,n) + '». ' : '';
-    if (level === 1) return start + (answer === 'ecnoc' ? 'Has avanzado en el alfabeto. ' : '') + 'Busca la letra anterior a ' + cipher + ' para la posición ' + (n + 1) + '.';
-    if (level === 2) return start + 'En la posición ' + (n + 1) + ', ' + cipher + ' vuelve a ser ' + word[n].toUpperCase() + '.';
-    return 'Así empieza el mensaje: «' + word.slice(0, Math.min(n + 3, 5)) + '». Aplica el mismo cambio a las letras restantes.';
-  }
   if (level === 1) {
     if (target === 'amistad' && ['amigo','amiga','confianza','amor','carino'].includes(guess)) return 'Piensa en el nombre del vínculo entre dos amigos.';
     if (target === 'música' && ['nota','notas','melodia','sonido','voz'].includes(guess)) return '¿Qué forman esas notas o sonidos cuando los escuchas juntos?';
@@ -441,7 +449,7 @@ function success(){
   if (solved.size === questions.length) finish();
   else scrollPanelIntoView('center',40);
 }
-function finish(){stopClip();panel.hidden=true;root.classList.add('complete');$('cg-final').hidden=false;clearTimeout(partyTimer);surprise.hidden=false;party.hidden=true;saveProgress();const msg='Gracias por todos los recuerdos que compartimos. Ojalá todavía nos queden muchos más por crear. Te deseo un año lleno de alegría, nuevas aventuras y momentos especiales. Felices 16, Adri.';const d=$('cg-dedication');d.textContent='';let i=0;clearInterval(typing);typing=setInterval(()=>{d.textContent=msg.slice(0,++i);if(i>=msg.length)clearInterval(typing);},35);document.getElementById('cg-final').scrollIntoView({block:'start',behavior:'smooth'});}form.onsubmit=e=>{e.preventDefault();if(current<0||form.hidden)return;if(currentRiddle().a.some(a=>norm(a)===norm(input.value)))success();else{feedback.textContent='No es esa palabra. Prueba otra vez o utiliza una pista.';saveProgress();}};hintBtn.onclick=()=>revealHint();$('cg-start').onclick=()=>open(0);nextBtn.onclick=()=>{
+function finish(){stopClip();panel.hidden=true;root.classList.add('complete');$('cg-final').hidden=false;clearTimeout(partyTimer);surprise.hidden=false;party.hidden=true;saveProgress();const msg='Gracias por todos los recuerdos que compartimos. Ojalá todavía nos queden muchos más por crear. Te deseo un año lleno de alegría, nuevas aventuras y momentos especiales. Felices 16, Adri.';const d=$('cg-dedication');d.textContent='';let i=0;clearInterval(typing);typing=setInterval(()=>{d.textContent=msg.slice(0,++i);if(i>=msg.length)clearInterval(typing);},35);document.getElementById('cg-final').scrollIntoView({block:'start',behavior:'smooth'});}form.onsubmit=e=>{e.preventDefault();if(current<0||form.hidden)return;if(isCorrectAnswer(currentRiddle(),input.value))success();else{feedback.textContent='No es esa palabra. Prueba otra vez o utiliza una pista.';saveProgress();}};hintBtn.onclick=()=>revealHint();$('cg-start').onclick=()=>open(0);nextBtn.onclick=()=>{
   if(solved.size===questions.length)finish();
   else if(current===lastStar&&firstRiddleOfLastStarSolved&&!solved.has(lastStar))open(lastStar);
   else open(questions.findIndex((_,i)=>!solved.has(i)));

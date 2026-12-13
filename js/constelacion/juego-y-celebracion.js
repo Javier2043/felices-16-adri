@@ -7,7 +7,7 @@ const questions=[
   // ==========================================================
   // PON AQUÍ TU PREGUNTA (Estrella 2)
   // ==========================================================
-  {q:'ESCRIBE AQUÍ TU PREGUNTA',a:['recta y bonita'],requiredWords:['recta','bonita'],h:'tu eres tonto? como no vas a saber lo que tienes?'},
+  {q:'¿Como tienes el Miembro viril?',a:['recta y bonita'],requiredWords:['recta','bonita'],h:'tu eres tonto? como no vas a saber como tienes la polla? Espabila tt.'},
   {q:'Coloca las palabras en orden para construir un deseo.',a:['que nunca te falten motivos para sonreir'],h:'Empieza por «Que».'},
   {q:'Intercambia dos piezas pulsándolas para ordenar el cielo del 1 al 9. Cuando estén ordenadas, se revelará la cuarta letra.',a:[],h:'Lee las filas de izquierda a derecha, de arriba abajo.'},
   {q:'No tengo precio, no se me puede envolver y no ocupo sitio en ningún armario. Me construyen las risas, la confianza y cada paseo sin rumbo. ¿Qué soy?',a:['amistad','la amistad','nuestra amistad'],h:'Es el vínculo entre dos personas que se quieren y se cuidan bien, y aparece en una de las canciones de la carta.'},

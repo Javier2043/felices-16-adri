@@ -7,8 +7,6 @@ const questions=[
   {q:'Intercambia dos piezas pulsándolas para ordenar el cielo del 1 al 9. Cuando estén ordenadas, se revelará la segunda letra.',a:[],h:'Lee las filas de izquierda a derecha, de arriba abajo.'},
   {q:'Coloca las palabras en orden para construir un deseo.',a:['que nunca te falten motivos para sonreir'],h:'Empieza por «Que».'},
   {q:'¿Como tienes el Miembro viril?',a:['recta y bonita'],requiredWords:['recta','bonita'],h:'tu eres tonto? como no vas a saber como tienes la polla? Espabila tt.'},
-  {q:'Coloca las palabras en orden para construir un deseo.',a:['que nunca te falten motivos para sonreir'],h:'Empieza por «Que».'},
-  {q:'Intercambia dos piezas pulsándolas para ordenar el cielo del 1 al 9. Cuando estén ordenadas, se revelará la cuarta letra.',a:[],h:'Lee las filas de izquierda a derecha, de arriba abajo.'},
   {q:'No tengo precio, no se me puede envolver y no ocupo sitio en ningún armario. Me construyen las risas, la confianza y cada paseo sin rumbo. ¿Qué soy?',a:['amistad','la amistad','nuestra amistad'],h:'Es el vínculo entre dos personas que se quieren y se cuidan bien, y aparece en una de las canciones de la carta.'},
   {q:'No soy un objeto ni se puede envolver. Puedo nacer de una mirada o de un abrazo y acompañarte mucho tiempo. ¿Qué palabra me describe?',a:['recuerdo','recuerdos'],h:'Es también el nombre de esta constelación.'}
 ];
@@ -72,6 +70,7 @@ const drafts = {};
 function saveProgress() {
   if (current >= 0 && !panel.hidden && nextBtn.hidden) {
     drafts[current] = {
+      question: currentRiddle().q,
       answer: input.value, hintsUsed, hint: hintText.textContent,
       resultVisible: hintBtn.hidden, feedback: feedback.textContent,
       wordOrder: current === 2 ? [...wordOrder] : undefined,
@@ -399,7 +398,10 @@ function button(label,fn,cls=''){const b=document.createElement('button');b.type
   const riddleStep=firstRiddleOfLastStarSolved?'Adivinanza 2 de 2':'Adivinanza 1 de 2';
   $('cg-step').textContent=i===lastStar?starStep+' · '+riddleStep:starStep;
   $('cg-question-title').textContent=riddle.title||titles[i];$('cg-question').textContent=riddle.q;extra.replaceChildren();feedback.textContent='';input.value='';hintText.hidden=true;hintText.classList.remove('hint-pop','hint-shake');hintsUsed=0;hintBtn.textContent='Una pista';hintText.textContent='';nextBtn.textContent=solved.size===questions.length?'Revelar el último mensaje':'Continuar';nextBtn.hidden=true;form.hidden=false;hintBtn.hidden=false;render();syncKeyboard();if(solved.has(i)){form.hidden=true;hintBtn.hidden=true;feedback.textContent='Ya descubriste esta estrella: '+letters[i===lastStar?lastStar+1:i];nextBtn.hidden=false;saveProgress();if(!restoring)scrollPanelIntoView('center',40);return;}
-  const draft = drafts[i] || {};
+  const savedDraft = drafts[i];
+  // Las partidas antiguas tenían preguntas duplicadas en las dos últimas estrellas.
+  const matchesQuestion = savedDraft?.question === riddle.q || (!savedDraft?.question && i < 4);
+  const draft = matchesQuestion && savedDraft ? savedDraft : {};
   input.value = typeof draft.answer === 'string' ? draft.answer : '';
   feedback.textContent = draft.feedback || '';
   if (Number.isInteger(draft.hintsUsed) && draft.hintsUsed > 0 && draft.hintsUsed <= 3) {

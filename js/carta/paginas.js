@@ -113,12 +113,14 @@
       boxes: [{ page: 1, top: 37.45, height: 1.7, left: 35.0, width: 52.8 }, { page: 1, top: 39.25, height: 1.8, left: 10.5, width: 74.0 }]
     },
     'fragment-player-10-1': {
-      phrases: ['Y es que aunque adviertan al soldado, si está enamorado en guerra morirá.'],
-      boxes: [{ page: 1, top: 67.46, height: 1.96, left: 10.82, width: 71.81 }]
+      phrases: ['aunque adviertan al soldado, si está enamorado en guerra morirá.'],
+      bold: true,
+      boxes: [{ page: 1, top: 67.46, height: 1.96, left: 19.55, width: 63.17 }]
     },
     'fragment-player-10-2': {
-      phrases: ['Ya que eres experto en robarle latidos a mí corazón.'],
-      boxes: [{ page: 2, top: 30.29, height: 1.66, left: 22.15, width: 45.47 }]
+      phrases: ['que eres experto en robarle latidos a mí corazón.'],
+      bold: true,
+      boxes: [{ page: 2, top: 30.29, height: 1.66, left: 25.08, width: 42.54 }]
     },
     'fragment-player-8-1': {
       phrases: ['quiero pasar los días contigo, quiero casarme contigo, viajar el mundo contigo, poco más yo puedo pedir.'],
@@ -208,7 +210,7 @@
     for (const m of matches) {
       if (m.start < cursor) continue;
       if (m.start > cursor) target.append(document.createTextNode(texto.slice(cursor, m.start)));
-      const span = document.createElement('span');
+      const span = document.createElement(songFragments[m.id].bold ? 'strong' : 'span');
       span.className = 'letter-song-phrase';
       span.dataset.songPhrase = m.id;
       span.textContent = m.phrase;

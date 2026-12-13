@@ -114,12 +114,12 @@
       boxes: [{ page: 1, top: 37.45, height: 1.7, left: 35.0, width: 52.8 }, { page: 1, top: 39.25, height: 1.8, left: 10.5, width: 74.0 }]
     },
     'fragment-player-10-1': {
-      phrases: ['aunque adviertan al soldado, si está enamorado en guerra morirá.'],
+      phrases: ['Aunque adviertan al soldado, si está enamorado en guerra morirá.'],
       bold: true,
       boxes: [{ page: 1, top: 67.46, height: 1.96, left: 19.55, width: 63.17 }]
     },
     'fragment-player-10-2': {
-      phrases: ['que eres experto en robarle latidos a mí corazón.'],
+      phrases: ['Que eres experto en robarle latidos a mí corazón.'],
       bold: true,
       boxes: [{ page: 2, top: 30.29, height: 1.66, left: 25.08, width: 42.54 }]
     },

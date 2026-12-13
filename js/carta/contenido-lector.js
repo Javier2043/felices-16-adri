@@ -21,8 +21,8 @@ window.adriCartaContenido = [
       "texto": "Te quiero mucho, y por mucho que intente explicártelo, siento que nunca voy a encontrar las palabras suficientes. Ojalá pudieras verte con mis ojos aunque fuera un segundo, porque entenderías por qué eres tan especial para mí, y por qué entre todas las personas que existen, mi corazón sigue eligiéndote a ti, ya que, sé que en ti puedo encontrar, esa voz que me abriga si el tiempo va mal, todo es perfecto si estás. Conozco tu historia, tu amor, tu forma de ser, cuando te conocí supe que no te iba a olvidar, hay miles de millones y te sé reconocer.",
       "top": 28.65,
       "pistas": [
-        "fragment-player-1-1",
-        "fragment-player-7-1"
+        "fragment-player-7-1",
+        "fragment-player-1-1"
       ]
     },
     {
@@ -34,7 +34,7 @@ window.adriCartaContenido = [
       "top": 54.25
     },
     {
-      "texto": "No sabes lo que daría por verte, aunque solo fueran cinco minutos, por escucharte hablar, reírme contigo o simplemente tenerte cerca. A veces pienso que soy feliz con muy poquito, pero es porque ese poquito eres tú. Y es que aunque adviertan al soldado, si está enamorado en guerra morirá.",
+      "texto": "No sabes lo que daría por verte, aunque solo fueran cinco minutos, por escucharte hablar, reírme contigo o simplemente tenerte cerca. A veces pienso que soy feliz con muy poquito, pero es porque ese poquito eres tú. Aunque adviertan al soldado, si está enamorado en guerra morirá.",
       "top": 62.44, "pistas": ["fragment-player-10-1"]
     },
     {
@@ -58,7 +58,7 @@ window.adriCartaContenido = [
       ]
     },
     {
-      "texto": "No sé explicarte por qué, pero cuando pienso en alguien con quien compartir mis momentos más bonitos, siempre apareces tú, porque prefiero intentarlo mil veces contigo que intentarlo con mil personas. Y es que si estas navidades hubiera podido pedir algo, habría pedido un amor que no tuviera fecha de caducidad. Un amor bonito, sincero, de esos que duran toda la vida. Y aunque no sé lo que me deparará el futuro, si pudiera elegir con quién vivir ese amor, no tendría que pensárselo ni un segundo, porque te elegiría a ti. Ya que eres experto en robarle latidos a mí corazón.",
+      "texto": "No sé explicarte por qué, pero cuando pienso en alguien con quien compartir mis momentos más bonitos, siempre apareces tú, porque prefiero intentarlo mil veces contigo que intentarlo con mil personas. Y es que si estas navidades hubiera podido pedir algo, habría pedido un amor que no tuviera fecha de caducidad. Un amor bonito, sincero, de esos que duran toda la vida. Y aunque no sé lo que me deparará el futuro, si pudiera elegir con quién vivir ese amor, no tendría que pensárselo ni un segundo, porque te elegiría a ti. Que eres experto en robarle latidos a mí corazón.",
       "top": 20.64, "pistas": ["fragment-player-10-2"]
     },
     {
@@ -77,10 +77,10 @@ window.adriCartaContenido = [
       "texto": "Hay algo que me da muchísimo miedo, y es pensar que algún día nuestros caminos se separarán, que dejaremos de vernos y que llegará un momento en el que apenas sepamos nada el uno del otro. Me duele pensar que, con el paso del tiempo, conocerás a nuevas personas, vivirás nuevas experiencias y quizás los momentos que hemos compartido se queden en un bonito recuerdo. No sé por dónde empezar a olvidar a alguien, no sé cómo terminar de querer a alguien. Pero quiero que sepas que, aunque pasen años sin hablarnos, siempre vas a poder contar conmigo. Hoy en día me paro en frente del espejo, y sigo viendo tus ojos cada vez que miro a los míos, estaré aquí si necesitas que te quieran, cuando te fallen tus brazos recuerda que están los míos. Y si hay algo que me gustaría es poder seguir compartiendo momentos contigo, reírnos de cualquier tontería y disfrutar de aquellas pequeñas cosas que hacen que todo sea especial. Contigo bailaré aunque me tropiece, aunque se me pase el tiempo hasta no saber lo que digo, y si algún día necesitas desahogarte, conmigo llora si te apetece, cuenta tus estupideces. Adri, soy todo oídos. Y si algún día la vida nos separa y después de muchos años volvemos a encontrarnos, quiero que sepas que no me importaría volver a conocerte desde cero. Y si un día tienes ganas de hablar conmigo, por favor, nunca te escondas, la vida da vueltas y vueltas, y vueltas como una rotonda, confío en la suerte, el destino y que hay algo ahí arriba que tiene memoria. Volver a descubrir tu sonrisa, tus tonterías, tu forma de hablar y todas esas pequeñas cosas que hicieron que te convirtieras en alguien",
       "top": 53.59,
       "pistas": [
-        "fragment-player-2-2",
-        "fragment-player-2-3",
         "fragment-player-3-2",
-        "fragment-player-4-1"
+        "fragment-player-2-2",
+        "fragment-player-4-1",
+        "fragment-player-2-3"
       ]
     }
   ],

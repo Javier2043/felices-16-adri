@@ -46,3 +46,37 @@
 }
 .entry-guide-farewell { font-style: italic; }
 .entry-guide-paper form { margin-top: 1.1rem; }
+
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
+  html:has(#cover:not([hidden])) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body:has(#cover:not([hidden])) {
+    height: 100dvh;
+    overflow: clip;
+  }
+  main:has(> #cover:not([hidden])) { max-width: none; padding: 0; }
+  #cover:not([hidden]), #entry-guide[open] {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    max-width: none;
+    min-height: 0;
+    border-radius: 0;
+    margin: 0;
+    padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+  }
+  #cover .envelope { margin-block: clamp(6px, 3dvh, 24px); }
+  #entry-guide[open] { display: flex; }
+  .entry-guide-paper { width: 100%; margin: auto; }
+  .entry-guide-paper details { margin-block: 1rem; }
+  .entry-guide-paper summary { cursor: pointer; color: #752b42; font-weight: 600; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  #cover:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 20rem)); align-items: center; }
+  #cover .envelope { grid-column: 1; grid-row: 1 / span 6; }
+  #cover .cover-name, #cover .cover-date, #cover .countdown, #cover .birthday-greeting,
+  #cover .birthday-lock-notice, #cover .reveal-button { grid-column: 2; margin-block: 3px; }
+}

@@ -1,7 +1,48 @@
 /* constellation-style */
+.letter-extras {
+  --extras-gap: 8px;
+  --extras-width: min(174px, calc((100% - var(--extras-gap)) / 2));
+  display: grid;
+}
+
+.letter-extras > #apartado-cursi,
+.letter-extras > .letter-playlist-link {
+  grid-area: 1 / 1;
+}
+
 #apartado-cursi {
   margin: 0 auto 36px;
   text-align: center;
+}
+
+.letter-extras > #apartado-cursi {
+  width: 100%;
+}
+
+.letter-extras > #apartado-cursi > .cursi-toggle,
+.letter-extras > .letter-playlist-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--extras-width);
+  height: 48px;
+  margin: 0;
+  padding: 4px 6px;
+  gap: 5px;
+  font-size: .82rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.letter-extras > #apartado-cursi > .cursi-toggle {
+  transform: translateX(calc(-50% - var(--extras-gap) / 2));
+}
+
+.letter-extras > .letter-playlist-link {
+  align-self: start;
+  justify-self: center;
+  transform: translateX(calc(50% + var(--extras-gap) / 2));
 }
 
 #apartado-cursi > .cursi-toggle {

@@ -48,10 +48,11 @@
       (source.dataset.end === undefined || audio.currentTime < Number(source.dataset.end))) {
       audio.adriPlay().catch(() => showError(audio));
     } else {
-      if (audio) source.click();
       fragment = id;
       title.textContent = source.closest('.track').querySelector('h3').textContent.trim();
       const panel = document.getElementById(id);
+      const current = panel.querySelector('audio');
+      if (current && !current.adriPlaying()) source.click();
       if (!panel.querySelector('audio')) source.click();
       sourceObserver.disconnect();
       sourceObserver.observe(panel, { childList: true });

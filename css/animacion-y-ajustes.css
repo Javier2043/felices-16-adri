@@ -230,23 +230,23 @@ body.song-folding{overflow-anchor:none;}
 }
 
 #riddle-paragraph-marker[data-passage="felicitacion"] {
-  --passage-top: 25.3%;
-  --passage-height: 7.3%;
+  --passage-top: 19.9%;
+  --passage-height: 7.6%;
 }
 
 #riddle-paragraph-marker[data-passage="carino"] {
-  --passage-top: 33.6%;
-  --passage-height: 12.5%;
+  --passage-top: 28.1%;
+  --passage-height: 13.5%;
 }
 
 #riddle-paragraph-marker[data-passage="paseo"] {
-  --passage-top: 72.1%;
-  --passage-height: 14%;
+  --passage-top: 70.1%;
+  --passage-height: 15.2%;
 }
 
 #riddle-paragraph-marker[data-passage="abrazo"] {
-  --passage-top: 87.6%;
-  --passage-height: 4%;
+  --passage-top: 85.7%;
+  --passage-height: 5.5%;
 }
 
 #riddle-show-paragraph {

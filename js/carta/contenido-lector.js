@@ -34,19 +34,19 @@ window.adriCartaContenido = [
       "top": 54.25
     },
     {
-      "texto": "No sabes lo que daría por verte, aunque solo fueran cinco minutos, por escucharte hablar, reírme contigo o simplemente tenerte cerca. A veces pienso que soy feliz con muy poquito, pero es porque ese poquito eres tú.",
-      "top": 62.44
+      "texto": "No sabes lo que daría por verte, aunque solo fueran cinco minutos, por escucharte hablar, reírme contigo o simplemente tenerte cerca. A veces pienso que soy feliz con muy poquito, pero es porque ese poquito eres tú. Y es que aunque adviertan al soldado, si está enamorado en guerra morirá.",
+      "top": 62.44, "pistas": ["fragment-player-10-1"]
     },
     {
       "texto": "Sinceramente, no se me ocurre un plan mejor que pasar un día entero contigo. Quedar sin tener ninguna prisa, salir a dar una vuelta, pasear sin rumbo mientras hablamos de cualquier tontería, ir a cenar juntos y después acabar en el sofá viendo alguna peli, abrazados y terminar el día quedándonos dormidos juntos sin preocuparnos de nada más. Porque de verdad, no necesito grandes planes ni cosas especiales para ser feliz si estoy contigo, hasta el día más normal se convertiría en uno de mis favoritos. Solo quiero pasar los días contigo, quiero casarme contigo, viajar el mundo contigo, poco más yo puedo pedir.",
-      "top": 68.79,
+      "top": 70.63,
       "pistas": [
         "fragment-player-8-1"
       ]
     },
     {
       "texto": "No sabes lo feliz que me haces cada vez que me miras, me sonríes o me abrazas. Igual para ti es una tontería o un abrazo más que a los cinco minutos se te olvida, pero para mí",
-      "top": 84.35
+      "top": 86.19
     }
   ],
   [
@@ -58,8 +58,8 @@ window.adriCartaContenido = [
       ]
     },
     {
-      "texto": "No sé explicarte por qué, pero cuando pienso en alguien con quien compartir mis momentos más bonitos, siempre apareces tú, porque prefiero intentarlo mil veces contigo que intentarlo con mil personas. Y es que si estas navidades hubiera podido pedir algo, habría pedido un amor que no tuviera fecha de caducidad. Un amor bonito, sincero, de esos que duran toda la vida. Y aunque no sé lo que me deparará el futuro, si pudiera elegir con quién vivir ese amor, no tendría que pensármelo ni un segundo, porque te elegiría a ti.",
-      "top": 20.64
+      "texto": "No sé explicarte por qué, pero cuando pienso en alguien con quien compartir mis momentos más bonitos, siempre apareces tú, porque prefiero intentarlo mil veces contigo que intentarlo con mil personas. Y es que si estas navidades hubiera podido pedir algo, habría pedido un amor que no tuviera fecha de caducidad. Un amor bonito, sincero, de esos que duran toda la vida. Y aunque no sé lo que me deparará el futuro, si pudiera elegir con quién vivir ese amor, no tendría que pensárselo ni un segundo, porque te elegiría a ti. Ya que eres experto en robarle latidos a mí corazón.",
+      "top": 20.64, "pistas": ["fragment-player-10-2"]
     },
     {
       "texto": "Soy muchísimo más feliz desde que te conozco. Gracias por hacerme brillar, porque al lado tuyo todo en la vida mejora. Porque has conseguido hacerme sentir cosas que nunca había sentido y convertir momentos tan pequeños como una mirada, una sonrisa, una caricia o un abrazo en recuerdos que guardo con muchísimo cariño, porque cuando lo haces, siento que bailó por primera vez, eres el arte que endulza mi piel. Estoy muy orgulloso de ti, y de verdad que haría todo lo que estuviera en mi mano por verte feliz, por verte cumplir tus sueños y por estar ahí cuando más lo necesites.",
@@ -143,7 +143,7 @@ window.adriCartaContenido = [
       ]
     },
     {
-      "texto": "Y decir que esto no lo he leído 100 veces, que he reescrito la carta 5 veces y que la he escrito desde principios de noviembre, sería mentir. He añadido un par de canciones que me gustan y pues creo que te las dedicaría pero me da mucha vergüenza decirtelo directamente, a si que prefiero ponerlas en un papel. El codigo QR es para que las puedas ver. Y quiero que tengas algo muy claro, esto no lo hago para que me tengas que responder o corresponder de alguna manera.",
+      "texto": "Y decir que esto no lo he leído 100 veces, que he reescrito la carta 5 veces y que la he escrito desde principios de noviembre, sería mentir. He añadido un par de canciones que me gustan y pues creo que te las dedicaría pero me da mucha vergüenza decirtelo directamente, así que prefiero ponerlas en un papel. El codigo QR es para que las puedas ver. Y quiero que tengas algo muy claro, esto no lo hago para que me tengas que responder o corresponder de alguna manera.",
       "top": 14.4
     },
     {

@@ -112,9 +112,17 @@
       phrases: ['Conozco tu historia, tu amor, tu forma de ser, cuando te conocí supe que no te iba a olvidar, hay miles de millones y te sé reconocer.'],
       boxes: [{ page: 1, top: 37.45, height: 1.7, left: 35.0, width: 52.8 }, { page: 1, top: 39.25, height: 1.8, left: 10.5, width: 74.0 }]
     },
+    'fragment-player-10-1': {
+      phrases: ['Y es que aunque adviertan al soldado, si está enamorado en guerra morirá.'],
+      boxes: [{ page: 1, top: 67.46, height: 1.96, left: 10.82, width: 71.81 }]
+    },
+    'fragment-player-10-2': {
+      phrases: ['Ya que eres experto en robarle latidos a mí corazón.'],
+      boxes: [{ page: 2, top: 30.29, height: 1.66, left: 22.15, width: 45.47 }]
+    },
     'fragment-player-8-1': {
       phrases: ['quiero pasar los días contigo, quiero casarme contigo, viajar el mundo contigo, poco más yo puedo pedir.'],
-      boxes: [{ page: 1, top: 79.35, height: 1.7, left: 59.5, width: 28.0 }, { page: 1, top: 81.25, height: 1.8, left: 10.5, width: 69.8 }]
+      boxes: [{ page: 1, top: 81.19, height: 1.7, left: 59.5, width: 28.0 }, { page: 1, top: 83.09, height: 1.8, left: 10.5, width: 69.8 }]
     },
     'fragment-player-2-1': {
       phrases: ['Todos tenemos una persona que deja marca casi sin ganas, y que solamente con una muestra de cariño cambian tu forma de ver el mundo.'],

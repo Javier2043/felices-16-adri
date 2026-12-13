@@ -109,8 +109,8 @@ h1,h2,h3,#cover .cover-name,#cover .envelope:after,.number,.birthday-greeting st
 #cover .envelope-letter,.end{box-shadow:inset 0 0 14px #9c744b20,0 6px 22px #56303c16;border-color:#cdb394}
 #letter-pages .letter-page:after,.book-face.back:after{content:'';position:absolute;inset:0;pointer-events:none;background-image:var(--artisan-grain),linear-gradient(90deg,#7a51221c,transparent 5%,transparent 96%,#b58b5124);mix-blend-mode:multiply;opacity:.5;box-shadow:inset 0 0 8px #9c744b28}
 #cover:not(.opening) .envelope,.vinyl-deck{transform:perspective(650px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .28s ease-out;transform-style:preserve-3d}
-.artisan-glow{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 180px 150px at var(--light-x,50%) var(--light-y,50%),#e6b95822,transparent 100%);opacity:0;transition:opacity .4s}
-.artisan-glow.active{opacity:1}
+
+
 .artisan-stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .artisan-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#c9a05c;box-shadow:0 0 7px 2px #e6c78b;opacity:0;animation:artisan-star 2.2s ease-out both}
 .artisan-star:after{content:'';position:absolute;right:1px;top:1px;width:42px;height:1px;background:linear-gradient(90deg,transparent,#d9b66f99);transform-origin:right;transform:rotate(22deg)}
@@ -124,7 +124,7 @@ h1,h2,h3,#cover .cover-name,#cover .envelope:after,.number,.birthday-greeting st
 
 /* performance-optimization */
 html{scroll-behavior:auto}body{background-attachment:scroll}body:before{display:none}
-#fusion-dust,.artisan-stars{contain:strict} .artisan-glow{inset:0 auto auto 0;width:360px;height:300px;background:radial-gradient(ellipse at center,#e6b95822,transparent 70%);contain:strict;will-change:transform,opacity}
+#fusion-dust,.artisan-stars{contain:strict}
 .track,.end,#cover .envelope-letter{background-blend-mode:normal}
 #letter-pages .letter-page:after,.book-face.back:after{mix-blend-mode:normal;opacity:.32}
 .extra-dialog::backdrop,#yt-modal::backdrop{backdrop-filter:none}
@@ -135,5 +135,5 @@ html{scroll-behavior:auto}body{background-attachment:scroll}body:before{display:
 @keyframes artisan-finale{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .end.artisan-finale h2{animation-duration:.65s!important}.end.artisan-finale>p{animation-duration:.65s;animation-delay:.15s}
 #revealed .end h2.writing:not(.unused){animation:none}.end.artisan-finale h2{animation:artisan-finale .65s ease-out both!important}
-.perf-scrolling #fusion-dust i,.perf-scrolling .artisan-star,.perf-scrolling .sparkles i{animation-play-state:paused!important}.perf-scrolling .artisan-glow{opacity:0!important}
-@media(pointer:coarse){#fusion-dust i:nth-child(n+5){display:none}.artisan-glow{display:none}.vinyl-deck{transition:transform .18s ease-out}}
+.perf-scrolling #fusion-dust i,.perf-scrolling .artisan-star,.perf-scrolling .sparkles i{animation-play-state:paused!important}
+@media(pointer:coarse){#fusion-dust i:nth-child(n+5){display:none}.vinyl-deck{transition:transform .18s ease-out}}

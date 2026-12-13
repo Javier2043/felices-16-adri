@@ -796,6 +796,10 @@ body{background:#f4e9dc;color:var(--ink)}
     flex-shrink: 0;
   }
 }
+#cg-start:not([hidden]) ~ #cg-reset {
+  display: none;
+}
+
 #cursi-replay {
   display: none;
   margin: 4px auto;

@@ -490,7 +490,10 @@ form.onsubmit=e=>{e.preventDefault();if(current<0||form.hidden)return;if(isCorre
   else open(questions.findIndex((_,i)=>!solved.has(i)));
 };
 function resetGame(){partyStop();if(partyAudio){try{partyAudio.currentTime=PARTY_START;}catch(e){}}stopClip();clearInterval(typing);solved.clear();for(const id of Object.keys(drafts))delete drafts[id];firstRiddleOfLastStarSolved=false;current=-1;root.classList.remove('complete');$('cg-final').hidden=true;surprise.hidden=true;panel.hidden=true;$('cg-start').hidden=false;nextBtn.textContent='Continuar';saveProgress();render();}
-$('cg-reset').onclick=resetGame;
+$('cg-reset').onclick = () => {
+  resetGame();
+  $('cg-start').focus();
+};
 document.addEventListener('click',e=>{if(e.target.closest('.song-play,.postscript-funds [data-background]')){if(partyActive||partyHold)partyStop();stopClip();}},true);document.addEventListener('yt-modal-open',()=>{if(partyActive||partyHold)partyStop();stopClip();});new MutationObserver(()=>{if($('revealed').hidden){partyStop();stopClip();}}).observe($('revealed'),{attributes:true,attributeFilter:['hidden']});try{const raw=localStorage.getItem(progressKey);if(raw){const saved=JSON.parse(raw);if(saved?.keySolved){cursi.querySelector('.cursi-poem')?.classList.add('acrostic-solved');keyForm.hidden=true;keySuccess.hidden=false;root.hidden=false;}if(Array.isArray(saved?.solved)){saved.solved.forEach(idx=>{if(Number.isInteger(idx)&&idx>=0&&idx<questions.length)solved.add(idx);});}if(saved?.firstRiddleOfLastStarSolved||solved.has(lastStar)){firstRiddleOfLastStarSolved=true;}if(saved?.completed&&solved.size===questions.length){root.classList.add('complete');$('cg-final').hidden=false;$('cg-start').hidden=true;$('cg-dedication').textContent='Gracias por todos los recuerdos que compartimos. Ojalá todavía nos queden muchos más por crear. Te deseo un año lleno de alegría, nuevas aventuras y momentos especiales. Felices 16, Adri.';surprise.hidden=false;}
 else if (saved.keySolved) {
   for (let i = 0; i < questions.length; i++) {

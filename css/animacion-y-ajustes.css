@@ -230,23 +230,23 @@ body.song-folding{overflow-anchor:none;}
 }
 
 #riddle-paragraph-marker[data-passage="felicitacion"] {
-  --passage-top: 19.9%;
-  --passage-height: 7.6%;
+  --passage-top: 19.3%;
+  --passage-height: 6.83%;
 }
 
 #riddle-paragraph-marker[data-passage="carino"] {
-  --passage-top: 28.1%;
-  --passage-height: 13.5%;
+  --passage-top: 26.9%;
+  --passage-height: 10.28%;
 }
 
 #riddle-paragraph-marker[data-passage="paseo"] {
-  --passage-top: 70.1%;
-  --passage-height: 15.2%;
+  --passage-top: 60.76%;
+  --passage-height: 11.99%;
 }
 
 #riddle-paragraph-marker[data-passage="abrazo"] {
-  --passage-top: 85.7%;
-  --passage-height: 5.5%;
+  --passage-top: 73.53%;
+  --passage-height: 17.16%;
 }
 
 #riddle-show-paragraph {
@@ -319,14 +319,8 @@ body.fusion-mini-open #quick-nav-tools{bottom:calc(14px + env(safe-area-inset-bo
 
 .clue-deck:not([hidden]) { display: grid; }
 .clue-deck .riddle-clue {
-  grid-area: 1 / 1;
-  align-self: start;
   border-bottom: 0;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity .16s ease, visibility 0s .16s;
 }
-.clue-deck .clue-active { visibility: visible; opacity: 1; transition-delay: .12s, 0s; }
 #riddle-slots .is-filled { position: relative; color: #36272a; animation: lock-letter .5s ease-out; }
 #riddle-slots .is-filled::after { content: ""; position: absolute; bottom: 4px; width: 12px; height: 2px; background: #b28947; }
 @keyframes lock-letter { from { color: #9c3d5a; } to { color: #36272a; } }

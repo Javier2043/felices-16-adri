@@ -106,92 +106,158 @@
 
   const songFragments = {
     'fragment-player-7-1': {
-      phrases: ['sé que en ti puedo encontrar, esa voz que me abriga si el tiempo va mal, todo es perfecto si estás.'],
-      boxes: [{ page: 1, top: 35.6, height: 1.75, left: 14.4, width: 73.3 }, { page: 1, top: 37.45, height: 1.7, left: 10.5, width: 24.8 }]
+      phrases: ["sé que en ti puedo encontrar, esa voz que me abriga si el tiempo va mal, todo es perfecto si estás."],
+      boxes: [
+        { page: 1, top: 32.07, height: 1.72, left: 41.28, width: 48.06 },
+        { page: 1, top: 33.79, height: 1.72, left: 9.74, width: 37.59 }
+      ]
     },
     'fragment-player-1-1': {
-      phrases: ['Conozco tu historia, tu amor, tu forma de ser, cuando te conocí supe que no te iba a olvidar, hay miles de millones y te sé reconocer.'],
-      boxes: [{ page: 1, top: 37.45, height: 1.7, left: 35.0, width: 52.8 }, { page: 1, top: 39.25, height: 1.8, left: 10.5, width: 74.0 }]
+      phrases: ["Conozco tu historia, tu amor, tu forma de ser, cuando te conocí supe que no te iba a olvidar, hay miles de millones y te sé reconocer."],
+      boxes: [
+        { page: 1, top: 33.79, height: 1.72, left: 47.84, width: 39.94 },
+        { page: 1, top: 35.52, height: 1.72, left: 9.74, width: 76.41 }
+      ]
     },
     'fragment-player-10-1': {
-      phrases: ['Aunque adviertan al soldado, si está enamorado en guerra morirá.'],
       bold: true,
-      boxes: [{ page: 1, top: 67.46, height: 1.96, left: 19.55, width: 63.17 }]
+      phrases: ["aunque adviertan al soldado, si está enamorado en guerra morirá."],
+      boxes: [
+        { page: 1, top: 56.6, height: 1.72, left: 36.97, width: 50.73 },
+        { page: 1, top: 58.32, height: 1.72, left: 9.74, width: 6.26 }
+      ]
     },
     'fragment-player-10-2': {
-      phrases: ['Que eres experto en robarle latidos a mí corazón.'],
       bold: true,
-      boxes: [{ page: 2, top: 30.29, height: 1.66, left: 25.08, width: 42.54 }]
+      phrases: ["que eres experto en robarle latidos a mí corazón."],
+      boxes: [
+        { page: 2, top: 13.72, height: 1.72, left: 53.71, width: 34.92 },
+        { page: 2, top: 15.44, height: 1.72, left: 9.74, width: 7.6 }
+      ]
     },
     'fragment-player-8-1': {
-      phrases: ['quiero pasar los días contigo, quiero casarme contigo, viajar el mundo contigo, poco más yo puedo pedir.'],
-      boxes: [{ page: 1, top: 81.19, height: 1.7, left: 59.5, width: 28.0 }, { page: 1, top: 83.09, height: 1.8, left: 10.5, width: 69.8 }]
+      phrases: ["quiero pasar los días contigo, quiero casarme contigo, viajar el mundo contigo, poco más yo puedo pedir."],
+      boxes: [
+        { page: 1, top: 69.37, height: 1.72, left: 43.23, width: 40.35 },
+        { page: 1, top: 71.09, height: 1.72, left: 9.74, width: 52.36 }
+      ]
     },
     'fragment-player-2-1': {
-      phrases: ['Todos tenemos una persona que deja marca casi sin ganas, y que solamente con una muestra de cariño cambian tu forma de ver el mundo.'],
-      boxes: [{ page: 2, top: 9.25, height: 1.65, left: 24.5, width: 61.0 }, { page: 2, top: 10.95, height: 1.65, left: 10.5, width: 62.5 }]
+      phrases: ["Todos tenemos una persona que deja marca casi sin ganas, y que solamente con una muestra de cariño cambian tu forma de ver el mundo."],
+      boxes: [
+        { page: 1, top: 78.69, height: 1.72, left: 78.15, width: 5.14 },
+        { page: 1, top: 80.41, height: 1.72, left: 9.74, width: 79.7 },
+        { page: 1, top: 82.14, height: 1.72, left: 9.74, width: 36.66 }
+      ]
     },
     'fragment-player-2-4': {
-      phrases: ['Gracias por hacerme brillar, porque al lado tuyo todo en la vida mejora.'],
-      boxes: [{ page: 2, top: 32.85, height: 1.65, left: 50.8, width: 37.2 }, { page: 2, top: 34.55, height: 1.65, left: 10.5, width: 28.8 }]
+      phrases: ["Gracias por hacerme brillar, porque al lado tuyo todo en la vida mejora."],
+      boxes: [
+        { page: 2, top: 17.88, height: 1.72, left: 49.8, width: 37.69 },
+        { page: 2, top: 19.6, height: 1.72, left: 9.74, width: 24.44 }
+      ]
     },
     'fragment-player-7-2': {
-      phrases: ['siento que bailó por primera vez, eres el arte que endulza mi piel.'],
-      boxes: [{ page: 2, top: 39.65, height: 1.65, left: 19.3, width: 54.0 }]
+      phrases: ["siento que bailo por primera vez, eres el arte que endulza mi piel."],
+      boxes: [
+        { page: 2, top: 23.04, height: 1.72, left: 76.82, width: 9.24 },
+        { page: 2, top: 24.77, height: 1.72, left: 9.74, width: 47.45 }
+      ]
     },
     'fragment-player-9-1': {
-      phrases: ['Y si esta vida no es para estar contigo, prefiero empezar de cero a estar con alguien distinto a tu cara, a tu pelo, a tu baile, a tu forma de amar, a tu forma de hablarme.'],
-      boxes: [{ page: 2, top: 45.65, height: 1.65, left: 10.5, width: 75.8 }, { page: 2, top: 47.35, height: 1.65, left: 10.5, width: 76.2 }]
+      phrases: ["Y si esta vida no es para estar contigo, prefiero empezar de cero a estar con alguien distinto a tu cara, a tu pelo, a tu baile, a tu forma de amar, a tu forma de hablarme."],
+      boxes: [
+        { page: 2, top: 30.65, height: 1.72, left: 9.74, width: 73.84 },
+        { page: 2, top: 32.37, height: 1.72, left: 9.74, width: 71.88 }
+      ]
     },
     'fragment-player-3-2': {
-      phrases: ['No sé por dónde empezar a olvidar a alguien, no sé cómo terminar de querer a alguien.'],
-      boxes: [{ page: 2, top: 59.85, height: 1.65, left: 50.4, width: 31.8 }, { page: 2, top: 61.55, height: 1.65, left: 10.5, width: 42.3 }]
+      phrases: ["No se por dónde empezar a olvidar a alguien, no sé cómo terminar de querer a alguien."],
+      boxes: [
+        { page: 2, top: 43.41, height: 1.72, left: 18.06, width: 68.91 },
+        { page: 2, top: 45.14, height: 1.72, left: 9.74, width: 6.98 }
+      ]
     },
     'fragment-player-2-2': {
-      phrases: ['Hoy en día me paro en frente del espejo, y sigo viendo tus ojos cada vez que miro a los míos, estaré aquí si necesitas que te quieran, cuando te fallen tus brazos recuerda que están los míos.'],
-      boxes: [{ page: 2, top: 63.25, height: 1.65, left: 67.2, width: 19.5 }, { page: 2, top: 65.0, height: 1.65, left: 10.5, width: 76.2 }, { page: 2, top: 66.7, height: 1.65, left: 10.5, width: 72.5 }]
+      phrases: ["Hoy en día me paro en frente del espejo, y sigo viendo tus ojos cada vez que miro a los míos, estaré aquí si necesitas que te quieran, cuando te fallen tus brazos recuerda que están los míos."],
+      boxes: [
+        { page: 2, top: 46.86, height: 1.72, left: 23.4, width: 63.36 },
+        { page: 2, top: 48.58, height: 1.72, left: 9.74, width: 77.12 },
+        { page: 2, top: 50.3, height: 1.72, left: 9.74, width: 25.47 }
+      ]
     },
     'fragment-player-4-1': {
-      phrases: ['Contigo bailaré aunque me tropiece, aunque se me pase el tiempo hasta no saber lo que digo', 'conmigo llora si te apetece, cuenta tus estupideces. Adri, soy todo oídos.'],
-      boxes: [{ page: 2, top: 71.75, height: 1.65, left: 18.8, width: 67.0 }, { page: 2, top: 73.45, height: 1.65, left: 10.5, width: 15.5 }, { page: 2, top: 73.45, height: 1.65, left: 60.0, width: 27.5 }, { page: 2, top: 75.15, height: 1.65, left: 10.5, width: 38.2 }]
+      phrases: ["Contigo bailaré aunque me tropiece, aunque se me pase el tiempo hasta no saber lo que digo", "conmigo llora si te apetece, cuenta tus estupideces. Adri, soy todo oídos."],
+      boxes: [
+        { page: 2, top: 53.75, height: 1.72, left: 34.3, width: 51.55 },
+        { page: 2, top: 55.47, height: 1.72, left: 9.74, width: 78.36 },
+        { page: 2, top: 57.19, height: 1.72, left: 9.74, width: 47.75 }
+      ]
     },
     'fragment-player-2-3': {
-      phrases: ['Y si un día tienes ganas de hablar conmigo, por favor, nunca te escondas, la vida da vueltas y vueltas, y vueltas como una rotonda, confío en la suerte, el destino y que hay algo ahí arriba que tiene memoria.'],
-      boxes: [{ page: 2, top: 78.5, height: 1.65, left: 31.3, width: 56.2 }, { page: 2, top: 80.25, height: 1.65, left: 10.5, width: 77.0 }, { page: 2, top: 81.95, height: 1.65, left: 10.5, width: 47.0 }]
+      phrases: ["Y si un día tienes ganas de hablar conmigo, por favor, nunca te escondas, la vida da vueltas y vueltas, y vueltas como una rotonda, confío en la suerte, el destino y que hay algo ahí arriba que tiene memoria."],
+      boxes: [
+        { page: 2, top: 60.64, height: 1.72, left: 35.53, width: 53.39 },
+        { page: 2, top: 62.36, height: 1.72, left: 9.74, width: 78.87 },
+        { page: 2, top: 64.08, height: 1.72, left: 9.74, width: 48.16 }
+      ]
     },
     'fragment-player-5-1': {
-      phrases: ['tiene un cañón de alegría disparando en los ojos. Y todo aquel que le mira se llena de amor. Es el ángel de la guarda para los demonios, juro que no exagero, todo es corazón. Tiene la vida más vida si la tienes cerca. Es el paraguas, no te baila el agua sin más. Tiene la risa que alivia todos los problemas, es esa palabra que escucha cada suspirar. Es una vela encendida porque si hay un día en la oscuridad, vierte un ratito en la herida, por eso es mi amigo para bien y mal.'],
-      boxes: [{ page: 3, top: 25.25, height: 1.7, left: 38.2, width: 50.1 }, { page: 3, top: 27.0, height: 8.85, left: 10.4, width: 78.0 }]
+      phrases: ["tiene un cañón de alegría disparando en los ojos. Y todo aquel que le mira se llena de amor. Es el ángel de la guarda para los demonios, juro que no exagero, todo es corazón. Tiene la vida más vida si la tienes cerca. Es el paraguas, no te baila el agua sin más. Tiene la risa que alivia todos los problemas, es esa palabra que escucha cada suspirar. Es una vela encendida porque si hay un día en la oscuridad, vierte un ratito en la herida, por eso es mi amigo para bien y mal."],
+      boxes: [
+        { page: 3, top: 19.6, height: 1.72, left: 9.74, width: 75.17 },
+        { page: 3, top: 21.32, height: 1.72, left: 9.74, width: 77.84 },
+        { page: 3, top: 23.04, height: 1.72, left: 9.74, width: 79.19 },
+        { page: 3, top: 24.77, height: 1.72, left: 9.74, width: 77.96 },
+        { page: 3, top: 26.49, height: 1.72, left: 9.74, width: 78.15 },
+        { page: 3, top: 28.21, height: 1.72, left: 9.74, width: 25.16 }
+      ]
     },
     'fragment-player-5-2': {
-      phrases: ['que bonito es saber que siempre estás ahí, quiero que sepas que voy a cuidar de ti, qué bonito es querer y poder confiar. Afortunado yo por tener tu amistad.'],
-      boxes: [{ page: 3, top: 36.85, height: 1.7, left: 22.8, width: 64.0 }, { page: 3, top: 38.65, height: 1.7, left: 10.5, width: 71.0 }, { page: 3, top: 40.45, height: 1.6, left: 10.5, width: 8.5 }]
+      phrases: ["que bonito es saber que siempre estás ahí, quiero que sepas que voy a cuidar de ti, qué bonito es querer y poder confiar. Afortunado yo por tener tu amistad."],
+      boxes: [
+        { page: 3, top: 30.65, height: 1.72, left: 20.74, width: 68.59 },
+        { page: 3, top: 32.37, height: 1.72, left: 9.74, width: 69.41 }
+      ]
     },
     'fragment-player-6-1': {
-      phrases: ['siempre que te veo solo pienso Joder. Que te diría de todo, de todo y no digo nada. Que se ha quedado un buen día, ya ves tú qué chorrada. Si no tengo el valor para soltarlo a la cara. ¿Cómo te explico yo a ti?'],
-      boxes: [{ page: 3, top: 78.3, height: 1.7, left: 22.8, width: 64.5 }, { page: 3, top: 80.1, height: 1.7, left: 10.5, width: 77.5 }, { page: 3, top: 81.85, height: 1.7, left: 10.5, width: 48.2 }]
+      phrases: ["siempre que te veo solo pienso Joder. Que te diría de todo, de todo y no digo nada. Que se ha quedado un buen día, ya ves tú qué chorrada. Si no tengo el valor para soltarlo a la cara. ¿Cómo te explico yo a ti?"],
+      boxes: [
+        { page: 4, top: 12.71, height: 1.72, left: 20.73, width: 67.87 },
+        { page: 4, top: 14.43, height: 1.72, left: 9.74, width: 76.91 },
+        { page: 4, top: 16.15, height: 1.72, left: 9.74, width: 38.0 }
+      ]
     },
     'fragment-player-6-5': {
-      phrases: ['Que solo intento decir que por ti, de repente. La cabeza me va a más de doscientos veinte. Y solo hablo de ti, me lo dice la gente. Y no lo puedo evitar. Que solo intento explicar, si no lo has entendido.', 'Que me muero por ti desde que te he conocido.', 'Y no te puedo engañar, ya no tiene remedio. No me gustas, que no. Que no me encantas, te quiero'],
+      phrases: ["Que solo intento decir que por ti, de repente. La cabeza me va a más de doscientos veinte. Y solo hablo de ti, me lo dice la gente. Y no lo puedo evitar. Que solo intento explicar, si no lo has entendido.", "Que me muero por ti desde que te he conocido.", "Y no te puedo engañar, ya no tiene remedio. No me gustas, que no. Que no me encantas, te quiero"],
       boxes: [
-        { page: 3, top: 81.85, height: 1.7, left: 59.8, width: 28.2 },
-        { page: 3, top: 83.6, height: 3.4, left: 10.5, width: 77.5 },
-        { page: 4, top: 5.65, height: 1.75, left: 10.5, width: 44.2 },
-        { page: 4, top: 9.35, height: 1.7, left: 40.8, width: 45.5 },
-        { page: 4, top: 11.3, height: 1.7, left: 10.5, width: 48.5 }
+        { page: 4, top: 16.15, height: 1.72, left: 48.25, width: 42.0 },
+        { page: 4, top: 17.88, height: 1.72, left: 9.74, width: 77.54 },
+        { page: 4, top: 19.6, height: 1.72, left: 9.74, width: 79.58 },
+        { page: 4, top: 21.32, height: 1.72, left: 9.74, width: 17.35 },
+        { page: 4, top: 24.77, height: 1.72, left: 29.77, width: 59.04 },
+        { page: 4, top: 26.49, height: 1.72, left: 9.74, width: 26.91 }
       ]
     },
     'fragment-player-6-2': {
-      phrases: ['Solo puedo dormir cuando duermo contigo.'],
-      boxes: [{ page: 4, top: 5.65, height: 1.75, left: 55.2, width: 32.5 }, { page: 4, top: 7.5, height: 1.7, left: 10.5, width: 7.8 }]
+      phrases: ["Solo puedo dormir cuando duermo contigo."],
+      boxes: [
+        { page: 4, top: 21.32, height: 1.72, left: 27.61, width: 38.49 }
+      ]
     },
     'fragment-player-6-4': {
-      phrases: ['Y solo quiero gritar. Que no me gustas, me encantas.'],
-      boxes: [{ page: 4, top: 7.5, height: 1.7, left: 18.8, width: 49.8 }]
+      phrases: ["Y solo quiero gritar. Que no me gustas, me encantas."],
+      boxes: [
+        { page: 4, top: 21.32, height: 1.72, left: 66.62, width: 21.56 },
+        { page: 4, top: 23.04, height: 1.72, left: 9.74, width: 24.65 }
+      ]
     },
     'fragment-player-6-3': {
-      phrases: ['Ten cuidado, cariño, tienes magia en los ojos.'],
-      boxes: [{ page: 4, top: 7.5, height: 1.7, left: 69.2, width: 12.2 }, { page: 4, top: 9.35, height: 1.7, left: 10.5, width: 29.5 }]
+      phrases: ["Ten cuidado, cariño, tienes magia en los ojos. Si me puedo morir si me miras así."],
+      boxes: [
+        { page: 4, top: 23.04, height: 1.72, left: 34.9, width: 51.86 },
+        { page: 4, top: 24.77, height: 1.72, left: 9.74, width: 19.01 }
+      ]
     }
   };
 

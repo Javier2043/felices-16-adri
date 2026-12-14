@@ -377,7 +377,7 @@
 .clue-tabs button, .mini-fold { min-height: 44px; border: 1px solid #c9aaa0; border-radius: 8px; background: #fff8eb; color: #752b42; cursor: pointer; }
 .clue-tabs [aria-pressed=true] { background: #752b42; color: white; }
 .riddle-clue[hidden] { display: none !important; }
-.riddle-clue details summary, .phrase-return { color: #752b42; padding: 10px 0; cursor: pointer; }
+.clue-deck details summary, .phrase-return { color: #752b42; padding: 10px 0; cursor: pointer; }
 .phrase-return { border: 0; background: transparent; text-decoration: underline; font: inherit; }
 .letter-paragraph.ink-return { text-decoration: underline; text-decoration-color: #b67a62; text-underline-offset: .22em; }
 #fusion-mini .mini-fold { display: none; }

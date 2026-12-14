@@ -34,6 +34,18 @@ deck.className = 'clue-deck';
 navigation.after(deck);
 deck.append(...clues);
 const paragraphs = [3, 3, 8, 9, 4, 4];
+const passage = document.createElement('details');
+const label = document.createElement('summary');
+label.textContent = 'Ver párrafo';
+const excerpt = document.createElement('p');
+passage.append(label, excerpt);
+deck.append(passage);
+function updateExcerpt() {
+  if (passage.open && current >= 0) {
+    excerpt.textContent = window.adriCartaContenido[0][paragraphs[current]].texto;
+  }
+}
+passage.addEventListener('toggle', updateExcerpt);
 function selectClue(selected) {
   current = selected;
   secretAnswer.value = '';
@@ -43,6 +55,8 @@ function selectClue(selected) {
   q('#riddle-submit').hidden = selected >= 0;
   navigation.hidden = selected < 0;
   deck.hidden = selected < 0;
+  if (selected < 0) passage.open = false;
+  updateExcerpt();
   showPassageHint(null);
   clues.forEach((card, i) => {
     const slot = secretSlots[i];
@@ -50,8 +64,7 @@ function selectClue(selected) {
     slot.classList.toggle('is-filled', Boolean(locked[i]));
     slot.classList.toggle('is-current', i === selected);
     navigation.children[i].hidden = Boolean(locked[i]);
-    card.inert = i !== selected;
-    card.classList.toggle('clue-active', i === selected);
+    card.hidden = i !== selected;
     navigation.children[i].setAttribute('aria-pressed', String(i === selected));
   });
 }
@@ -62,15 +75,6 @@ clues.forEach((card, i) => {
   button.setAttribute('aria-label', 'Pista ' + (i + 1));
   button.onclick = () => { selectClue(i); secretFeedback.textContent = ''; };
   navigation.append(button);
-  const passage = document.createElement('details');
-  const label = document.createElement('summary');
-  label.textContent = 'Ver párrafo';
-  const excerpt = document.createElement('p');
-  passage.addEventListener('toggle', () => {
-    if (passage.open) excerpt.textContent = window.adriCartaContenido[0][paragraphs[i]].texto;
-  });
-  passage.append(label, excerpt);
-  card.append(passage);
 });
 selectClue(0);
 function checkLetters(event) {

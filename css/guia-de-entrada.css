@@ -26,6 +26,7 @@
 }
 
 #entry-guide-title {
+  outline: none;
   margin: 0 0 .45rem;
   font: 600 clamp(1.85rem, 5vw, 2.55rem)/1.08 var(--type-display, Georgia, serif);
   color: #752b42;
@@ -70,8 +71,6 @@
   #cover .envelope { margin-block: clamp(6px, 3dvh, 24px); }
   #entry-guide[open] { display: flex; }
   .entry-guide-paper { width: 100%; margin: auto; }
-  .entry-guide-paper details { margin-block: 1rem; }
-  .entry-guide-paper summary { cursor: pointer; color: #752b42; font-weight: 600; }
 }
 
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {

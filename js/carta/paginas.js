@@ -447,6 +447,7 @@
     viewport.scrollTo(0, 0);
     display(index);
     updateControls();
+    dialog.dispatchEvent(new Event('adri-letter-view'));
   }
 
   function settle(destination) {

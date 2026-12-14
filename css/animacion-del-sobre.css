@@ -56,6 +56,7 @@
   animation: envelope-seal-break var(--envelope-wax-at) linear both;
 }
 
+#cover.key-complete .wax-fracture,
 #cover.physical-opening .wax-fracture {
   display: block;
   position: absolute;
@@ -68,6 +69,10 @@
   background: linear-gradient(100deg,#300a17 42%,#c88a7c 63%,#481020);
   clip-path: polygon(51% 4%,54% 5%,48% 26%,56% 43%,45% 65%,54% 93%,51% 96%,42% 65%,53% 43%,45% 26%);
   animation: envelope-crack var(--envelope-wax-at) ease-in both;
+}
+#cover.key-complete:not(.physical-opening) .wax-fracture {
+  animation: none;
+  transform: scale(.72);
 }
 
 #cover.physical-opening .wax-piece {

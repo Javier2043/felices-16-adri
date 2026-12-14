@@ -60,7 +60,14 @@ function selectClue(selected) {
   showPassageHint(null);
   clues.forEach((card, i) => {
     const slot = secretSlots[i];
-    slot.textContent = locked[i];
+    if (slot.textContent !== locked[i]) {
+      slot.replaceChildren();
+      if (locked[i]) {
+        const ink = document.createElement('b');
+        ink.textContent = locked[i];
+        slot.append(ink);
+      }
+    }
     slot.classList.toggle('is-filled', Boolean(locked[i]));
     slot.classList.toggle('is-current', i === selected);
     navigation.children[i].hidden = Boolean(locked[i]);
@@ -92,6 +99,7 @@ function checkLetters(event) {
     if (next < 0) next = locked.indexOf('');
     selectClue(next);
     if (next < 0) {
+      q('#cover').classList.add('key-complete');
       secretFeedback.textContent = 'Has formado la llave ' + locked.join('') + '.';
       q('#riddle-submit').focus();
       break;

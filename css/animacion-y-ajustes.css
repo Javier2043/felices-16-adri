@@ -321,6 +321,30 @@ body.fusion-mini-open #quick-nav-tools{bottom:calc(14px + env(safe-area-inset-bo
 .clue-deck .riddle-clue {
   border-bottom: 0;
 }
-#riddle-slots .is-filled { position: relative; color: #36272a; animation: lock-letter .5s ease-out; }
+#riddle-slots .is-filled { position: relative; color: #682b40; }
+#riddle-slots .is-filled b { font: 26px/1 "Patrick Hand", "Segoe Print", cursive; }
+@media (prefers-reduced-motion: no-preference) {
+  #riddle-slots .is-filled b { animation: lock-letter .65s ease-out both; }
+}
 #riddle-slots .is-filled::after { content: ""; position: absolute; bottom: 4px; width: 12px; height: 2px; background: #b28947; }
-@keyframes lock-letter { from { color: #9c3d5a; } to { color: #36272a; } }
+@keyframes lock-letter {
+  from { clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
+  to { clip-path: polygon(0 0, 180% 0, 100% 160%, 0 160%); }
+}
+/* El sello también se ve mientras el diálogo cubre el sobre. */
+#riddle-submit:not([hidden])::before {
+  content: "";
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  margin-inline-end: .5em;
+  vertical-align: middle;
+  border: 1px solid #c18b81;
+  border-radius: 48% 52% 46% 54%;
+  background:
+    linear-gradient(112deg, transparent 46%, #461423 48% 52%, transparent 54%) center 16% / 35% 36%,
+    linear-gradient(62deg, transparent 46%, #461423 48% 52%, transparent 54%) center 51% / 34% 30%,
+    linear-gradient(110deg, transparent 46%, #461423 48% 52%, transparent 54%) center 82% / 34% 30%,
+    radial-gradient(at 36% 30%, #b86063, #783443 70%);
+  background-repeat: no-repeat;
+}

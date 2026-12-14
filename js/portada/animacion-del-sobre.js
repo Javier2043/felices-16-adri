@@ -14,7 +14,7 @@ function animarSobre(cover, panel) {
 
   function reveal() {
     cover.hidden = true;
-    cover.classList.remove('physical-opening', 'envelope-transferring');
+    cover.classList.remove('physical-opening', 'envelope-transferring', 'key-complete');
     envelope.style.removeProperty('--envelope-rest');
     for (const property of ['position', 'left', 'top', 'width', 'height', 'margin', 'z-index']) {
       cover.style.removeProperty(property);

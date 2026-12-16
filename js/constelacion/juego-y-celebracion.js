@@ -581,7 +581,7 @@ function resetGame() {
 
   keyAttempts = 0;
   keyForm.reset();
-  keyFeedback.textContent = '';
+  keyFeedback.textContent = 'Para volver a las estrellas, encuentra de nuevo la palabra que esconden los versos.';
   cursi.querySelector('.cursi-poem').classList.remove('acrostic-hint', 'acrostic-solved');
   cursiClue.hidden = true;
   keyHintBtn.hidden = false;
@@ -593,7 +593,7 @@ function resetGame() {
 }
 $('cg-reset').onclick = () => {
   resetGame();
-  keyAnswer.focus();
+  $('cursi-poem-title').focus();
 };
 document.addEventListener('click',e=>{if(e.target.closest('.song-play,.postscript-funds [data-background]')){if(partyActive||partyHold)partyStop();stopClip();}},true);document.addEventListener('yt-modal-open',()=>{if(partyActive||partyHold)partyStop();stopClip();});new MutationObserver(()=>{if($('revealed').hidden){partyStop();stopClip();}}).observe($('revealed'),{attributes:true,attributeFilter:['hidden']});try{const raw=localStorage.getItem(progressKey);if(raw){const saved=JSON.parse(raw);if(saved?.keySolved){cursi.querySelector('.cursi-poem')?.classList.add('acrostic-solved');keyForm.hidden=true;keySuccess.hidden=false;root.hidden=false;}if(Array.isArray(saved?.solved)){saved.solved.forEach(idx=>{if(Number.isInteger(idx)&&idx>=0&&idx<questions.length)solved.add(idx);});}if(saved?.firstRiddleOfLastStarSolved||solved.has(lastStar)){firstRiddleOfLastStarSolved=true;}if(saved?.completed&&solved.size===questions.length){writeDedication();root.classList.add('complete');$('cg-final').hidden=false;$('cg-start').hidden=true;surprise.hidden=false;}
 else if (saved.keySolved) {

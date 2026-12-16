@@ -52,9 +52,10 @@ let vinylTrack = null, ytTrack = null, vinylPlaying = false, vinylAngle = 0, min
 const pdTracks = {
   2: { title: 'Interstellar X Experience (Tony Ann - The Interstellar Experience)', cover: 'assets/imagenes/portadas/fondo-3.jpg' },
   3: { title: 'Jamie Duffy - Solas', cover: 'assets/imagenes/portadas/fondo-4.jpg' },
-  0: { title: 'Kanye West - Runaway (EPIC)｜Dreaming Piano cover', cover: 'assets/imagenes/portadas/fondo-5.jpg' }
+  0: { title: 'Kanye West - Runaway (EPIC)｜Dreaming Piano cover', cover: 'assets/imagenes/portadas/fondo-5.jpg' },
+  7: { title: 'Sia - Snowman', cover: 'assets/imagenes/portadas/fondo-7.jpg' }
 };
-const pdOrder = [2, 3, 0];
+const pdOrder = [2, 3, 0, 7];
 let pdIndex = null, pdMiniAngle = 0;
 function pdSpinning() {
   return pdIndex !== null && !panel.hidden && !mini.hidden && current?.adriPlaying() && !current.paused;

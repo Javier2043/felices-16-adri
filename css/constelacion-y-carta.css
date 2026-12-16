@@ -816,3 +816,16 @@ body{background:#f4e9dc;color:var(--ink)}
 #apartado-cursi:has(#constellation.complete) #cursi-replay {
   display: block;
 }
+
+.christmas-verse {
+  margin: 1.5rem auto;
+  font: italic 1.1rem/1.65 var(--type-reading, Georgia, serif);
+}
+#constellation #christmas-note {
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  vertical-align: middle;
+  font: 18px/1 Georgia, serif;
+}

@@ -326,6 +326,7 @@ function partyPlay(){if(document.hidden)return;partyLock();let a=partyAudio||mak
 function partyStop(){clearTimeout(partyTimer);cancelAnimationFrame(partyRaf);partyRaf=0;partyActive=false;partyFresh=true;if(partyAudio){const a=partyAudio;window.adriFade(a,0).then(ok=>{if(ok&&!partyActive)a.pause();});}party.classList.remove('burst','party-playing');party.style.setProperty('--beat',0);updatePartyLyric(-1);partyLyricEl?.replaceChildren();party.hidden=true;surprise.hidden=!root.classList.contains('complete');root.classList.remove('party-mode');partyUnlock();}
 partyBtn.onclick = () => {
   if (surprise.hidden) return;
+  stopClip();
   cinemaStart = performance.now();
   cinemaEnergy = 0;
   partyActive = true;
@@ -340,7 +341,40 @@ partyBtn.onclick = () => {
 function silenceConstellationAudio(){if(clip){clip.pause();stopClip();}if(partyAudio&&!partyAudio.paused){cancelAnimationFrame(partyRaf);partyRaf=0;party.classList.remove('party-playing');partyAudio.pause();}}
 window.addEventListener('pagehide',silenceConstellationAudio);
 partyControl.onclick=()=>{if(partyAudio&&!partyAudio.paused){const a=partyAudio;partyUnlock();window.adriFade(a,0).then(ok=>{if(ok&&a===partyAudio)a.pause();});}else partyPlay();};progress.oninput=()=>{const val=Number(progress.value);if(partyAudio&&Number.isFinite(partyAudio.duration))partyAudio.currentTime=val;updatePartyLyric(val);};fileInput.onchange=()=>{const f=fileInput.files[0];if(!f)return;if(partyURL)URL.revokeObjectURL(partyURL);partyURL=URL.createObjectURL(f);partySource=partyURL;partyFresh=true;makePartyAudio();partyPlay();};document.addEventListener('visibilitychange',()=>{if(document.hidden)silenceConstellationAudio();else if(partyActive&&partyAudio&&!partyAudio.paused&&!partyRaf)partyFrame();});
-function updateFinalControl(){}function stopClip(){clearTimeout(clipTimer);if(clip){const old=clip;clip=null;window.adriFade(old,0).then(()=>{old.pause();old.removeAttribute('src');old.load();});document.dispatchEvent(new Event('cg-audio-close'));}updateFinalControl();}function playClip(i,full=false){stopClip();const b=tracks[i]?.querySelector('.song-play');if(!b){feedback.textContent='Audio no disponible.';return;}const f=b.dataset.audio||files[b.dataset.video];if(!f)return;const a=new Audio(f);if(!full)a.dataset.musicFragment='true';clip=a;a.addEventListener('play',updateFinalControl);a.addEventListener('pause',updateFinalControl);a.preload='auto';window.adriSetLevel(a,0);a.addEventListener('playing',()=>{if(clip===a)window.adriFade(a,.8);});const start=full?0:Number(b.dataset.start)||0;document.dispatchEvent(new Event('cg-audio-open'));a.addEventListener('loadedmetadata',()=>{if(clip===a)a.currentTime=start;},{once:true});a.addEventListener('ended',()=>{if(clip===a)stopClip();});a.addEventListener('error',()=>{if(clip===a){stopClip();feedback.textContent='No se ha podido cargar el audio. Puedes continuar con la pista.';}});a.addEventListener('timeupdate',()=>{if(!full&&clip===a&&a.currentTime>=start+6)stopClip();});a.play().catch(()=>{if(clip===a){stopClip();feedback.textContent='Pulsa el botón para volver a intentar reproducir.';}});}
+const christmasNote = $('christmas-note');
+const christmasStatus = $('christmas-audio-status');
+function updateFinalControl() {
+  const playing = clip?.dataset.christmas === 'true';
+  christmasNote.setAttribute('aria-pressed', String(playing));
+  christmasNote.title = playing ? 'Detener el fragmento' : 'Escuchar el fragmento';
+  christmasNote.textContent = playing ? '■' : '♪';
+}
+christmasNote.onclick = () => {
+  const wasPlaying = clip?.dataset.christmas === 'true';
+  stopClip();
+  if (wasPlaying) return;
+  christmasStatus.hidden = true;
+  const audio = new Audio('assets/audio/canciones/luces-de-navidad.webm');
+  clip = audio;
+  audio.dataset.christmas = 'true';
+  audio.dataset.musicFragment = 'true';
+  audio.currentTime = 160;
+  function failed() {
+    if (clip !== audio) return;
+    stopClip();
+    christmasStatus.textContent = 'No se ha podido reproducir el fragmento. Toca la nota para volver a intentarlo.';
+    christmasStatus.hidden = false;
+  }
+  audio.addEventListener('error', failed);
+  audio.addEventListener('timeupdate', () => {
+    if (clip === audio && audio.currentTime >= 182) stopClip();
+  });
+  audio.addEventListener('ended', () => { if (clip === audio) stopClip(); });
+  document.dispatchEvent(new Event('cg-audio-open'));
+  updateFinalControl();
+  audio.play().catch(failed);
+};
+function stopClip(){clearTimeout(clipTimer);if(clip){const old=clip;clip=null;window.adriFade(old,0).then(()=>{old.pause();old.removeAttribute('src');old.load();});document.dispatchEvent(new Event('cg-audio-close'));}updateFinalControl();}function playClip(i,full=false){stopClip();const b=tracks[i]?.querySelector('.song-play');if(!b){feedback.textContent='Audio no disponible.';return;}const f=b.dataset.audio||files[b.dataset.video];if(!f)return;const a=new Audio(f);if(!full)a.dataset.musicFragment='true';clip=a;a.addEventListener('play',updateFinalControl);a.addEventListener('pause',updateFinalControl);a.preload='auto';window.adriSetLevel(a,0);a.addEventListener('playing',()=>{if(clip===a)window.adriFade(a,.8);});const start=full?0:Number(b.dataset.start)||0;document.dispatchEvent(new Event('cg-audio-open'));a.addEventListener('loadedmetadata',()=>{if(clip===a)a.currentTime=start;},{once:true});a.addEventListener('ended',()=>{if(clip===a)stopClip();});a.addEventListener('error',()=>{if(clip===a){stopClip();feedback.textContent='No se ha podido cargar el audio. Puedes continuar con la pista.';}});a.addEventListener('timeupdate',()=>{if(!full&&clip===a&&a.currentTime>=start+6)stopClip();});a.play().catch(()=>{if(clip===a){stopClip();feedback.textContent='Pulsa el botón para volver a intentar reproducir.';}});}
 const threads = document.createElementNS(ns, 'g');
 $('cg-heart').after(threads);
 const curves = [

@@ -78,8 +78,10 @@
 .finale-ink .ink-char{opacity:0;transition:opacity 65ms linear}
 .finale-ink .ink-char.ink-visible{opacity:1}
 .finale-ink .ink-word{display:inline-block;white-space:nowrap}
-#revealed .signature .ink-char{transition:opacity 180ms ease,clip-path 210ms cubic-bezier(.25,.55,.35,1);clip-path:inset(0 100% 0 0)}
-#revealed .signature .ink-char.ink-visible{clip-path:inset(0 -20% 0 -12%)}
+#revealed .signature .ink-char,
+#cg-dedication .ink-char{transition:opacity 180ms ease,clip-path 210ms cubic-bezier(.25,.55,.35,1);clip-path:inset(0 100% 0 0)}
+#revealed .signature .ink-char.ink-visible,
+#cg-dedication .ink-char.ink-visible{clip-path:inset(0 -20% 0 -12%)}
 
 
 .track .phrase-final{transition:background-color .65s ease-in-out,box-shadow .65s ease-in-out,color .65s ease-in-out,border-color .65s ease-in-out;}

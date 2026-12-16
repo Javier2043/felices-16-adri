@@ -462,30 +462,49 @@ function success(){
   if (solved.size === questions.length) finish();
   else scrollPanelIntoView('center',40);
 }
-const dedicationLines = Array.from($('cg-dedication').children, paragraph => ({
-  paragraph,
-  words: paragraph.textContent.split(' ')
-}));
+const dedication = $('cg-dedication');
+const dedicationStart = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  dedicationStart.disconnect();
+  const letters = dedication.querySelectorAll('.ink-char');
+  let index = 0;
+  function showLetter() {
+    const letter = letters[index++];
+    letter.classList.add('ink-visible');
+    if (index === letters.length) return;
+    let delay = 70;
+    if (letter.dataset.lineEnd) delay = 850;
+    else if (/[.!?…]/.test(letter.textContent)) delay = 540;
+    else if (/[,;:]/.test(letter.textContent)) delay = 280;
+    typing = setTimeout(showLetter, delay);
+  }
+  showLetter();
+});
 
 function writeDedication() {
   clearTimeout(typing);
-  for (const { paragraph } of dedicationLines) paragraph.textContent = '';
-  let line = 0;
-  let word = 0;
-  function showWord() {
-    const { paragraph, words } = dedicationLines[line];
-    const currentWord = words[word];
-    paragraph.append((word ? ' ' : '') + currentWord);
-    word++;
-    let delay = /[.!?…]$/.test(currentWord) ? 550 : /[,:]$/.test(currentWord) ? 390 : 255;
-    if (word === words.length) {
-      line++;
-      word = 0;
-      delay = 850;
+  for (const paragraph of dedication.children) {
+    const text = paragraph.textContent;
+    paragraph.classList.add('finale-ink');
+    paragraph.replaceChildren();
+    for (const token of text.split(/(\s+)/)) {
+      if (!token.trim()) {
+        paragraph.append(token);
+        continue;
+      }
+      const word = document.createElement('span');
+      word.className = 'ink-word';
+      for (const character of token) {
+        const letter = document.createElement('span');
+        letter.className = 'ink-char';
+        letter.textContent = character;
+        word.append(letter);
+      }
+      paragraph.append(word);
     }
-    if (line < dedicationLines.length) typing = setTimeout(showWord, delay);
+    paragraph.lastElementChild.lastElementChild.dataset.lineEnd = 'true';
   }
-  showWord();
+  dedicationStart.observe(dedication.firstElementChild);
 }
 
 function finish() {
@@ -507,12 +526,12 @@ form.onsubmit=e=>{e.preventDefault();if(current<0||form.hidden)return;if(isCorre
   else if(current===lastStar&&firstRiddleOfLastStarSolved&&!solved.has(lastStar))open(lastStar);
   else open(questions.findIndex((_,i)=>!solved.has(i)));
 };
-function resetGame(){partyStop();if(partyAudio){try{partyAudio.currentTime=PARTY_START;}catch(e){}}stopClip();clearTimeout(typing);solved.clear();for(const id of Object.keys(drafts))delete drafts[id];firstRiddleOfLastStarSolved=false;current=-1;root.classList.remove('complete');$('cg-final').hidden=true;surprise.hidden=true;panel.hidden=true;$('cg-start').hidden=false;nextBtn.textContent='Continuar';saveProgress();render();}
+function resetGame(){dedicationStart.disconnect();partyStop();if(partyAudio){try{partyAudio.currentTime=PARTY_START;}catch(e){}}stopClip();clearTimeout(typing);solved.clear();for(const id of Object.keys(drafts))delete drafts[id];firstRiddleOfLastStarSolved=false;current=-1;root.classList.remove('complete');$('cg-final').hidden=true;surprise.hidden=true;panel.hidden=true;$('cg-start').hidden=false;nextBtn.textContent='Continuar';saveProgress();render();}
 $('cg-reset').onclick = () => {
   resetGame();
   $('cg-start').focus();
 };
-document.addEventListener('click',e=>{if(e.target.closest('.song-play,.postscript-funds [data-background]')){if(partyActive||partyHold)partyStop();stopClip();}},true);document.addEventListener('yt-modal-open',()=>{if(partyActive||partyHold)partyStop();stopClip();});new MutationObserver(()=>{if($('revealed').hidden){partyStop();stopClip();}}).observe($('revealed'),{attributes:true,attributeFilter:['hidden']});try{const raw=localStorage.getItem(progressKey);if(raw){const saved=JSON.parse(raw);if(saved?.keySolved){cursi.querySelector('.cursi-poem')?.classList.add('acrostic-solved');keyForm.hidden=true;keySuccess.hidden=false;root.hidden=false;}if(Array.isArray(saved?.solved)){saved.solved.forEach(idx=>{if(Number.isInteger(idx)&&idx>=0&&idx<questions.length)solved.add(idx);});}if(saved?.firstRiddleOfLastStarSolved||solved.has(lastStar)){firstRiddleOfLastStarSolved=true;}if(saved?.completed&&solved.size===questions.length){root.classList.add('complete');$('cg-final').hidden=false;$('cg-start').hidden=true;surprise.hidden=false;}
+document.addEventListener('click',e=>{if(e.target.closest('.song-play,.postscript-funds [data-background]')){if(partyActive||partyHold)partyStop();stopClip();}},true);document.addEventListener('yt-modal-open',()=>{if(partyActive||partyHold)partyStop();stopClip();});new MutationObserver(()=>{if($('revealed').hidden){partyStop();stopClip();}}).observe($('revealed'),{attributes:true,attributeFilter:['hidden']});try{const raw=localStorage.getItem(progressKey);if(raw){const saved=JSON.parse(raw);if(saved?.keySolved){cursi.querySelector('.cursi-poem')?.classList.add('acrostic-solved');keyForm.hidden=true;keySuccess.hidden=false;root.hidden=false;}if(Array.isArray(saved?.solved)){saved.solved.forEach(idx=>{if(Number.isInteger(idx)&&idx>=0&&idx<questions.length)solved.add(idx);});}if(saved?.firstRiddleOfLastStarSolved||solved.has(lastStar)){firstRiddleOfLastStarSolved=true;}if(saved?.completed&&solved.size===questions.length){writeDedication();root.classList.add('complete');$('cg-final').hidden=false;$('cg-start').hidden=true;surprise.hidden=false;}
 else if (saved.keySolved) {
   for (let i = 0; i < questions.length; i++) {
     if (!solved.has(i) && saved.drafts?.[i] && typeof saved.drafts[i] === 'object')

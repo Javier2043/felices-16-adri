@@ -1,10 +1,3 @@
-const soundtrackChoices = document.querySelectorAll('.soundtrack-choice input');
-function selectSoundtrack(value) {
-  document.documentElement.classList.toggle('contraportada', value === 'contraportada');
-}
-for (const choice of soundtrackChoices) {
-  choice.addEventListener('change', () => selectSoundtrack(choice.value));
-}
 for (const row of document.querySelectorAll('#playlist .tracktop')) {
   const artwork = row.querySelector('.cover-art img');
   if (!artwork) continue;
@@ -14,6 +7,3 @@ for (const row of document.querySelectorAll('#playlist .tracktop')) {
   thumbnail.alt = '';
   row.append(thumbnail);
 }
-window.addEventListener('pageshow', () => {
-  selectSoundtrack(document.querySelector('#playlist .soundtrack-choice input:checked').value);
-});

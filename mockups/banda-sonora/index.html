@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La banda sonora de la carta · Para Adri</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --wine: #81223c;
+    --paper: #faf4e9;
+    --ink: #552736;
+    --line: #caa4a2;
+    --display: "Cormorant Garamond", Georgia, serif;
+    --ui: "DM Sans", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); }
+  main { width: min(940px, calc(100% - 36px)); margin: 0 auto; padding: 46px 0 64px; }
+  header { text-align: center; color: var(--wine); margin-bottom: clamp(26px, 5vw, 46px); }
+  header p { margin: 0; font: italic 600 clamp(25px, 5vw, 38px)/1 var(--display); }
+  h1 { margin: .16em 0 0; font: 600 clamp(38px, 7vw, 76px)/.98 var(--display); text-wrap: balance; letter-spacing: -.035em; }
+
+  .track { border: 1px solid transparent; }
+  .track + .track { border-top-color: var(--line); }
+  .track[open] {
+    margin: 10px 0;
+    border-color: var(--wine);
+    background: #f8edda url("../../assets/imagenes/texturas/hoja-algodon.webp") center / cover;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: minmax(36px, .55fr) minmax(54px, .85fr) minmax(0, 3fr) 18px;
+    align-items: center;
+    gap: clamp(10px, 3vw, 28px);
+    padding: clamp(12px, 3vw, 24px);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
+  .number { color: var(--wine); text-align: center; font: italic 500 clamp(31px, 6vw, 60px)/1 var(--display); font-variant-numeric: lining-nums; }
+  .cover { display: block; width: 100%; max-width: 115px; aspect-ratio: 1; object-fit: cover; }
+  .title { display: block; color: var(--wine); font: 600 clamp(24px, 5vw, 48px)/.96 var(--display); }
+  .artist { display: block; margin-top: .55em; font-size: clamp(10px, 1.7vw, 13px); letter-spacing: .13em; text-transform: uppercase; }
+  .chevron { width: 10px; height: 10px; border: solid var(--wine); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+  [open] .chevron { transform: translateY(3px) rotate(225deg); }
+
+  .inside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(120px, 24vw, 196px);
+    align-items: center;
+    gap: clamp(16px, 4vw, 35px);
+    padding: 0 clamp(16px, 4vw, 40px) clamp(20px, 4vw, 36px);
+  }
+  .excerpt { grid-column: 1; grid-row: 1; }
+  .location { margin: 0 0 .45rem; color: var(--wine); font-size: 11px; font-weight: 700; letter-spacing: .2em; }
+  blockquote { margin: 0; color: var(--wine); font: italic 600 clamp(23px, 3.8vw, 35px)/1.16 var(--display); }
+  .quote {
+    padding: .035em .13em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-color .35s ease;
+  }
+  .heard .quote { background-color: #efbf5990; }
+
+  .deck {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    aspect-ratio: 1.17;
+    border: 2px solid #6f4329;
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(3deg, #32150430 0 1px, #d68e5230 2px, transparent 4px 7px),
+      linear-gradient(125deg, #95613c, #522c1b 65%, #875231);
+    box-shadow: inset 0 0 0 2px #e9b5794d, 0 5px 12px #44221445;
+  }
+  .disc {
+    position: absolute;
+    top: 8%;
+    left: 6%;
+    height: 84%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    border: 1px solid #121014;
+    border-radius: 50%;
+    background:
+      repeating-radial-gradient(circle, transparent 0 2px, #e8ddff19 3px 4px),
+      conic-gradient(from 25deg, #17151b, #41404a, #171519 42%, #4b3b40 67%, #18151a 86%, #17151b);
+    box-shadow: 0 2px 6px #000b;
+    animation: spin 3.6s linear infinite paused;
+  }
+  .disc img { width: 33%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  .disc::after { content: ""; position: absolute; width: 5%; aspect-ratio: 1; background: #dfc3a0; border-radius: 50%; }
+  .playing .disc { animation-play-state: running; }
+  @keyframes spin { to { rotate: 360deg; } }
+
+  .arm {
+    position: absolute;
+    top: 14%;
+    right: 12%;
+    width: 5px;
+    height: 65%;
+    border-radius: 4px;
+    transform-origin: 50% 3%;
+    background: linear-gradient(90deg, #694925, #f8d49a 45%, #a67d48);
+    box-shadow: 1px 2px 4px #271207a0;
+    transition: rotate .38s ease;
+    rotate: -9deg;
+  }
+  .playing .arm { rotate: 30deg; }
+  .arm::before, .arm::after { content: ""; position: absolute; left: 50%; translate: -50%; background: #d7ad72; box-shadow: inset 0 0 0 1px #885735; }
+  .arm::before { width: 14px; height: 14px; top: -4px; border-radius: 50%; }
+  .arm::after { width: 9px; height: 13px; bottom: -3px; border-radius: 2px; }
+
+  .controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 17px; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .55rem .9rem;
+    color: var(--wine);
+    border: 1px solid var(--wine);
+    background: transparent;
+    border-radius: 5px;
+    text-decoration: none;
+    font: 600 13px/1.1 var(--ui);
+    cursor: pointer;
+  }
+  .play { min-width: 114px; background: var(--wine); color: #fffaf1; }
+  .play:hover { background: #64172e; }
+  .external:hover { background: #f8e6d3; }
+  .timeline { display: flex; align-items: center; min-width: min(100%, 190px); flex: 1; gap: 9px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  progress { flex: 1; width: 0; min-width: 32px; height: 7px; accent-color: var(--wine); }
+  .feedback { margin: 0; flex-basis: 100%; font-size: 13px; }
+  .feedback:empty { display: none; }
+  :focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+
+  @media (max-width: 560px) {
+    main { padding-top: 30px; }
+    summary { grid-template-columns: 35px 52px minmax(0, 1fr) 14px; }
+    .inside { grid-template-columns: 1fr; }
+    .deck { grid-column: 1; grid-row: 1; width: min(152px, 55%); justify-self: center; }
+    .excerpt { grid-row: 2; }
+    .timeline { flex-basis: 100%; order: 2; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .disc { animation: none; }
+    .arm, .quote { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p>Para Adri.</p>
+  <h1>La banda sonora de la carta</h1>
+</header>
+<section aria-label="Canciones de la carta">
+  <details class="track" open name="banda-sonora" data-audio="../../assets/audio/canciones/tu-cancion.m4a" data-start="65" data-end="83">
+    <summary>
+      <span class="number">01</span>
+      <img class="cover" src="../../assets/imagenes/portadas/tu-cancion.webp" alt="">
+      <span><span class="title">Tu canción</span><span class="artist">Alfred y Amaia</span></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="inside">
+      <div class="deck" aria-hidden="true">
+        <div class="disc"><img src="../../assets/imagenes/portadas/tu-cancion.webp" alt=""></div>
+        <span class="arm"></span>
+      </div>
+      <div class="excerpt">
+        <p class="location">PÁRRAFO 4</p>
+        <blockquote><span class="quote">“Sé que en ti puedo encontrar. Esa voz que me abriga si el tiempo va mal. Todo es perfecto si estás”</span></blockquote>
+      </div>
+      <div class="controls">
+        <button type="button" class="button play">▶ Escuchar</button>
+        <div class="timeline">
+          <progress aria-label="Progreso del fragmento" value="0" max="18"></progress>
+          <span class="time">0:00 / 0:18</span>
+        </div>
+        <a class="button external" href="https://www.youtube.com/watch?v=1IbjsLWPnAE&amp;t=65s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <p class="feedback" role="status"></p>
+      </div>
+    </div>
+  </details>
+  <details class="track" name="banda-sonora" data-audio="../../assets/audio/canciones/se-de-ti.m4a" data-start="25" data-end="40">
+    <summary>
+      <span class="number">02</span>
+      <img class="cover" src="../../assets/imagenes/portadas/se-de-ti.jpg" alt="">
+      <span><span class="title">SÉ DE TI</span><span class="artist">La Pantera</span></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="inside">
+      <div class="deck" aria-hidden="true">
+        <div class="disc"><img src="../../assets/imagenes/portadas/se-de-ti.jpg" alt=""></div>
+        <span class="arm"></span>
+      </div>
+      <div class="excerpt">
+        <p class="location">PÁRRAFO 4</p>
+        <blockquote><span class="quote">“Conozco tu historia, tu amor, tu forma de ser, cuando te conocí supe que no te iba a olvidar, hay miles de millones y te sé reconocer.”</span></blockquote>
+      </div>
+      <div class="controls">
+        <button type="button" class="button play">▶ Escuchar</button>
+        <div class="timeline">
+          <progress aria-label="Progreso del fragmento" value="0" max="15"></progress>
+          <span class="time">0:00 / 0:15</span>
+        </div>
+        <a class="button external" href="https://www.youtube.com/watch?v=66IRBm1bKJY&amp;t=25s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <p class="feedback" role="status"></p>
+      </div>
+    </div>
+  </details>
+  <details class="track" name="banda-sonora" data-audio="../../assets/audio/canciones/besos.webm" data-start="29.3" data-end="35.4">
+    <summary>
+      <span class="number">03</span>
+      <img class="cover" src="../../assets/imagenes/portadas/besos-en-guerra.png" alt="">
+      <span><span class="title">Besos en guerra</span><span class="artist">Morat y Juanes</span></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="inside">
+      <div class="deck" aria-hidden="true">
+        <div class="disc"><img src="../../assets/imagenes/portadas/besos-en-guerra.png" alt=""></div>
+        <span class="arm"></span>
+      </div>
+      <div class="excerpt">
+        <p class="location">PÁRRAFO 7</p>
+        <blockquote><span class="quote">“Aunque adviertan al soldado, si está enamorado en guerra morirá.”</span></blockquote>
+      </div>
+      <div class="controls">
+        <button type="button" class="button play">▶ Escuchar</button>
+        <div class="timeline">
+          <progress aria-label="Progreso del fragmento" value="0" max="6.099999999999998"></progress>
+          <span class="time">0:00 / 0:06</span>
+        </div>
+        <a class="button external" href="https://www.youtube.com/watch?v=1oeD2m2UQAI&amp;t=29s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <p class="feedback" role="status"></p>
+      </div>
+    </div>
+  </details>
+  <details class="track" name="banda-sonora" data-audio="../../assets/audio/canciones/la-graciosa.webm" data-start="180" data-end="191">
+    <summary>
+      <span class="number">04</span>
+      <img class="cover" src="../../assets/imagenes/portadas/la-graciosa.jpg" alt="">
+      <span><span class="title">La Graciosa</span><span class="artist">Quevedo</span></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="inside">
+      <div class="deck" aria-hidden="true">
+        <div class="disc"><img src="../../assets/imagenes/portadas/la-graciosa.jpg" alt=""></div>
+        <span class="arm"></span>
+      </div>
+      <div class="excerpt">
+        <p class="location">PÁRRAFO 8</p>
+        <blockquote><span class="quote">“quiero pasar los días contigo, quiero casarme contigo, viajar el mundo contigo, poco más yo puedo pedir.”</span></blockquote>
+      </div>
+      <div class="controls">
+        <button type="button" class="button play">▶ Escuchar</button>
+        <div class="timeline">
+          <progress aria-label="Progreso del fragmento" value="0" max="11"></progress>
+          <span class="time">0:00 / 0:11</span>
+        </div>
+        <a class="button external" href="https://www.youtube.com/watch?v=LZPLBSRnxSY&amp;t=180s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <p class="feedback" role="status"></p>
+      </div>
+    </div>
+  </details>
+  <details class="track" name="banda-sonora" data-audio="../../assets/audio/canciones/dejarte-marchar.webm" data-start="9" data-end="17">
+    <summary>
+      <span class="number">05</span>
+      <img class="cover" src="../../assets/imagenes/portadas/dejarte-marchar.jpg" alt="">
+      <span><span class="title">Dejarte marchar remix</span><span class="artist">Wos LasPalmas, Lucho RK, La Pantera y AlenGC</span></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="inside">
+      <div class="deck" aria-hidden="true">
+        <div class="disc"><img src="../../assets/imagenes/portadas/dejarte-marchar.jpg" alt=""></div>
+        <span class="arm"></span>
+      </div>
+      <div class="excerpt">
+        <p class="location">PÁRRAFO 9</p>
+        <blockquote><span class="quote">“Todos tenemos una persona que deja marca casi sin ganas, y que solamente con una muestra de cariño cambian tu forma de ver el mundo.”</span></blockquote>
+      </div>
+      <div class="controls">
+        <button type="button" class="button play">▶ Escuchar</button>
+        <div class="timeline">
+          <progress aria-label="Progreso del fragmento" value="0" max="8"></progress>
+          <span class="time">0:00 / 0:08</span>
+        </div>
+        <a class="button external" href="https://www.youtube.com/watch?v=WQBXG6FTBpA&amp;t=9s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <p class="feedback" role="status"></p>
+      </div>
+    </div>
+  </details>
+  <details class="track" name="banda-sonora" data-audio="../../assets/audio/canciones/mil-inviernos-y-mil-veranos.m4a" data-start="37" data-end="46">
+    <summary>
+      <span class="number">06</span>
+      <img class="cover" src="../../assets/imagenes/portadas/mil-inviernos-y-mil-veranos.png" alt="">
+      <span><span class="title">Mil inviernos y mil veranos</span><span class="artist">Diegales</span></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="inside">
+      <div class="deck" aria-hidden="true">
+        <div class="disc"><img src="../../assets/imagenes/portadas/mil-inviernos-y-mil-veranos.png" alt=""></div>
+        <span class="arm"></span>
+      </div>
+      <div class="excerpt">
+        <p class="location">PÁRRAFO 12</p>
+        <blockquote><span class="quote">“Que si esta vida no es para estar contigo, prefiero empezar de cero a estar con alguien distinto a tu cara, a tu pelo, a tu baile, a tu forma de amar, a tu forma de hablarme.”</span></blockquote>
+      </div>
+      <div class="controls">
+        <button type="button" class="button play">▶ Escuchar</button>
+        <div class="timeline">
+          <progress aria-label="Progreso del fragmento" value="0" max="9"></progress>
+          <span class="time">0:00 / 0:09</span>
+        </div>
+        <a class="button external" href="https://www.youtube.com/watch?v=U4bdmwBPmoM&amp;t=37s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <p class="feedback" role="status"></p>
+      </div>
+    </div>
+  </details>
+  <details class="track" name="banda-sonora" data-audio="../../assets/audio/canciones/especial-bb.mp3" data-start="75" data-end="83">
+    <summary>
+      <span class="number">07</span>
+      <img class="cover" src="../../assets/imagenes/portadas/especial-bb.jpg" alt="">
+      <span><span class="title">ESPECIAL BB</span><span class="artist">La Pantera</span></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="inside">
+      <div class="deck" aria-hidden="true">
+        <div class="disc"><img src="../../assets/imagenes/portadas/especial-bb.jpg" alt=""></div>
+        <span class="arm"></span>
+      </div>
+      <div class="excerpt">
+        <p class="location">PÁRRAFO 13</p>
+        <blockquote><span class="quote">“No sé por dónde empezar a olvidar a alguien, no sé cómo terminar de querer a alguien.”</span></blockquote>
+      </div>
+      <div class="controls">
+        <button type="button" class="button play">▶ Escuchar</button>
+        <div class="timeline">
+          <progress aria-label="Progreso del fragmento" value="0" max="8"></progress>
+          <span class="time">0:00 / 0:08</span>
+        </div>
+        <a class="button external" href="https://www.youtube.com/watch?v=RDul2PPB2LE&amp;t=75s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <p class="feedback" role="status"></p>
+      </div>
+    </div>
+  </details>
+  <details class="track" name="banda-sonora" data-audio="../../assets/audio/canciones/contigo.m4a" data-start="50" data-end="71">
+    <summary>
+      <span class="number">08</span>
+      <img class="cover" src="../../assets/imagenes/portadas/contigo.jpg" alt="">
+      <span><span class="title">CONTIGO</span><span class="artist">Lucho RK</span></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="inside">
+      <div class="deck" aria-hidden="true">
+        <div class="disc"><img src="../../assets/imagenes/portadas/contigo.jpg" alt=""></div>
+        <span class="arm"></span>
+      </div>
+      <div class="excerpt">
+        <p class="location">PÁRRAFO 13</p>
+        <blockquote><span class="quote">“Contigo bailaré aunque me tropiece, aunque se me pase el tiempo hasta no saber lo que digo”</span></blockquote>
+      </div>
+      <div class="controls">
+        <button type="button" class="button play">▶ Escuchar</button>
+        <div class="timeline">
+          <progress aria-label="Progreso del fragmento" value="0" max="21"></progress>
+          <span class="time">0:00 / 0:21</span>
+        </div>
+        <a class="button external" href="https://www.youtube.com/watch?v=gavOTxXGUJw&amp;t=50s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <p class="feedback" role="status"></p>
+      </div>
+    </div>
+  </details>
+  <details class="track" name="banda-sonora" data-audio="../../assets/audio/canciones/que-bonito-es-querer.mp3" data-start="9" data-end="61">
+    <summary>
+      <span class="number">09</span>
+      <img class="cover" src="../../assets/imagenes/portadas/que-bonito-es-querer.jpg" alt="">
+      <span><span class="title">Qué bonito es querer</span><span class="artist">Manuel Carrasco</span></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="inside">
+      <div class="deck" aria-hidden="true">
+        <div class="disc"><img src="../../assets/imagenes/portadas/que-bonito-es-querer.jpg" alt=""></div>
+        <span class="arm"></span>
+      </div>
+      <div class="excerpt">
+        <p class="location">PÁRRAFO 15</p>
+        <blockquote><span class="quote">“tiene un cañón de alegría disparando en los ojos. Y todo aquel que le mira se llena de amor. Es el ángel de la guarda para los demonios, juro que no exagero, todo es corazón. Tiene la vida más vida si la tienes cerca. Es el paraguas, no te baila el agua sin más. Tiene la risa que alivia todos los problemas, es esa palabra que escucha cada suspirar. Es una vela encendida porque si hay un día en la oscuridad, vierte un ratito en la herida, por eso es mi amigo para bien y mal.”</span></blockquote>
+      </div>
+      <div class="controls">
+        <button type="button" class="button play">▶ Escuchar</button>
+        <div class="timeline">
+          <progress aria-label="Progreso del fragmento" value="0" max="52"></progress>
+          <span class="time">0:00 / 0:52</span>
+        </div>
+        <a class="button external" href="https://www.youtube.com/watch?v=jqDEKHwpOJ0&amp;t=9s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <p class="feedback" role="status"></p>
+      </div>
+    </div>
+  </details>
+  <details class="track" name="banda-sonora" data-audio="../../assets/audio/canciones/el-principio-de-algo.m4a" data-start="10" data-end="28">
+    <summary>
+      <span class="number">10</span>
+      <img class="cover" src="../../assets/imagenes/portadas/el-principio-de-algo.jpg" alt="">
+      <span><span class="title">El principio de algo</span><span class="artist">La La Love You y Samuraï</span></span>
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="inside">
+      <div class="deck" aria-hidden="true">
+        <div class="disc"><img src="../../assets/imagenes/portadas/el-principio-de-algo.jpg" alt=""></div>
+        <span class="arm"></span>
+      </div>
+      <div class="excerpt">
+        <p class="location">PÁRRAFO 21</p>
+        <blockquote><span class="quote">“siempre que te veo solo pienso Joder. Que te diría de todo, de todo y no digo nada. Que se ha quedado un buen día, ya ves tú qué chorrada. Si no tengo el valor para soltarlo a la cara. ¿Cómo te explico yo a ti?”</span></blockquote>
+      </div>
+      <div class="controls">
+        <button type="button" class="button play">▶ Escuchar</button>
+        <div class="timeline">
+          <progress aria-label="Progreso del fragmento" value="0" max="18"></progress>
+          <span class="time">0:00 / 0:18</span>
+        </div>
+        <a class="button external" href="https://www.youtube.com/watch?v=XH9jnG1Ylwc&amp;t=10s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <p class="feedback" role="status"></p>
+      </div>
+    </div>
+  </details>
+</section>
+</main>
+<script>
+  const audio = new Audio();
+  audio.preload = 'none';
+  let active;
+  let generation = 0;
+
+  const clock = seconds => {
+    const whole = Math.max(0, Math.floor(seconds));
+    return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+  };
+
+  function showPlaying(track, playing) {
+    track.classList.toggle('playing', playing);
+    track.querySelector('.play').textContent = playing ? 'Ⅱ Pausar' : '▶ Escuchar';
+  }
+
+  function showProgress(track, elapsed) {
+    const length = Number(track.dataset.end) - Number(track.dataset.start);
+    track.querySelector('progress').value = elapsed;
+    track.querySelector('.time').textContent = clock(elapsed) + ' / ' + clock(length);
+  }
+
+  async function toggleAudio(track) {
+    const request = ++generation;
+    if (active === track && !audio.paused) {
+      audio.pause();
+      showPlaying(track, false);
+      return;
+    }
+    const feedback = track.querySelector('.feedback');
+    try {
+      if (active !== track) {
+        if (active) showPlaying(active, false);
+        audio.pause();
+        active = track;
+        audio.src = track.dataset.audio;
+        audio.currentTime = Number(track.dataset.start);
+        showProgress(track, 0);
+      }
+      await audio.play();
+      if (request !== generation || active !== track || !track.open) return;
+      feedback.textContent = '';
+      track.classList.add('heard');
+      showPlaying(track, true);
+    } catch (error) {
+      if (request !== generation) return;
+      active = undefined;
+      showPlaying(track, false);
+      feedback.textContent = 'El audio local no se ha podido reproducir. Puedes abrir el fragmento en YouTube.';
+    }
+  }
+
+  function stopAtEnd() {
+    if (!active) return;
+    audio.pause();
+    audio.currentTime = Number(active.dataset.start);
+    showPlaying(active, false);
+  }
+
+  audio.addEventListener('timeupdate', () => {
+    if (!active || audio.paused) return;
+    const start = Number(active.dataset.start);
+    const end = Number(active.dataset.end);
+    showProgress(active, Math.min(end, audio.currentTime) - start);
+    if (audio.currentTime >= end) stopAtEnd();
+  });
+  audio.addEventListener('ended', stopAtEnd);
+
+  for (const track of document.querySelectorAll('.track')) {
+    track.querySelector('.play')?.addEventListener('click', () => toggleAudio(track));
+    track.addEventListener('toggle', () => {
+      if (track.open || track !== active) return;
+      generation++;
+      audio.pause();
+      showPlaying(track, false);
+    });
+  }
+</script>
+</body>
+</html>
+

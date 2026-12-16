@@ -49,15 +49,15 @@
 .entry-guide-paper form { margin-top: 1.1rem; }
 
 @media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
-  html:has(#cover:not([hidden])) {
+  html:has(#revealed[hidden]) {
     overflow: hidden;
     overscroll-behavior: none;
   }
-  body:has(#cover:not([hidden])) {
+  body:has(#revealed[hidden]) {
     height: 100dvh;
     overflow: clip;
   }
-  main:has(> #cover:not([hidden])) { max-width: none; padding: 0; }
+  main:has(> #revealed[hidden]) { max-width: none; padding: 0; }
   #cover:not([hidden]), #entry-guide[open] {
     width: 100%;
     height: 100dvh;

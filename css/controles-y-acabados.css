@@ -178,18 +178,20 @@
 .postscript-funds {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 10px;
+  flex-wrap: nowrap;
+  gap: clamp(4px, 1.5vw, 8px);
   margin-bottom: 14px;
 }
 
 .music-postscript .postscript-funds .btn {
-  min-height: 44px;
-  padding: 6px 11px;
+  min-height: 36px;
+  padding: 5px clamp(7px, 2vw, 11px);
+  gap: 4px;
   border-color: #c9a47799;
   background: #fffaf166;
   color: var(--wine);
-  font: 500 13px/1.2 var(--type-ui, system-ui, sans-serif);
+  font: 500 clamp(11px, 3vw, 12.5px)/1.2 var(--type-ui, system-ui, sans-serif);
+  white-space: nowrap;
 }
 
 .music-postscript .postscript-funds .btn:hover {

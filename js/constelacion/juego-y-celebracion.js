@@ -347,7 +347,6 @@ function updateFinalControl() {
   const playing = clip?.dataset.christmas === 'true';
   christmasNote.setAttribute('aria-pressed', String(playing));
   christmasNote.title = playing ? 'Detener el fragmento' : 'Escuchar el fragmento';
-  christmasNote.textContent = playing ? '■' : '♪';
 }
 christmasNote.onclick = () => {
   const wasPlaying = clip?.dataset.christmas === 'true';
@@ -366,9 +365,6 @@ christmasNote.onclick = () => {
     christmasStatus.hidden = false;
   }
   audio.addEventListener('error', failed);
-  audio.addEventListener('timeupdate', () => {
-    if (clip === audio && audio.currentTime >= 182) stopClip();
-  });
   audio.addEventListener('ended', () => { if (clip === audio) stopClip(); });
   document.dispatchEvent(new Event('cg-audio-open'));
   updateFinalControl();
@@ -500,12 +496,12 @@ const dedication = $('cg-dedication');
 const dedicationStart = new IntersectionObserver(entries => {
   if (!entries.some(entry => entry.isIntersecting)) return;
   dedicationStart.disconnect();
-  const letters = dedication.querySelectorAll('.ink-char');
+  const letters = root.querySelectorAll('#cg-dedication .ink-char, .christmas-line .ink-char');
   let index = 0;
   function showLetter() {
     const letter = letters[index++];
     letter.classList.add('ink-visible');
-    if (index === letters.length) return;
+    if (index === letters.length) { christmasNote.hidden = false; return; }
     let delay = 70;
     if (letter.dataset.lineEnd) delay = 850;
     else if (/[.!?…]/.test(letter.textContent)) delay = 540;
@@ -517,7 +513,8 @@ const dedicationStart = new IntersectionObserver(entries => {
 
 function writeDedication() {
   clearTimeout(typing);
-  for (const paragraph of dedication.children) {
+  christmasNote.hidden = true;
+  for (const paragraph of [...dedication.children, ...root.querySelectorAll('.christmas-line')]) {
     const text = paragraph.textContent;
     paragraph.classList.add('finale-ink');
     paragraph.replaceChildren();

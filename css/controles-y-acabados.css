@@ -79,8 +79,10 @@
 .finale-ink .ink-char.ink-visible{opacity:1}
 .finale-ink .ink-word{display:inline-block;white-space:nowrap}
 #revealed .signature .ink-char,
+.christmas-line .ink-char,
 #cg-dedication .ink-char{transition:opacity 180ms ease,clip-path 210ms cubic-bezier(.25,.55,.35,1);clip-path:inset(0 100% 0 0)}
 #revealed .signature .ink-char.ink-visible,
+.christmas-line .ink-char.ink-visible,
 #cg-dedication .ink-char.ink-visible{clip-path:inset(0 -20% 0 -12%)}
 
 

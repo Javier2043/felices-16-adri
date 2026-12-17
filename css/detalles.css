@@ -314,3 +314,6 @@ html.light-fx #cover.physical-opening .envelope-flex-surface,html.light-fx #cons
  .music-stars,#fusion-dust{transition:opacity 2s}
 }
 body:has(#cg-party.afterglow:not(.fx-rest)) :is(.music-stars,#fusion-dust){opacity:0!important}
+
+/* The lyric spans belong to the paragraph, not to the list metadata. */
+#playlist .phrase-final .cue-word{display:inline;font:inherit;color:inherit}

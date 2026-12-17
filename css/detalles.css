@@ -132,3 +132,38 @@
 .envelope-flight-label.paper-greeting::before,.envelope-flight-label.paper-greeting::after{
   content:"";width:var(--rule-width);height:1px;background:var(--rule-fill);opacity:.7;
 }
+
+/* Cielo y dedicatoria */
+#constellation #cg-heart{stroke:#f6d79a;stroke-width:1.55;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:none}
+#constellation.complete #cg-heart{stroke-dashoffset:0;fill:#d7a35b22;transition:stroke-dashoffset 1.75s .12s ease-in-out,fill 1.6s .6s ease}
+#constellation.complete #cg-heart-guide{opacity:0;transition:opacity 1.5s}
+#constellation #cg-final{border-top:none;scroll-margin-top:12px}
+#cg-final::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 158px at 50% 158px,#af6f542c,transparent),radial-gradient(ellipse 50% 42% at 50% 50%,#49375545,transparent)}
+#constellation #cg-final #cg-dedication p{font:400 clamp(21px,5vw,25px)/1.52 "Patrick Hand","Segoe Print",cursive;color:#fff4df;overflow-wrap:anywhere;margin:1.05em auto}
+#constellation .christmas-line{display:block}
+#constellation #cg-final .read-dedication-now{font:inherit;font-size:.81rem;min-height:44px;background:transparent;color:#f2d8ab;border:1px solid #e8c88955;padding:6px 16px}
+#cg-final .pen-word{display:inline-block;max-width:100%;opacity:0}
+#cg-final .pen-word.written{opacity:1;animation:ink-flow var(--stroke-time) ease-out backwards}
+@keyframes ink-flow{from{opacity:0;text-shadow:0 0 5px #ffe3a8}to{opacity:1;text-shadow:none}}
+@supports (mask-image:linear-gradient(black,transparent)){
+ #cg-final .pen-word.written{animation-name:stroke-flow}
+ @keyframes stroke-flow{
+  from{mask-image:linear-gradient(105deg,black 30%,transparent 65%);mask-size:350% 100%;mask-position:100% 50%}
+  to{mask-image:linear-gradient(105deg,black 30%,transparent 65%);mask-size:350% 100%;mask-position:0 50%}
+ }
+}
+#constellation.complete #cg-sky{background-color:transparent}
+#constellation.complete #cg-sky::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse closest-side,#edba661a,transparent)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.light-fx) #cg-depth-stars{animation:near-sky 11s ease-in-out infinite alternate}
+ html:not(.light-fx) #cg-dust{animation:far-sky 19s ease-in-out infinite alternate}
+ @keyframes near-sky{from{transform:translate(-3px,5px)}to{transform:translate(5px,-6px)}}
+ @keyframes far-sky{to{transform:translate(-2px,3px)}}
+ #constellation.party-mode #cg-final{animation:none}
+ #constellation.party-mode #cg-party:not([hidden]){animation:last-song-in 1.35s cubic-bezier(.2,.65,.25,1) both}
+ #constellation.party-mode #cg-party::after{animation:last-light 2.45s both}
+}
+@media(prefers-reduced-motion:reduce){
+ #constellation.complete #cg-heart,#constellation.complete #cg-heart-guide,#constellation::before{transition:none}
+ #constellation .cg-gold-thread,#constellation .cg-spark,#constellation .pen-word{animation:none!important;opacity:1}
+}

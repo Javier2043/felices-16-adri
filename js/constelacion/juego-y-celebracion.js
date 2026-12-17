@@ -333,10 +333,12 @@ partyBtn.onclick = () => {
   partyFresh = true;
   surprise.hidden = true;
   party.hidden = false;
+  cancelFinalScroll();
+  completeInk();
   root.classList.add('party-mode');
   document.dispatchEvent(new Event('adri-final-surprise-opened'));
   partyPlay();
-  party.scrollIntoView({block: 'center', behavior: 'smooth'});
+  party.scrollIntoView({block: 'center', behavior: quietFinal.matches ? 'instant' : 'smooth'});
 };
 function silenceConstellationAudio(){if(clip){clip.pause();stopClip();}if(partyAudio&&!partyAudio.paused){cancelAnimationFrame(partyRaf);partyRaf=0;party.classList.remove('party-playing');partyAudio.pause();}}
 window.addEventListener('pagehide',silenceConstellationAudio);
@@ -493,49 +495,86 @@ function success(){
   else scrollPanelIntoView('center',40);
 }
 const dedication = $('cg-dedication');
+const quietFinal = matchMedia('(prefers-reduced-motion: reduce)');
+const inkLines = [...dedication.children, ...root.querySelectorAll('.christmas-line')];
+const originalLines = inkLines.map(line => line.textContent);
+const showAll = document.createElement('button');
+showAll.type = 'button';
+showAll.className = 'read-dedication-now';
+showAll.textContent = 'Mostrar texto completo';
+showAll.hidden = true;
+dedication.before(showAll);
+
+function completeInk() {
+  clearTimeout(typing);
+  dedicationStart.disconnect();
+  inkLines.forEach((line,i) => {line.textContent = originalLines[i];});
+  showAll.hidden = true;
+  christmasNote.hidden = false;
+}
+showAll.onclick = () => {
+  completeInk();
+  dedication.tabIndex = -1;
+  dedication.focus({preventScroll:true});
+};
+quietFinal.addEventListener?.('change', () => {
+  if (quietFinal.matches && !showAll.hidden) completeInk();
+});
+
 const dedicationStart = new IntersectionObserver(entries => {
   if (!entries.some(entry => entry.isIntersecting)) return;
   dedicationStart.disconnect();
-  const letters = root.querySelectorAll('#cg-dedication .ink-char, .christmas-line .ink-char');
-  let index = 0;
-  function showLetter() {
-    const letter = letters[index++];
-    letter.classList.add('ink-visible');
-    if (index === letters.length) { christmasNote.hidden = false; return; }
-    let delay = 70;
-    if (letter.dataset.lineEnd) delay = 850;
-    else if (/[.!?…]/.test(letter.textContent)) delay = 540;
-    else if (/[,;:]/.test(letter.textContent)) delay = 280;
-    typing = setTimeout(showLetter, delay);
+  const words = root.querySelectorAll('#cg-dedication .pen-word, .christmas-line .pen-word');
+  let i = 0;
+  function stroke() {
+    const word = words[i++];
+    if (!word) return completeInk();
+    const text = word.textContent;
+    const duration = Math.min(515, 155 + text.length * 38);
+    word.style.setProperty('--stroke-time',duration+'ms');
+    word.classList.add('written');
+    const pause = !word.nextElementSibling ? 460 : /[.!?…]$/.test(text) ? 300 : /[,;:]$/.test(text) ? 140 : -82;
+    typing = setTimeout(stroke, duration + pause);
   }
-  showLetter();
+  stroke();
 });
 
 function writeDedication() {
   clearTimeout(typing);
+  dedicationStart.disconnect();
+  if (quietFinal.matches) return completeInk();
   christmasNote.hidden = true;
-  for (const paragraph of [...dedication.children, ...root.querySelectorAll('.christmas-line')]) {
-    const text = paragraph.textContent;
-    paragraph.classList.add('finale-ink');
-    paragraph.replaceChildren();
-    for (const token of text.split(/(\s+)/)) {
-      if (!token.trim()) {
-        paragraph.append(token);
-        continue;
-      }
+  showAll.hidden = false;
+  inkLines.forEach((line,i) => {
+    const paragraph = document.createDocumentFragment();
+    for (const token of originalLines[i].split(/(\s+)/)) {
+      if (!token.trim()) { paragraph.append(token); continue; }
       const word = document.createElement('span');
-      word.className = 'ink-word';
-      for (const character of token) {
-        const letter = document.createElement('span');
-        letter.className = 'ink-char';
-        letter.textContent = character;
-        word.append(letter);
-      }
+      word.className = 'pen-word';
+      word.textContent = token;
       paragraph.append(word);
     }
-    paragraph.lastElementChild.lastElementChild.dataset.lineEnd = 'true';
-  }
+    line.replaceChildren(paragraph);
+  });
   dedicationStart.observe(dedication.firstElementChild);
+}
+let cancelFinalScroll = () => {};
+function showEnding(newlyCompleted) {
+  cancelFinalScroll();
+  const scrollToFinal = () => {
+    if (!root.hidden && root.classList.contains('complete') && !root.classList.contains('party-mode'))
+      $('cg-final').scrollIntoView({block:'start', behavior:quietFinal.matches ? 'instant' : 'smooth'});
+  };
+  if (!newlyCompleted || quietFinal.matches) return scrollToFinal();
+  sky.scrollIntoView({block:'center',behavior:'smooth'});
+  const events = ['pointerdown','wheel','keydown','touchstart'];
+  const timer = setTimeout(() => {cancelFinalScroll(); scrollToFinal();},2200);
+  cancelFinalScroll = () => {
+    clearTimeout(timer);
+    for (const type of events) window.removeEventListener(type,cancelFinalScroll);
+    cancelFinalScroll = () => {};
+  };
+  for (const type of events) window.addEventListener(type,cancelFinalScroll,{passive:true});
 }
 
 function finish() {
@@ -550,7 +589,7 @@ function finish() {
   saveProgress();
   if (newlyCompleted) document.dispatchEvent(new Event('adri-constellation-completed'));
   if (newlyCompleted) writeDedication();
-  document.getElementById('cg-final').scrollIntoView({block: 'start', behavior: 'smooth'});
+  showEnding(newlyCompleted);
 }
 form.onsubmit=e=>{e.preventDefault();if(current<0||form.hidden)return;if(isCorrectAnswer(currentRiddle(),input.value))success();else{feedback.textContent='No es esa palabra. Prueba otra vez o utiliza una pista.';saveProgress();}};hintBtn.onclick=()=>revealHint();$('cg-start').onclick=()=>open(0);nextBtn.onclick=()=>{
   if(solved.size===questions.length)finish();
@@ -558,6 +597,7 @@ form.onsubmit=e=>{e.preventDefault();if(current<0||form.hidden)return;if(isCorre
   else open(questions.findIndex((_,i)=>!solved.has(i)));
 };
 function resetGame() {
+  cancelFinalScroll();
   dedicationStart.disconnect();
   partyStop();
   if (partyAudio) {

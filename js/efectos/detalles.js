@@ -6,6 +6,13 @@
   const cover = byId('cover'), party = byId('cg-party');
   const light = () => reduce.matches || root.classList.contains('light-fx');
   if (navigator.connection?.saveData || navigator.deviceMemory <= 2) root.classList.add('light-fx');
+  // Pause only looping decorations, never the reader or opening animations.
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('fx-rest',!entry.isIntersecting);
+    }, {rootMargin:'48px 0px'});
+    document.querySelectorAll('#cover,#cg-sky,#cg-party,.vinyl-deck').forEach(el => visibility.observe(el));
+  }
   function assess() {
     if (light() || document.hidden) return;
     let last = 0, count = 0, slow = 0;

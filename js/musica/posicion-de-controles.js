@@ -58,6 +58,7 @@
     tools.append(collapseBtn, topBtn);
     document.body.append(tools);
 
+    let aboveThreshold = false;
     function syncTools() {
       if (revealed.hidden) {
         tools.hidden = true;
@@ -65,7 +66,7 @@
       }
       const openDetails = [...revealed.querySelectorAll('.track details[open]')];
       const showCollapse = openDetails.length > 0;
-      const showTop = window.scrollY > 260;
+      const showTop = aboveThreshold = window.scrollY > 260;
       collapseBtn.hidden = !showCollapse;
       if (showCollapse) collapseBtn.textContent = openDetails.length > 1 ? `Plegar (${openDetails.length})` : 'Plegar pista';
       topBtn.hidden = !showTop;
@@ -77,10 +78,12 @@
       syncTools();
     });
     topBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     });
 
-    window.addEventListener('scroll', syncTools, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (!revealed.hidden && (window.scrollY > 260) !== aboveThreshold) syncTools();
+    }, { passive: true });
     document.addEventListener('toggle', syncTools, true);
     new MutationObserver(syncTools).observe(revealed, { attributes: true, attributeFilter: ['hidden'] });
     syncTools();

@@ -5,18 +5,33 @@
   // Measure the layout position without the previous frame's visual offset.
   const cards = Array.from(document.querySelectorAll('#playlist .track'), card => {
     card.style.animation = 'none';
-    return {card, shift:0, opacity:1};
+    return {card, details:card.querySelector('details'), shift:0, opacity:1};
   });
+  const panel = document.getElementById('revealed');
+  const nearby = new Set(cards);
   let frame = 0;
+  if ('IntersectionObserver' in window) {
+    const byCard = new Map(cards.map(state => [state.card,state]));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const state = byCard.get(entry.target);
+        if (entry.isIntersecting) nearby.add(state);
+        else if (!state.entry) nearby.delete(state);
+      }
+      refreshCards();
+    }, {rootMargin:'240px 0px'});
+    cards.forEach(({card}) => observer.observe(card));
+  }
   function refreshCards() {
-    if (!frame) frame = requestAnimationFrame(paintCards);
+    if (!frame && !panel.hidden && nearby.size) frame = requestAnimationFrame(paintCards);
   }
   function paintCards() {
     frame = 0;
     const height = document.documentElement.clientHeight;
-    const boxes = cards.map(({card}) => card.getBoundingClientRect());
+    const active = cards.filter(state => nearby.has(state));
+    const boxes = active.map(({card}) => card.getBoundingClientRect());
     let order = 0;
-    cards.forEach((state, i) => {
+    active.forEach((state, i) => {
       const {card, shift} = state;
       const box = boxes[i];
       if (!box.height) return;
@@ -29,6 +44,12 @@
         return;
       }
       const top = box.top - shift;
+      // The sticky heading needs an opaque backing only when text passes underneath.
+      const pinned = state.details.open && top < -8;
+      if (state.pinned !== pinned) {
+        state.pinned = pinned;
+        card.classList.toggle('heading-pinned', pinned);
+      }
       const bottom = height - top - box.height;
       const visible = box.height + Math.min(top, bottom);
       const range = Math.min(155, height * .27, box.height * .92);
@@ -51,12 +72,19 @@
       card.style.transform = offset ? 'translate3d(0,' + offset + 'px,0)' : '';
     });
   }
+  panel.addEventListener('toggle', refreshCards, true);
   window.addEventListener('scroll', refreshCards, {passive:true});
   window.addEventListener('resize', refreshCards);
   document.addEventListener('focusin', refreshCards);
   document.addEventListener('focusout', refreshCards);
+  function refreshAll() {
+    cards.forEach(({card}) => { card.style.opacity = card.style.transform = ""; });
+    cards.forEach(state => {state.shift = 0; state.opacity = -1;});
+    refreshCards();
+  }
   document.addEventListener('adri-envelope-opened', refreshCards);
-  reduce.addEventListener?.('change', refreshCards);
+  document.addEventListener('visibilitychange', refreshCards);
+  reduce.addEventListener?.('change', refreshAll);
   if ('ResizeObserver' in window) {
     const resize = new ResizeObserver(refreshCards);
     cards.forEach(({card}) => resize.observe(card));

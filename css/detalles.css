@@ -167,3 +167,46 @@
  #constellation.complete #cg-heart,#constellation.complete #cg-heart-guide,#constellation::before{transition:none}
  #constellation .cg-gold-thread,#constellation .cg-spark,#constellation .pen-word{animation:none!important;opacity:1}
 }
+
+/* Movimientos de los controles y pausa de adornos que no se ven. */
+#cg-sky.fx-rest :is(#cg-dust,#cg-depth-stars,.cg-spark,.cg-depth-star,.cg-star),
+#cg-sky.fx-rest::before,#cg-party.fx-rest :is(.party-fx *,.party-disc img,.party-player),
+#cover.fx-rest:not(.physical-opening) :is(.sparkles i,.envelope),
+#cover.fx-rest:not(.physical-opening) .envelope::after,
+.vinyl-deck.fx-rest .record::before,
+body:has(dialog[open]) :is(.music-stars *,#fusion-dust i,.artisan-star),
+body:has(#entry-guide[open]) #cover .sparkles i{animation-play-state:paused!important}
+:where(button,.btn,summary){touch-action:manipulation;-webkit-tap-highlight-color:#bc874225}
+:where(button,.btn,summary):focus-visible{outline:2px solid #bd8c44;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ :where(.letter-nav button,.letter-actions button,.dialog-close,.reading-full,#entry-guide button,#cg-final button,#cg-panel button,.back-actions button,.btn):not(:disabled):active{scale:.97;filter:brightness(.93)}
+ #playlist .tracktop .sleeve-cover{transition:scale .18s ease,filter .18s ease}
+ #playlist summary:active .sleeve-cover{scale:.945;filter:brightness(.93)}
+ #pdf-dialog .dialog-head,#pdf-dialog .letter-nav{animation:section-arrival .24s ease-out}
+ #cg-final .read-dedication-now:focus-visible{outline:2px solid #ffdf9a}
+}
+@media(prefers-reduced-motion:reduce){
+ .music-stars *,#fusion-dust i,#cover .envelope,#cover .sparkles i,.artisan-star{animation:none!important}
+ #playlist .track *,#pdf-dialog .ink-char,.end .ink-char{transition:none!important}
+}
+@media(max-width:365px){
+ #pdf-dialog .letter-nav{gap:3px}
+ #pdf-dialog .letter-nav button{padding-inline:7px;min-height:44px}
+ #pdf-dialog .letter-nav-status{font-size:clamp(13px,4.35vw,16px)}
+ #playlist .tracktop>div:nth-child(2){overflow-wrap:anywhere}
+}
+
+#playlist .track details[open]>summary{
+  isolation:isolate;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#playlist .track details[open]>summary::before{
+  content:"";display:block!important;position:absolute;inset:-8px -8px -15px;
+  pointer-events:none;z-index:-1;opacity:0;background:linear-gradient(to bottom,#f4e9dc calc(100% - 14px),transparent);
+  transition:opacity .14s ease;
+}
+#playlist .track.heading-pinned details[open]>summary::before{opacity:1}
+#playlist :is(button,a,summary),#constellation button{scroll-margin-block:90px calc(88px + var(--song-bar-height,0px))}
+#quick-nav-tools button{min-height:40px}
+@media(prefers-reduced-motion:reduce){
+ #playlist .track details[open]>summary::before{transition:none}
+}

@@ -10,7 +10,10 @@ const parts=elements.map(el=>{
  el.replaceChildren(measure,live);return chars;
 });
 const allChars=parts.flat();function reset(){if(!active&&!timers.length)return;timers.forEach(clearTimeout);timers=[];active=false;allChars.forEach(c=>c.classList.remove('ink-visible'));}
+const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+quiet.addEventListener?.('change',()=>{reset();schedule();});
 function play(){if(active||panel.hidden)return;active=true;
+ if(quiet.matches){allChars.forEach(c=>c.classList.add('ink-visible'));return;}
  let delay=80;parts.forEach((chars,i)=>{for(const c of chars){timers.push(setTimeout(()=>c.classList.add('ink-visible'),delay));delay+=i===0?48:i===1?23:155;}delay+=i===2?0:180;});}
 // Observe only the actual greeting, not the much taller secret-game section.
 function check(){if(panel.hidden){reset();return;}const first=elements[0].getBoundingClientRect(),last=elements[2].getBoundingClientRect(),h=window.innerHeight;if(first.top<h*.88&&last.bottom>h*.12){play();}else if(first.top>=h||last.bottom<=0){if(active)reset();}}

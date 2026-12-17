@@ -245,7 +245,10 @@
     if(party.classList.contains("afterglow"))return;
     finishInk?.cancel();
     party.classList.add('afterglow');
-    if(!reduce.matches && wish?.animate)finishInk=write(wish,5200);
+    if(!reduce.matches && wish?.animate){
+      finishInk=write(wish,4000);
+      finishInk.effect.updateTiming({delay:7850,fill:'backwards'});
+    }
   });
   new MutationObserver(()=>{
     if(party.hidden){
@@ -347,3 +350,4 @@
     requestAnimationFrame(reposition);
   },{once:true});
 })();
+

@@ -1,0 +1,56 @@
+/* Superficies y controles */
+#fusion-mini{background:linear-gradient(115deg,#fffdfaeb,#fff3e1dc)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+#playlist .number{position:relative}
+#playlist .heard-mark{position:absolute;top:100%;left:0;width:100%;text-align:center;font:12px system-ui;color:#886426}
+#playlist .card-stock{overflow:visible}
+#playlist .card-stock img,#playlist .card-stock::after{border-radius:inherit}
+#playlist .card-stock::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fibres),linear-gradient(110deg,#884053,#521729);border:1px solid #b68750}
+#playlist .card-stock img{position:relative}
+#playlist details[open] .card-stock img,#playlist details[open] .card-stock::after{transform:translate(5%,-10%) rotate(-4deg);transform-origin:bottom left}
+.metal-glint{opacity:0;stroke-dasharray:6 60}
+.song-play,#cg-music{position:relative}
+.play-ring{position:absolute;pointer-events:none;left:calc(50% - 17px);top:calc(50% - 17px);width:34px;height:34px;border-radius:50%;border:1px solid #cda059}
+.paper-flash{position:absolute;inset:-40%;pointer-events:none;z-index:8;background:radial-gradient(ellipse closest-side at 50% 35%,#fff5bdb0,#f6ba531c 55%,transparent 98%)}
+#letter-pages .letter-page:nth-child(odd):not(.book-cover-page)::after{background-position:center,center,center,38% 65%;background-size:auto,auto,100% 100%,124% auto}
+#letter-pages .letter-page:nth-child(3n):not(.book-cover-page)::after{opacity:.32}
+#letter-pages .letter-manuscript-mark.is-song-active::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#bc843a88 8%,#bc843aaa 87%,transparent);transform-origin:left}
+#letter-pages .letter-song-phrase{background-image:linear-gradient(#ba833d99,#ba833d99);background-repeat:no-repeat;background-size:100% 1px;background-position:0 100%}
+#pdf-dialog .dialog-head strong:has(.page-signature:not([hidden])) .letter-heading{display:none}
+.javi-ink{display:block;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;width:125px}
+#pdf-dialog .page-signature .javi-ink{width:82px;color:#99621f}
+#letter-pages,.book-stage{transform-origin:8% center}
+#cg-party .open-ending{font-size:14px;margin:6px auto 0}
+#cg-party .open-ending[hidden]{display:none}
+#last-scene[open]{display:grid;place-items:center;position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;box-sizing:border-box;margin:0;padding:24px 24px 85px;background:#060507;border:0;border-radius:0;color:#ffefcf;text-align:center;overflow:auto}
+#last-scene::backdrop{background:transparent}
+#last-scene #last-line{font:italic 500 clamp(26px,7vw,46px)/1.32 "Cormorant Garamond",Georgia,serif;max-width:19em;margin:auto;text-wrap:balance;color:inherit}
+#last-scene .javi-ink{color:#ecc47d;margin:24px auto 0}
+#last-scene button{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));border:1px solid #debd8566;border-radius:28px;padding:12px 22px;background:#191618;color:#ffebc9;font:14px system-ui}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.light-fx) #cover:not(.physical-opening,.fx-rest) .envelope{animation:breathing-letter 7s ease-in-out infinite}
+ @keyframes breathing-letter{50%{translate:0 -3px}}
+ #cover.physical-opening{background-image:radial-gradient(ellipse closest-side,#fff3d98c,transparent)}
+ #playlist .card-stock img,#playlist .card-stock::after{transition:transform .75s cubic-bezier(.27,.1,.23,1);transform-origin:bottom left}
+ html:not(.light-fx) .fusion-playing .vinyl-deck:not(.fx-rest) .metal-glint{animation:arm-shine 5.2s ease-in-out infinite}
+ @keyframes arm-shine{0%,55%{stroke-dashoffset:7;opacity:0}67%{opacity:.95}94%,100%{opacity:0;stroke-dashoffset:-53}}
+ #letter-pages .letter-manuscript-mark.is-song-active::after{animation:underline-ink 1s .25s ease both}
+ @keyframes underline-ink{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ #letter-pages .letter-song-phrase{animation:underline-typed 1.1s ease both}
+ @keyframes underline-typed{from{background-size:0 1px}}
+ #constellation.complete #cg-sky::after{animation:wave-light 2s .15s ease-out both}
+ @keyframes wave-light{0%{scale:.1;opacity:0}36%{opacity:1;background:radial-gradient(ellipse closest-side,transparent 30%,#ffdc8550 61%,transparent 96%)}100%{scale:1.16;opacity:0}}
+ #constellation .cg-gold-thread{animation-duration:1.05s}
+ #constellation #cg-party.afterglow .last-spark{animation:star-heart 5.6s ease-in-out both,three-beats .75s 5.6s ease-in-out 3,heart-away 1.45s 11.9s ease-in forwards}
+ @keyframes three-beats{0%,100%{transform:scale(1)}30%{transform:scale(1.24)}62%{transform:scale(1.05)}76%{transform:scale(1.13)}}
+ @keyframes heart-away{to{translate:0 -27px;opacity:0}}
+ #constellation #cg-party.afterglow>p:last-child{font-family:Sacramento,"Cormorant Garamond",cursive;font-size:clamp(23px,6vw,32px);line-height:1.25;transition:opacity .6s 7.85s}
+ #last-scene[open]{animation:fade-last 1.6s both}
+ #last-scene[open] #last-line{animation:fade-last 2s 1.3s both}
+ @keyframes fade-last{from{opacity:0}to{opacity:1}}
+ .javi-ink path{stroke-dasharray:1;animation:sign-javi .85s var(--sign-start,.2s) linear both}
+ .javi-ink path:nth-child(2){animation-delay:calc(var(--sign-start,.2s) + .85s)}
+ .javi-ink path:last-child{animation-delay:calc(var(--sign-start,.2s) + 1.7s);animation-duration:.46s}
+ #last-scene{--sign-start:3.2s}
+ @keyframes sign-javi{0%{stroke-dashoffset:1;opacity:0}4%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+}
+html.light-fx #fusion-mini{backdrop-filter:none;-webkit-backdrop-filter:none}

@@ -558,9 +558,12 @@
     if (canvas.width !== canvasWidth) canvas.width = canvasWidth;
     if (canvas.height !== canvasHeight) canvas.height = canvasHeight;
 
+    const strips = single ? 36 : Math.min(36, Math.max(22, Math.round(width / 11)));
+    const grip = gesture ? Math.max(-1, Math.min(1, 2 * (gesture.y - rect.top) / height - 1)) : .34;
     turning = {
+      grip, strips, edges:new Float32Array(strips+1), rises:new Float32Array(strips+1),
       forward, destination, image, reverseImage, width, height, ratio, single, inset, progress: 0,
-      cover: source === 0, strips: single ? 32 : Math.min(36, Math.max(22, Math.round(width / 11))),
+      cover: source === 0,
       verticalLift: Math.min(40, Math.max(8, (viewport.clientHeight - height) / 2 - 2)),
       paper: !single && source > 0 && paperTexture.naturalWidth ? ctx.createPattern(paperTexture, 'repeat') : null
     };
@@ -578,11 +581,12 @@
 
   function paint() {
     const { forward, image, reverseImage, width, height, ratio, progress, cover, strips, verticalLift, paper } = turning;
-    const { single, inset } = turning;
+    const { single, inset, grip, edges, rises } = turning;
     const rotation = (forward ? progress : 1 - progress) * (single ? (cover ? .58 : .76) : 1);
     const angle = Math.PI * rotation;
     const lift = Math.sin(angle);
-    const curl = lift * (cover ? .1 : 1.78);
+    const curl = lift * (cover ? .08 : 2.12);
+    const strength = Math.sin(Math.PI * progress);
     const perspective = width * 4.3;
     const stripWidth = width / strips;
     const sourceWidth = image.naturalWidth / strips;
@@ -592,13 +596,34 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(ratio, 0, 0, ratio, width * inset * ratio, height * (single ? .11 : .2) * ratio);
 
-    if (lift > .01) {
-      const shade = ctx.createLinearGradient(0, 0, width * (.27 + lift * .73), 0);
-      shade.addColorStop(0, `rgba(46,27,17,${lift * .34})`);
-      shade.addColorStop(.42, `rgba(46,27,17,${lift * .12})`);
-      shade.addColorStop(1, 'rgba(46,27,17,0)');
+    // Project the curved sheet once. The silhouette also locates the cast shadow.
+    let x = 0, depth = 0, crest = 0, farEdge = 0;
+    const bend = cover || !single ? 0 : grip * strength * Math.min(height * .034, 16, verticalLift * .45);
+    const arch = Math.min(verticalLift, height * .1) - Math.abs(bend);
+    for (let i = 1; i <= strips; i++) {
+      const u = (i - .5) / strips;
+      const theta = angle + curl * (u - .5 + .18 * u * (1 - u));
+      x += Math.cos(theta) * stripWidth;
+      depth += Math.sin(theta) * stripWidth;
+      edges[i] = x * perspective / (perspective - depth);
+      rises[i] = -arch * depth / width;
+      if (edges[i] > edges[crest]) crest = i;
+      farEdge = Math.min(farEdge, edges[i]);
+    }
+    const ridge = edges[crest];
+    if (strength > .005) {
+      const edgeX = single || rotation < .5 ? ridge : farEdge;
+      const direction = edgeX < 0 ? -1 : 1;
+      const reach = direction * width * (.065 + .29 * lift);
+      const shade = ctx.createLinearGradient(edgeX - reach * .05, 0, edgeX + reach, 0);
+      shade.addColorStop(0, '#391d10');
+      shade.addColorStop(.24, '#4c281684');
+      shade.addColorStop(.65, '#60391c25');
+      shade.addColorStop(1, '#60391c00');
+      ctx.globalAlpha = strength * .43;
       ctx.fillStyle = shade;
-      ctx.fillRect(0, 0, width, height);
+      ctx.fillRect(edgeX, 0, direction * width - edgeX, height);
+      ctx.globalAlpha = 1;
     }
 
     const reverse = single ? null : ctx.createLinearGradient(-width, 0, width * .12, 0);
@@ -606,38 +631,28 @@
     reverse?.addColorStop(.64, cover ? '#834858' : '#e3ccae38');
     reverse?.addColorStop(1, cover ? '#593141' : '#876c4d72');
 
-    let x = 0;
-    let depth = 0;
-    let left = 0;
-    let top = 0;
+    let left = 0, top = 0;
+    const sliceWidth = face.width / strips;
+    let mirrored = false;
     for (let i = 0; i < strips; i++) {
-      const turnAngle = angle + curl * ((i + .5) / strips - .5);
-      const cosine = Math.cos(turnAngle);
-      x += cosine * stripWidth;
-      depth += Math.sin(turnAngle) * stripWidth;
-      const scale = perspective / (perspective - depth);
-      const right = x * scale;
-      const nextTop = -verticalLift * depth / width;
+      const right = edges[i+1];
+      const nextTop = rises[i+1];
       const strip = right - left;
+      const cosine = Math.min(1, Math.abs(strip)/stripWidth);
       if (single) {
-        // Skip invisible strips and avoid clipping paths and blend passes per strip.
-        if (Math.max(left, right) >= -inset * width && Math.abs(strip) > .05) {
-          const slice = face.width / strips;
+        if (left < -inset * width && right <= left) break;
+        if (Math.abs(strip) > .035) {
           const y = (top + nextTop) * .5;
-          const w = Math.abs(strip) + .75;
-          const x0 = Math.min(left, right);
+          const skew = bend * ((i + .5) / strips) ** 2;
+          const w = Math.abs(strip) + .65;
           const h = height - 2 * y;
-          if (strip > 0) {
-            ctx.drawImage(face, i * slice, 0, slice, face.height, x0, y, w, h);
-          } else {
-            ctx.setTransform(-ratio, 0, 0, ratio, width * inset * ratio, height * .11 * ratio);
-            ctx.drawImage(back, i * slice, 0, slice, back.height, -left, y, w, h);
-            ctx.setTransform(ratio, 0, 0, ratio, width * inset * ratio, height * .11 * ratio);
+          const flip = strip < 0;
+          if (mirrored !== flip) {
+            ctx.scale(-1, 1);
+            mirrored = flip;
           }
-          ctx.fillStyle = '#402717';
-          ctx.globalAlpha = .22 * (1 - Math.abs(cosine));
-          ctx.fillRect(x0, y, w, h);
-          ctx.globalAlpha = 1;
+          ctx.drawImage(flip ? back : face, i * sliceWidth, 0, sliceWidth, face.height,
+            flip ? -left : left, y + skew, w, h);
         }
       } else if (Math.abs(strip) > .05) {
         const front = strip > 0;
@@ -691,6 +706,26 @@
       }
       left = right;
       top = nextTop;
+    }
+    // One continuous wash across the paper avoids stripes between adjacent slices.
+    if (single && strength > .005 && ridge > 1) {
+      ctx.setTransform(ratio, 0, 0, ratio, width * inset * ratio, height * .11 * ratio);
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      for (let i=1; i<=crest; i++) ctx.lineTo(edges[i], rises[i] + bend*(i/strips)**2);
+      for (let i=crest; i>=0; i--) ctx.lineTo(edges[i], height - rises[i] + bend*(i/strips)**2);
+      ctx.closePath();
+      const gloss = ctx.createLinearGradient(0,0,ridge,0);
+      gloss.addColorStop(0,'#41211054');
+      gloss.addColorStop(.24,'#93522808');
+      gloss.addColorStop(.62,'#fffaf244');
+      gloss.addColorStop(.88,'#74401c29');
+      gloss.addColorStop(.98,'#44231155');
+      gloss.addColorStop(1,'#fff1c859');
+      ctx.fillStyle = gloss;
+      ctx.globalAlpha = strength;
+      ctx.fill();
+      ctx.globalAlpha = 1;
     }
   }
 

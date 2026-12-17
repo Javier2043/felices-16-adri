@@ -53,6 +53,19 @@
 <link rel="stylesheet" href="css/acabados-fisicos.css?v=4">
 <script defer src="js/musica/vista-banda-sonora.js?v=4"></script>
 <link rel="stylesheet" href="css/detalles.css?v=10">
+<style id="compact-mobile-bottom-controls">
+@media(max-width:600px){
+body #quick-nav-tools{left:6px;max-width:38vw;box-sizing:border-box;padding:2px;gap:2px}
+body #quick-nav-tools button{min-width:0;min-height:32px;padding:3px 5px;font-size:10px;letter-spacing:0}
+body #background-music-controls{right:6px;max-width:calc(62vw - 18px);box-sizing:border-box;padding:2px;gap:2px;align-items:center}
+body #background-music-controls #background-music-disclosure{width:32px;height:32px;min-height:32px;font-size:19px}
+body #background-music-options{min-width:0;flex:1;gap:2px;padding:0;flex-wrap:wrap}
+body #background-music-options #background-music-toggle,body #background-music-options #background-music-select{min-height:30px;min-width:0;padding:3px 5px;font-size:10px;letter-spacing:0;max-width:100%}
+body #background-music-options #background-music-toggle{flex:1 1 auto;white-space:normal}
+body #background-music-options #background-music-select{flex:0 1 auto}
+}
+@media(max-width:350px){body #quick-nav-tools{flex-wrap:wrap}body #quick-nav-tools button{flex:1}}
+</style>
 </head>
 <body>
 <dialog id="entry-guide" aria-labelledby="entry-guide-title" aria-describedby="entry-guide-intro">

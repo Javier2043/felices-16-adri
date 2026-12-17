@@ -59,10 +59,13 @@
       }
 
       content.style.height = from + 'px';
-      const duration = Math.min(opening ? 360 : 280, 145 + Math.sqrt(distance) * 7);
+      const duration = opening
+        ? Math.min(480, 195 + Math.sqrt(distance) * 9)
+        : Math.min(280, 145 + Math.sqrt(distance) * 7);
+      const easing = opening ? 'cubic-bezier(.28,.18,.25,1)' : 'cubic-bezier(.24,.68,.26,1)';
       const animation = content.animate(
         [{ height: from + 'px', opacity }, { height: to + 'px', opacity: Number(opening) }],
-        { duration, easing: 'cubic-bezier(.24,.68,.26,1)', fill: 'forwards' }
+        { duration, easing, fill: 'forwards' }
       );
       motion = animation;
       animation.onfinish = () => {

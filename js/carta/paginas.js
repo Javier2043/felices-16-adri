@@ -485,6 +485,30 @@
     return !turning && destination >= 0 && destination < pages.length && destination !== index;
   }
 
+  // Reuse two small textures for the moving leaf. The settled page keeps its original image.
+  const face = document.createElement('canvas');
+  const back = document.createElement('canvas');
+  function prepareLeaf(image, width, height, cover) {
+    for (const layer of [face, back]) {
+      if (layer.width !== width) layer.width = width;
+      if (layer.height !== height) layer.height = height;
+    }
+    const front = face.getContext('2d'), rear = back.getContext('2d');
+    if (!front || !rear) return false;
+    front.fillStyle = '#faf2e3';
+    front.fillRect(0, 0, width, height);
+    front.drawImage(image, 0, 0, width, height);
+    rear.fillStyle = cover ? '#713147' : '#f7ecda';
+    rear.fillRect(0, 0, width, height);
+    if (!cover) {
+      if (paperTexture.naturalWidth) rear.drawImage(paperTexture, 0, 0, width, height);
+      rear.globalAlpha = .075;
+      rear.drawImage(face, 0, 0);
+      rear.globalAlpha = 1;
+    }
+    return true;
+  }
+
   function begin(destination) {
     warmPages(destination);
     const forward = destination > index;
@@ -499,18 +523,27 @@
     const height = rect.height;
     if (!width || !height) return false;
 
-    // Reserve room on both sides of the spine and cap backing pixels on high-DPI screens.
-    const ratio = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1100000 / (3.15 * width * height)));
-    const canvasWidth = Math.round(width * 2.25 * ratio);
-    const canvasHeight = Math.round(height * 1.4 * ratio);
+    const single = !desktop.matches;
+    const inset = single ? Math.min(.95, Math.max(.08, (rect.left - viewport.getBoundingClientRect().left + 4) / width)) : 1.1;
+    const span = single ? 1.1 + inset : 2.25;
+    const tall = single ? 1.22 : 1.4;
+    const ratio = Math.min(devicePixelRatio || 1, single ? 1.25 : 1.5,
+      Math.sqrt((single ? 460000 : 1100000) / (span * tall * width * height)));
+    const canvasWidth = Math.round(width * span * ratio);
+    const canvasHeight = Math.round(height * tall * ratio);
+    if (single && !prepareLeaf(image, Math.round(width * ratio), Math.round(height * ratio), source === 0)) return false;
+    canvas.style.left = single ? -inset * width + 'px' : '';
+    canvas.style.width = single ? span * width + 'px' : '';
+    canvas.style.top = single ? '-11%' : '';
+    canvas.style.height = single ? '122%' : '';
     if (canvas.width !== canvasWidth) canvas.width = canvasWidth;
     if (canvas.height !== canvasHeight) canvas.height = canvasHeight;
 
     turning = {
-      forward, destination, image, reverseImage, width, height, ratio, progress: 0,
-      cover: source === 0, strips: Math.min(36, Math.max(22, Math.round(width / 11))),
+      forward, destination, image, reverseImage, width, height, ratio, single, inset, progress: 0,
+      cover: source === 0, strips: single ? 32 : Math.min(36, Math.max(22, Math.round(width / 11))),
       verticalLift: Math.min(40, Math.max(8, (viewport.clientHeight - height) / 2 - 2)),
-      paper: source > 0 && paperTexture.naturalWidth ? ctx.createPattern(paperTexture, 'repeat') : null
+      paper: !single && source > 0 && paperTexture.naturalWidth ? ctx.createPattern(paperTexture, 'repeat') : null
     };
     if (spreadTurn) {
       display(index, forward ? [first(index), first(destination) + 1] : [first(destination), first(index) + 1]);
@@ -526,7 +559,8 @@
 
   function paint() {
     const { forward, image, reverseImage, width, height, ratio, progress, cover, strips, verticalLift, paper } = turning;
-    const rotation = forward ? progress : 1 - progress;
+    const { single, inset } = turning;
+    const rotation = (forward ? progress : 1 - progress) * (single ? (cover ? .58 : .76) : 1);
     const angle = Math.PI * rotation;
     const lift = Math.sin(angle);
     const curl = lift * (cover ? .1 : 1.78);
@@ -537,7 +571,7 @@
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(ratio, 0, 0, ratio, width * 1.1 * ratio, height * .2 * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, width * inset * ratio, height * (single ? .11 : .2) * ratio);
 
     if (lift > .01) {
       const shade = ctx.createLinearGradient(0, 0, width * (.27 + lift * .73), 0);
@@ -548,10 +582,10 @@
       ctx.fillRect(0, 0, width, height);
     }
 
-    const reverse = ctx.createLinearGradient(-width, 0, width * .12, 0);
-    reverse.addColorStop(0, cover ? '#672b40' : '#fff8e67d');
-    reverse.addColorStop(.64, cover ? '#834858' : '#e3ccae38');
-    reverse.addColorStop(1, cover ? '#593141' : '#876c4d72');
+    const reverse = single ? null : ctx.createLinearGradient(-width, 0, width * .12, 0);
+    reverse?.addColorStop(0, cover ? '#672b40' : '#fff8e67d');
+    reverse?.addColorStop(.64, cover ? '#834858' : '#e3ccae38');
+    reverse?.addColorStop(1, cover ? '#593141' : '#876c4d72');
 
     let x = 0;
     let depth = 0;
@@ -566,7 +600,27 @@
       const right = x * scale;
       const nextTop = -verticalLift * depth / width;
       const strip = right - left;
-      if (Math.abs(strip) > .05) {
+      if (single) {
+        // Skip invisible strips and avoid clipping paths and blend passes per strip.
+        if (Math.max(left, right) >= -inset * width && Math.abs(strip) > .05) {
+          const slice = face.width / strips;
+          const y = (top + nextTop) * .5;
+          const w = Math.abs(strip) + .75;
+          const x0 = Math.min(left, right);
+          const h = height - 2 * y;
+          if (strip > 0) {
+            ctx.drawImage(face, i * slice, 0, slice, face.height, x0, y, w, h);
+          } else {
+            ctx.setTransform(-ratio, 0, 0, ratio, width * inset * ratio, height * .11 * ratio);
+            ctx.drawImage(back, i * slice, 0, slice, back.height, -left, y, w, h);
+            ctx.setTransform(ratio, 0, 0, ratio, width * inset * ratio, height * .11 * ratio);
+          }
+          ctx.fillStyle = '#402717';
+          ctx.globalAlpha = .22 * (1 - Math.abs(cosine));
+          ctx.fillRect(x0, y, w, h);
+          ctx.globalAlpha = 1;
+        }
+      } else if (Math.abs(strip) > .05) {
         const front = strip > 0;
         const edge = Math.sign(strip) * .85;
         ctx.save();
@@ -633,11 +687,12 @@
     if (commit) playSound();
     const from = current.progress;
     const duration = Math.max(150, Math.abs(end - from) * (current.cover ? 850 : 710));
+    const dragged = from > 0;
     let start;
     function tick(now) {
       start ??= now;
       const t = Math.min(1, (now - start) / duration);
-      const eased = t * t * (3 - 2 * t);
+      const eased = dragged ? 1 - (1 - t) ** 2 : t * t * (3 - 2 * t);
       current.progress = from + (end - from) * eased;
       if (t === 1) {
         settle(destination);

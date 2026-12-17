@@ -14,7 +14,7 @@ let cgOpen=false;function occupied(){return ytOpen || cgOpen || !!(active?.wants
 function refresh(){toggle.textContent=enabled&&bgPausedByPage?'♫ Reanudar fondo':enabled?'♫ Fondo: activado':'♫ Fondo: desactivado';toggle.setAttribute('aria-pressed',String(enabled&&!bgPausedByPage));const msg=!enabled?'':occupied()?'Fondo en pausa':bg.error?'Error de audio':blocked?'Activa el sonido':'';const detail=!enabled?'':occupied()?'Pausado mientras escuchas una canción':bg.error?'No se ha podido cargar el fondo':blocked?'Pulsa para activar el sonido':'';if(status.textContent!==msg)status.textContent=msg;status.title=detail;status.setAttribute('aria-label',detail);document.dispatchEvent(new Event('adri-bg-update'));}
 const fades=new WeakMap(), levels=new WeakMap(), gains=new WeakMap();
 const FADE_MS=2000;
-const SEPARATE_FADE_MS=400, SEPARATE_GAP_MS=25;
+const SEPARATE_FADE_MS=650, SEPARATE_GAP_MS=25;
 let mixTimer=0;
 let soundContext=null;
 levels.set(bg,0);

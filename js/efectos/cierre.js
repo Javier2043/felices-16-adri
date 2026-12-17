@@ -186,12 +186,6 @@
   new MutationObserver(syncPlay).observe(party,{attributes:true,attributeFilter:['class']});
   syncPlay();
 
-  const fallback=document.createElement('button');
-  fallback.type='button';
-  fallback.id='quiet-ending';
-  fallback.textContent='Ver la despedida sin música';
-  fallback.onclick=()=>party.dispatchEvent(new Event('adri-finale'));
-  party.querySelector('.party-player').append(fallback);
   const sky=document.createElement('div');
   sky.className='heart-stage';
   sky.setAttribute('aria-hidden','true');
@@ -230,9 +224,6 @@
   close.setAttribute('aria-label','Salir del final');
   close.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>';
   scene.append(close);
-  const skip=document.createElement('button');
-  skip.type='button';skip.className='cinema-skip';skip.textContent='Ir a la firma';
-  scene.append(skip);
   const end=document.createElement('section');
   end.id='last-scene';
   end.hidden=true;
@@ -251,7 +242,6 @@
     end.hidden=false;
     end.setAttribute('open','');
     party.inert=true;
-    skip.hidden=true;
     close.hidden=true;
     scene.classList.add('signed');
     end.tabIndex=-1;
@@ -262,7 +252,11 @@
     remaining=ms;
     if(document.hidden)return;
     deadline=performance.now()+ms;
-    timer=setTimeout(show,ms);
+    timer=setTimeout(()=>{
+      if(!scene.open || leaving)return;
+      if(started)show();
+      else party.dispatchEvent(new Event('adri-finale'));
+    },ms);
   }
   document.addEventListener('visibilitychange',()=>{
     if(!scene.open || !remaining)return;
@@ -281,7 +275,6 @@
     end.removeAttribute('open');
     party.inert=false;
     close.hidden=false;
-    skip.hidden=true;
   }
   function exit(){
     if(leaving || !scene.open)return;
@@ -315,17 +308,18 @@
     if(!e.target.matches('input') && ['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key))e.preventDefault();
   });
   close.onclick=back.onclick=exit;
-  skip.onclick=show;
   function restart(){
     if(leaving)return;
     resetEnd();
+    if(started)sky.getAnimations({subtree:true}).forEach(anim=>{if(anim.animationName)anim.currentTime=0;});
     started=false;
     party.classList.add('reset-ending');
     party.classList.remove('afterglow','showing-ending');
     void party.offsetWidth;
     party.classList.remove('reset-ending');
     scene.focus({preventScroll:true});
-    party.dispatchEvent(new Event('adri-finale'));
+    // Draw the six stars and the name while the song starts.
+    schedule(reduce.matches?1600:5600);
   }
   replay.onclick=restart;
   document.addEventListener('adri-final-surprise-opened',()=>{
@@ -338,7 +332,7 @@
     scene.showModal();
     scene.tabIndex=-1;
     scene.focus({preventScroll:true});
-    if(party.classList.contains('afterglow'))restart();
+    restart();
   });
   party.addEventListener('adri-finale',()=>{
     if(started)return;
@@ -346,7 +340,6 @@
     if(!scene.open){opener.textContent='✧ Repetir despedida';return;}
     if(leaving)return;
     party.classList.add('showing-ending');
-    skip.hidden=false;
     schedule(reduce.matches?4000:13400);
   });
   new MutationObserver(()=>{

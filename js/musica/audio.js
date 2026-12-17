@@ -1,5 +1,5 @@
 (()=>{
-const files=['assets/audio/fondo/fondo-1.webm','assets/audio/fondo/fondo-2.mp3','assets/audio/fondo/fondo-3.m4a','assets/audio/fondo/fondo-4.webm','assets/audio/fondo/fondo5-6.m4a','assets/audio/fondo/fondo5-6.m4a','assets/audio/fondo/fondo-6.mp3','assets/audio/fondo/si-no.mp3'];
+const files=['assets/audio/fondo/fondo-1.webm','assets/audio/fondo/fondo-2.mp3','assets/audio/fondo/fondo-3.m4a','assets/audio/fondo/fondo-4.webm','assets/audio/fondo/fondo5-6.m4a','assets/audio/fondo/fondo5-6.m4a','assets/audio/fondo/fondo-6.mp3?v=20261217-2','assets/audio/fondo/si-no.mp3'];
 const songs={'66IRBm1bKJY':'assets/audio/canciones/se-de-ti.m4a','RDul2PPB2LE':'assets/audio/canciones/especial-bb.mp3','gavOTxXGUJw':'assets/audio/canciones/contigo.m4a','jqDEKHwpOJ0':'assets/audio/canciones/que-bonito-es-querer.mp3','XH9jnG1Ylwc':'assets/audio/canciones/el-principio-de-algo.m4a'};
 const bgOrder=[1,4,2,3,0,6,7], bgStarts=[3,25,3,4,16,565,0,0], bgEnds=[Infinity,Infinity,Infinity,Infinity,55,725,Infinity,Infinity];
 let bg=new Audio(), standby=null, standbyIndex=-1;bg.preload='auto';bg.volume=0;

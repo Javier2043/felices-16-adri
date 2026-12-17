@@ -254,3 +254,96 @@
     }
   }).observe(party,{attributes:true,attributeFilter:['hidden']});
 })();
+
+(() => {
+  const q=s=>document.querySelector(s);
+  const panel=q('#revealed'), party=q('#cg-party'), reader=q('#pdf-dialog');
+  const tracks=[...panel.querySelectorAll('.track')];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const mist=document.createElement('span');
+  mist.className='sky-glow';
+  mist.setAttribute('aria-hidden','true');
+  q('#cg-sky').prepend(mist);
+  const last=document.createElement('span');
+  last.className='last-spark';
+  last.setAttribute('aria-hidden','true');
+  party.querySelector('.party-kicker').prepend(last);
+  party.querySelectorAll('.party-star').forEach((el,i)=>{
+    el.style.setProperty('--vanish',((i*17)%30)*.105+'s');
+  });
+
+  // One ambient layer follows the current sleeve, including changes between tracks.
+  const glow=document.createElement('div');
+  glow.className='album-light';
+  glow.setAttribute('aria-hidden','true');
+  panel.prepend(glow);
+  function illuminate(){
+    const playing=panel.querySelector('.track.fusion-playing');
+    if(playing){
+      const tint=playing.style.getPropertyValue('--album')||'139 65 78';
+      glow.style.backgroundColor='rgb('+tint+')';
+    }
+    glow.classList.toggle('illuminated',!!playing);
+  }
+  const changes=new MutationObserver(illuminate);
+  tracks.forEach(t=>changes.observe(t,{attributes:true,attributeFilter:['class']}));
+  document.addEventListener('load',e=>{
+    if(e.target.matches?.('.fusion-playing .cover-art img'))queueMicrotask(illuminate);
+  },true);
+
+  if('IntersectionObserver' in window){
+    const scenes=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        scenes.unobserve(entry.target);
+        if(!reduced.matches && !document.documentElement.classList.contains('light-fx'))
+          entry.target.animate?.([{opacity:.32,translate:'0 10px'},{opacity:1,translate:'0 0'}],
+            {duration:620,easing:'ease-out'});
+      }
+    });
+    panel.querySelectorAll('#apartado-cursi,#constellation,.end,.letter-actions').forEach(el=>scenes.observe(el));
+  }
+
+  // Restore only on an explicit refresh in the same tab, never on a new visit.
+  const key='adri:reading-position:v1';
+  const details=[...panel.querySelectorAll('details')];
+  const pages=q('#letter-pages');
+  function save(){
+    try{
+      if(panel.hidden||panel.inert){sessionStorage.removeItem(key);return;}
+      sessionStorage.setItem(key,JSON.stringify({
+        y:scrollY,open:details.map(el=>el.open),
+        page:reader.open?Number(pages.dataset.page):null,
+        full:reader.classList.contains('immersive'),reading:pages.classList.contains('letter-reading'),
+        top:pages.scrollTop
+      }));
+    }catch{}
+  }
+  window.addEventListener('pagehide',save);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+  document.addEventListener('DOMContentLoaded',()=>{
+    let saved;
+    try{
+      if(performance.getEntriesByType('navigation')[0]?.type==='reload')
+        saved=JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+    }catch{return;}
+    if(!Array.isArray(saved?.open)||!Number.isFinite(saved.y))return;
+    q('#entry-guide').close();
+    q('#cover').hidden=true;
+    q('#discover').setAttribute('aria-expanded','true');
+    panel.hidden=false;
+    details.forEach((el,i)=>{if(saved.open[i])el.open=true;});
+    document.dispatchEvent(new Event('adri-envelope-opened'));
+    const reposition=()=>window.scrollTo({top:saved.y,behavior:'instant'});
+    reposition();
+    if(Number.isInteger(saved.page)){
+      q('#read-letter').click();
+      reader.dispatchEvent(new CustomEvent('resume-letter',{detail:saved.page}));
+      if(saved.reading)q('#letter-mode')?.click();
+      if(saved.full)q('.reading-full')?.click();
+      pages.scrollTop=saved.top;
+    }
+    requestAnimationFrame(reposition);
+  },{once:true});
+})();

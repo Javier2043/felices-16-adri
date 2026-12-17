@@ -5,12 +5,40 @@ const tracks=[...panel.querySelectorAll('.track')];
 const maps=new Map();
 for(const track of tracks){let pending=[],entries=[];for(const node of track.querySelectorAll('.phrase-final,.song-play')){if(node.matches('.phrase-final'))pending.push(node);else{if(!node.dataset.full)entries.push({time:Number(node.dataset.start)||0,end:node.dataset.end===undefined?Infinity:Number(node.dataset.end),phrases:pending});pending=[];}}entries.sort((a,b)=>a.time-b.time);entries.forEach((entry,i)=>{const words=entry.phrases.reduce((n,p)=>n+p.textContent.trim().split(/\s+/).filter(Boolean).length,0);const next=entries[i+1]?.time??Infinity;if(!Number.isFinite(entry.end))entry.end=Math.min(next,entry.time+Math.max(4,words/2.5));});maps.set(track,entries);const eq=document.createElement('span');eq.className='music-eq';eq.hidden=true;eq.setAttribute('aria-hidden','true');for(let i=0;i<5;i++)eq.append(document.createElement('i'));track.querySelector('h3')?.append(eq);}
 
+// Follow the existing cue intervals. Individual words are estimated within each cue.
+function shadeCue(entry,lit,time){
+  if(lit && !entry.words){
+    entry.words=[];
+    for(const phrase of entry.phrases){
+      const walker=document.createTreeWalker(phrase,NodeFilter.SHOW_TEXT);
+      const nodes=[];
+      while(walker.nextNode())nodes.push(walker.currentNode);
+      for(const node of nodes){
+        const fragment=document.createDocumentFragment();
+        for(const token of node.data.split(/(\s+)/)){
+          if(!token.trim()){fragment.append(token);continue;}
+          const word=document.createElement('span');
+          word.className='cue-word';
+          word.textContent=token;
+          entry.words.push(word);
+          fragment.append(word);
+        }
+        node.replaceWith(fragment);
+      }
+    }
+  }
+  if(!entry.words)return;
+  const count=lit?Math.min(entry.words.length,1+Math.floor(entry.words.length*(time-entry.time)/(entry.end-entry.time))):0;
+  if(count===entry.count)return;
+  entry.count=count;
+  entry.words.forEach((word,i)=>word.classList.toggle('sung',i<count));
+}
 function sync(){
   const audio=panel.querySelector('.song-player audio');
   const track=audio?.closest('.track');
   const playing=!!audio&&!audio.paused&&!audio.ended&&!audio.error&&!audio.seeking&&audio.readyState>=3;
   for(const t of tracks){
-  const eq=t.querySelector('.music-eq');if(eq&&eq.hidden===(playing&&t===track))eq.hidden=!(playing&&t===track);for(const entry of maps.get(t)){const lit=playing&&t===track&&audio.currentTime>=entry.time&&audio.currentTime<entry.end;for(const phrase of entry.phrases)phrase.classList.toggle('music-highlight',lit);}}}
+  const eq=t.querySelector('.music-eq');if(eq&&eq.hidden===(playing&&t===track))eq.hidden=!(playing&&t===track);for(const entry of maps.get(t)){const lit=playing&&t===track&&audio.currentTime>=entry.time&&audio.currentTime<entry.end;shadeCue(entry,lit,audio?.currentTime);for(const phrase of entry.phrases)phrase.classList.toggle('music-highlight',lit);}}}
 for(const event of ['playing','play','pause','ended','timeupdate','seeked','seeking','loadeddata','canplay','error','waiting','stalled'])panel.addEventListener(event,sync,true);
 new MutationObserver(records=>{if(records.some(r=>r.type==='attributes'?r.target===panel||r.target.matches('.song-player'):Array.from(r.addedNodes).concat(Array.from(r.removedNodes)).some(n=>n.nodeType===1&&(n.matches('audio,.song-player')||n.querySelector('audio,.song-player')))))sync();}).observe(panel,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 // Soft synthesized paper and wax sounds; no external assets or changes to the music players.

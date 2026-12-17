@@ -87,7 +87,7 @@ function applyDiscAngle(track, angle, force = false) {
   refs.sheen ||= track.querySelector('.vinyl-sheen');
   if (refs.sheen && !reducedMotion.matches) {
     const phase = angle * Math.PI / 180;
-    refs.sheen.style.transform = 'rotate(' + (Math.sin(phase) * 5).toFixed(2) + 'deg)';
+    refs.sheen.style.transform = 'rotate(' + (Math.sin(phase) * 6 + Math.sin(2*phase) * 1.8).toFixed(2) + 'deg)';
   }
   if (disc) disc.style.transform = 'rotate(' + angle.toFixed(2) + 'deg)';
 }
@@ -211,7 +211,8 @@ function updateVinyl(track, audio) {
     playing = true;
   }
 
-  vinylTargetSweep = progress * 18;
+  // Match the groove radius as the stylus travels on its pivot arc.
+  vinylTargetSweep = 18 * progress + .55 * Math.sin(progress * Math.PI);
   vinylPlaying = playing;
   activeTrack.classList.toggle('fusion-playing', playing);
   mini.classList.toggle('is-playing', playing);

@@ -488,7 +488,16 @@
     gesture = null;
     canvas.hidden = true;
     if (destination !== index) viewport.scrollTo(0, 0);
+    const step = Math.sign(destination-index);
     index = destination;
+    viewport.dataset.page=String(index);
+    const fraction=index/Math.max(1,pages.length-1);
+    stage.style.setProperty('--bound-left',(5+fraction*7)+'px');
+    stage.style.setProperty('--bound-right',(12-fraction*7)+'px');
+    if(step && index && dialog.open && !reducedMotion.matches){
+      ribbons[index-1]?.animate?.([0,8,-4,1.5,0].map(angle=>({rotate:angle*step+'deg'})),
+        {duration:680,easing:'ease-out'});
+    }
     if (dialog.open && index > 0 && index !== lastRead) {
       lastRead = index;
       try { localStorage.setItem(lastKey, String(index)); } catch {}
@@ -564,7 +573,7 @@
     const strips = single ? 36 : Math.min(36, Math.max(22, Math.round(width / 11)));
     const grip = gesture ? Math.max(-1, Math.min(1, 2 * (gesture.y - rect.top) / height - 1)) : .34;
     turning = {
-      grip, strips, edges:new Float32Array(strips+1), rises:new Float32Array(strips+1),
+      grip, initialGrip:grip, strips, edges:new Float32Array(strips+1), rises:new Float32Array(strips+1),
       forward, destination, image, reverseImage, width, height, ratio, single, inset, progress: 0,
       cover: source === 0,
       verticalLift: Math.min(40, Math.max(8, (viewport.clientHeight - height) / 2 - 2)),
@@ -617,8 +626,8 @@
     if (strength > .005) {
       const edgeX = single || rotation < .5 ? ridge : farEdge;
       const direction = edgeX < 0 ? -1 : 1;
-      const reach = direction * width * (.065 + .29 * lift);
-      const shade = ctx.createLinearGradient(edgeX - reach * .05, 0, edgeX + reach, 0);
+      const reach = direction * width * (.055 + .31 * lift);
+      const shade = ctx.createLinearGradient(edgeX - reach * .05, height/2, edgeX + reach, height/2 + bend*.36);
       shade.addColorStop(0, '#391d10');
       shade.addColorStop(.24, '#4c281684');
       shade.addColorStop(.65, '#60391c25');
@@ -815,6 +824,7 @@
       if (!reducedMotion.matches) begin(neighbor(direction));
     }
     if (!turning) return;
+    turning.grip=Math.max(-1,Math.min(1,turning.initialGrip+2*dy/turning.height));
     turning.progress = Math.max(0, Math.min(.95, -gesture.direction * dx / turning.width));
     if (frame) return;
     frame = requestAnimationFrame(() => { frame = 0; paint(); });
@@ -909,6 +919,9 @@
   window.addEventListener('orientationchange',syncLayout);
   if (desktop.addEventListener) desktop.addEventListener('change', syncLayout);
   else desktop.addListener(syncLayout);
+  dialog.addEventListener('resume-letter',e=>{
+    if(dialog.open && Number.isInteger(e.detail) && pages[e.detail])settle(e.detail);
+  });
   settle(0);
   viewport.classList.add('flip-ready');
 })();

@@ -80,3 +80,41 @@
 #pdf-dialog[open] .letter-handwriting{animation-name:soft-ink}
 @keyframes soft-ink{from{opacity:.08}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#pdf-dialog[open] .letter-handwriting{animation:none}#playlist .arm-shadow-path{transition:none}}
+
+/* Papel de algodón, pliegues y sello de lacre */
+#cover .envelope {
+  --fibres:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69' height='55' viewBox='0 0 69 55'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='.65'%3E%3Cpath stroke='%23895c34' opacity='.14' d='M4 9q2 2 4 1m11 7l1-3m18 18l3-1m5-25l3 2M8 41l2-2m16 6l5 2m25-31q0 2 3 3m-7 25l2-3M35 9l2 1M63 37l2 1M11 25l3 1'/%3E%3Cpath stroke='white' opacity='.48' d='M8 8l2 2M16 36l3-2m24-10l5 1M9 49l5-1m17-27l1 3M43 40l3 2M60 10l2 4M25 5l2 1M55 51l2 1'/%3E%3C/g%3E%3C/svg%3E");
+  --envelope-flap-stock:var(--fibres),linear-gradient(154deg,#fffffaaa,transparent 58%,#87593442),var(--envelope-stock-map) center/cover;
+}
+#cover .envelope-front {
+  background:var(--fibres) 12px 7px, linear-gradient(125deg,#fffdfa88,transparent 39%,#85542e32),var(--envelope-stock-map) center/cover;
+}
+#cover .envelope-front::before {
+  content:"";position:absolute;inset:0;clip-path:polygon(0 100%,50% 45%,100% 100%);
+  background:var(--fibres) 31px 0,linear-gradient(155deg,#ac825544,#fff6e638 67%),var(--envelope-stock-map) center/cover;
+}
+#cover .envelope-front::after {
+  content:"";position:absolute;inset:0;
+  --lower-fold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 168 110' preserveAspectRatio='none'%3E%3Cpath d='M0 109L84 49L168 109' fill='none' stroke='%23784a2a' stroke-opacity='.28' stroke-width='1.3'/%3E%3Cpath d='M0 110L84 50L168 110' fill='none' stroke='%23fff8e6' stroke-opacity='.85'/%3E%3C/svg%3E");
+}
+#cover .envelope-front {
+  --crease:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 168 110' preserveAspectRatio='none'%3E%3Cpath d='M0 0L84 69.3L168 0' fill='none' stroke='%23614427' stroke-opacity='.12' stroke-width='6'/%3E%3Cpath d='M0 0L84 69.3L168 0' fill='none' stroke='%23614427' stroke-opacity='.25' stroke-width='2'/%3E%3C/svg%3E");
+}
+#cover .envelope-front::after{background-image:var(--crease),var(--lower-fold);background-size:100% 100%}
+#cover.physical-opening .envelope-front::after{background-image:var(--lower-fold)
+}
+#cover .envelope::after,#cover .envelope .wax-piece {
+  border-radius:45% 55% 49% 51% / 56% 45% 55% 44%;
+  background:radial-gradient(ellipse 20% 8% at 32% 10%,#ffe8c68a,transparent),
+    radial-gradient(circle closest-side at 50% 50%,transparent 61%,#440718b3 68%,#ec99817a 72%,#66142a8c 76%,transparent 82%),
+    radial-gradient(ellipse at 32% 26%,#ea83815c,transparent 49%,#36091791 83%),
+    url("../assets/imagenes/texturas/lacre-fino.webp") center/cover,#802037;
+  box-shadow:inset 1px 1px 1px #ffcdacaa,inset -2px -2px 2px #3c061aac,0 1px #591126,1px 3px 3px #40102180,1px 6px 9px #62281942;
+  color:#f5d6a6;text-shadow:0 -1px 1px #380511,0 1px #fff3cc61;
+}
+#cover.physical-opening .envelope-flap::before{animation:fold-light .58s .43s both}
+@keyframes fold-light{from{box-shadow:inset 0 0 0 #44200700}to{box-shadow:inset 0 36px 40px #55240765}}
+#cover.physical-opening .envelope-mouth{height:45%;animation:pocket-depth 1.65s .48s both}
+@keyframes pocket-depth{0%{opacity:0;transform:scaleY(.5)}40%{opacity:1;transform:scaleY(1)}100%{opacity:.55;transform:scaleY(.65)}}
+#cover .wax-fleck{position:absolute;left:50%;top:calc(var(--wax-top) + 21px);z-index:9;pointer-events:none;border-radius:50%;background:#ffedac;box-shadow:0 0 2px #9f6023,0 0 5px #f4c864}
+#cover .wax-fleck:nth-child(3n){border-radius:0;background:#b78436}

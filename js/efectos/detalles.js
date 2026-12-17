@@ -29,7 +29,6 @@
     })) : [{opacity:.12},{opacity:1}];
     el.animate(frames,{duration,easing:'cubic-bezier(.36,.1,.25,1)'});
   }
-  document.addEventListener('adri-envelope-opened', () => write(document.querySelector('#playlist .intro h2'), 1600));
   const digits = new MutationObserver(records => {
     if (light() || cover.hidden || document.hidden || byId('entry-guide').open) return;
     for (const {target} of records) target.animate?.([

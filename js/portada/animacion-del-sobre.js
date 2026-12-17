@@ -72,13 +72,35 @@ function animarSobre(cover, panel) {
     return;
   }
 
+  const flecks = [];
+  function scatterGold() {
+    const count = document.documentElement.classList.contains('light-fx') ? 6 : 16;
+    for (let i=0; i<count; i++) {
+      const fleck = document.createElement('i');
+      fleck.className = 'wax-fleck';
+      fleck.setAttribute('aria-hidden','true');
+      fleck.style.width = fleck.style.height = (1.5 + i%3 * .65) + 'px';
+      envelope.append(fleck);
+      flecks.push(fleck);
+      const angle = i * 2.4;
+      const x = Math.cos(angle) * (48 + i%5 * 13);
+      const y = Math.sin(angle) * 55 - 32;
+      animate(fleck, [
+        {opacity:0,transform:'translate(0,0) scale(.3)'},
+        {opacity:1,offset:.18,transform:'translate('+x*.45+'px,'+y*.52+'px) rotate(60deg)'},
+        {opacity:.78,offset:.54,transform:'translate('+x*.88+'px,'+y+'px) rotate(150deg)'},
+        {opacity:0,transform:'translate('+x+'px,'+(y+42)+'px) rotate(240deg) scale(.3)'}
+      ],{duration:940+i%4*130,delay:i%4*30,fill:'both'}).then(()=>fleck.remove(),()=>fleck.remove());
+    }
+  }
+
   const rest = getComputedStyle(envelope).transform;
   envelope.style.setProperty('--envelope-rest', rest === 'none' ? 'translateY(0)' : rest);
   cover.classList.add('physical-opening');
   const timing = getComputedStyle(cover);
   const waxDelay = parseFloat(timing.getPropertyValue('--envelope-wax-at'));
   const paperDelay = parseFloat(timing.getPropertyValue('--envelope-paper-at'));
-  effects.push(setTimeout(() => dispatch('adri-wax-open'), waxDelay));
+  effects.push(setTimeout(() => { dispatch('adri-wax-open'); scatterGold(); }, waxDelay));
 
   (async () => {
     try {
@@ -104,15 +126,16 @@ function animarSobre(cover, panel) {
       panel.hidden = false;
       window.scrollTo(0, 0);
 
-      const options = { duration: 970, easing: 'cubic-bezier(.27,.75,.30,1)', fill: 'both' };
+      const options = { duration: 1120, easing: 'cubic-bezier(.32,.08,.20,1)', fill: 'both' };
       cover.classList.add('envelope-transferring');
       await Promise.all([
         animate(cover, [{ opacity: 1 }, { opacity: 0 }], options),
-        animate(panel, [{ opacity: 0 }, { opacity: 1 }], options),
+        animate(panel, [{ opacity: 0 }, { opacity: 0, offset: .14 }, { opacity: 1 }], options),
         ...headings.map((heading, i) => flyHeading(heading, origins[i], options))
       ]);
     } finally {
       effects.forEach(timer => clearTimeout(timer));
+      flecks.forEach(fleck => fleck.remove());
       releasePaper?.();
       labels.forEach(label => label.remove());
       animations.forEach(animation => animation.cancel());

@@ -266,9 +266,12 @@ bindBackground(bg);
 // Retry in the browser's gesture handler when autoplay needs user interaction.
 function retryBackground(event){
   if(event.target.closest?.('#background-music-toggle,#background-music-select,.song-play,#fusion-mini,.postscript-funds'))return;
-  if(enabled&&!occupied()&&!pendingBg&&bg.paused)resumeBg();
+  if(enabled&&!occupied()&&!pendingBg&&bg.paused&&!document.hidden){
+    if(document.getElementById('entry-guide')?.open){closing=false;bgPausedByPage=false;}
+    resumeBg();
+  }
 }
-for(const type of ['pointerup','touchend','click','keydown']){
+for(const type of ['pointerdown','pointerup','touchend','click','keydown']){
   document.addEventListener(type,retryBackground,{capture:true,passive:true});
 }
 
@@ -563,4 +566,9 @@ window.addEventListener('pagehide',silenceAll,true);
 window.addEventListener('pageshow',updateVisibility,true);
 document.addEventListener('visibilitychange',updateVisibility,true);
 refresh();resumeBg();
+window.addEventListener('pageshow',()=>{
+  if(document.getElementById('entry-guide')?.open&&!document.hidden&&enabled){
+    closing=false;bgPausedByPage=false;resumeBg();
+  }
+});
 })();

@@ -279,7 +279,12 @@ body:has(#entry-guide[open]) #cover .sparkles i{animation-play-state:paused!impo
 .album-light{position:fixed;inset:0 0 auto;height:62vh;z-index:0;pointer-events:none;opacity:0;mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 71%)}
 .album-light.illuminated{opacity:.105}
 #cg-sky{isolation:isolate}
-#cg-sky .sky-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 29% 24%,#c9884630,transparent 43%),radial-gradient(ellipse at 78% 65%,#b833603f,transparent 54%)}
+#cg-sky .sky-glow{
+ position:absolute;inset:-5%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 32% 27%,#c9884630,transparent 46%),radial-gradient(ellipse at 73% 62%,#b833603f,transparent 54%);
+ -webkit-mask-image:radial-gradient(ellipse closest-side,#000 38%,#000b 62%,#0003 83%,transparent 98%);
+ mask-image:radial-gradient(ellipse closest-side,#000 38%,#000b 62%,#0003 83%,transparent 98%);
+}
 #constellation #cg-party .party-kicker{position:relative}
 #cg-party .last-spark{display:block;position:absolute;bottom:calc(100% + 6px);left:50%;margin-left:-13px;width:26px;height:26px;background:linear-gradient(140deg,#fff8cb,#ffda79 55%,#c38b3b);opacity:0;pointer-events:none;
  --star-shape:polygon(50% 0%,55% 30%,61% 40%,76% 46%,100% 50%,75% 55%,61% 60%,56% 72%,50% 100%,44% 72%,39% 60%,25% 55%,0% 50%,24% 46%,39% 40%,45% 30%);

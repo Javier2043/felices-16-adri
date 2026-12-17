@@ -37,25 +37,6 @@ h1,h2,h3,#cover .cover-name,#cover .envelope:after,.number,.birthday-greeting st
   display: none;
 }
 
-#reading-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 40;
-  pointer-events: none;
-  background: #822e4618;
-}
-#reading-progress-bar {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: left center;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, #822e46, #b58b51 65%, #e4c792);
-  transition: transform 0.08s linear;
-}
 
 
 /* birthday-extras-style */

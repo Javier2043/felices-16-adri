@@ -140,11 +140,6 @@
 
       event.preventDefault();
       const opening = motion ? !targetOpen : !details.open;
-      if (opening) {
-        for (const other of document.querySelectorAll('#playlist .track details[open]')) {
-          if (other !== details) other.foldSong?.(false);
-        }
-      }
       const from = details.open ? content.getBoundingClientRect().height : 0;
       const opacity = motion ? Number(getComputedStyle(content).opacity) : Number(details.open);
       motion?.cancel();

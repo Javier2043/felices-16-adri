@@ -2,43 +2,67 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const folding = new Set();
 
-  // Reveal each card once without changing its layout or waiting for images.
-  if ('IntersectionObserver' in window && Element.prototype.animate && !reduce.matches) {
-    const cards = document.querySelectorAll('#playlist .track');
-    const pending = new Set(cards);
-    const active = new Map();
-    function show(card, immediate, delay = 0) {
-      if (immediate) active.get(card)?.cancel();
-      if (!pending.delete(card)) return;
-      observer.unobserve(card);
-      card.style.removeProperty('opacity');
-      if (immediate || reduce.matches) return;
-      const anim = card.animate([
-        {opacity:0, transform:'translateY(16px)'},
-        {opacity:1, transform:'translateY(0)'}
-      ], {duration:485, delay, easing:'cubic-bezier(.22,.65,.3,1)', fill:'backwards'});
-      active.set(card, anim);
-      anim.onfinish = anim.oncancel = () => active.delete(card);
-    }
-    const observer = new IntersectionObserver(entries => {
-      let count = 0;
-      for (const entry of entries) {
-        if (!entry.isIntersecting || !pending.has(entry.target)) continue;
-        show(entry.target, false, Math.min(4, count++) * 65);
+  // Measure the layout position without the previous frame's visual offset.
+  const cards = Array.from(document.querySelectorAll('#playlist .track'), card => {
+    card.style.animation = 'none';
+    return {card, shift:0, opacity:1};
+  });
+  let frame = 0;
+  function refreshCards() {
+    if (!frame) frame = requestAnimationFrame(paintCards);
+  }
+  function paintCards() {
+    frame = 0;
+    const height = document.documentElement.clientHeight;
+    const boxes = cards.map(({card}) => card.getBoundingClientRect());
+    let order = 0;
+    cards.forEach((state, i) => {
+      const {card, shift} = state;
+      const box = boxes[i];
+      if (!box.height) return;
+      if (state.entry?.playState === 'finished') state.entry = null;
+      if (state.entry) {
+        if (!reduce.matches && !card.matches(':focus-within') && !window.scrollY) return;
+        state.entry.cancel();
+        state.entry = null;
+        refreshCards();
+        return;
       }
-    }, {threshold:0});
-    for (const card of cards) {
-      card.style.animation = 'none';
-      card.style.opacity = '0';
-      observer.observe(card);
-      const revealNow = () => show(card, true);
-      card.addEventListener('focusin', revealNow, {once:true});
-      card.addEventListener('click', revealNow, {once:true, capture:true});
-    }
-    reduce.addEventListener?.('change', () => {
-      if (reduce.matches) cards.forEach(card => show(card, true));
+      const top = box.top - shift;
+      const bottom = height - top - box.height;
+      const visible = box.height + Math.min(top, bottom);
+      const range = Math.min(155, height * .27, box.height * .92);
+      const t = reduce.matches || card.matches(':focus-within') && document.activeElement.matches(':focus-visible')
+        ? 1 : Math.max(0, Math.min(1, visible / range));
+      const opacity = t * t * (3 - 2 * t);
+      const offset = (bottom < top ? 1 : -1) * Math.min(42, range * .36) * (1 - opacity);
+      if (!state.ready) {
+        state.ready = true;
+        if (opacity === 1 && !reduce.matches && card.animate) {
+          state.entry = card.animate([
+            {opacity:0,transform:'translateY(34px)'}, {opacity:1,transform:'none'}
+          ], {duration:560,delay:Math.min(order++,5)*55,easing:'cubic-bezier(.22,.65,.3,1)',fill:'backwards'});
+        }
+      }
+      if (state.opacity === opacity && state.shift === offset) return;
+      state.shift = offset;
+      state.opacity = opacity;
+      card.style.opacity = opacity === 1 ? '' : String(opacity);
+      card.style.transform = offset ? 'translate3d(0,' + offset + 'px,0)' : '';
     });
   }
+  window.addEventListener('scroll', refreshCards, {passive:true});
+  window.addEventListener('resize', refreshCards);
+  document.addEventListener('focusin', refreshCards);
+  document.addEventListener('focusout', refreshCards);
+  document.addEventListener('adri-envelope-opened', refreshCards);
+  reduce.addEventListener?.('change', refreshCards);
+  if ('ResizeObserver' in window) {
+    const resize = new ResizeObserver(refreshCards);
+    cards.forEach(({card}) => resize.observe(card));
+    resize.observe(document.body);
+  }
+  refreshCards();
 
   function mark(details, active) {
     details.classList.toggle('song-folding-active', active);

@@ -213,11 +213,11 @@ dialog#adri-cinema:not([open]){display:none!important}
 }
 
 #constellation #adri-cinema.inline-finale{
- position:relative;inset:auto;width:100%;height:min(78dvh,720px);min-height:530px;
+ position:relative;inset:auto;width:100%;height:min(78svh,720px);min-height:530px;
  border:1px solid #d5ab6959;border-radius:20px;margin:20px auto;touch-action:auto;overscroll-behavior:auto
 }
 #constellation #adri-cinema.inline-finale #cg-party{--heart-top:35%}
-#adri-cinema.inline-finale #cg-party .heart-stage{width:min(94%,34dvh,330px);animation:none}
+#adri-cinema.inline-finale #cg-party .heart-stage{width:min(94%,34svh,330px);animation:none}
 #adri-cinema.inline-finale #cg-party .party-kicker{top:5%;font-size:23px}
 #adri-cinema.inline-finale #cg-party #cg-party-lyric{top:61%;font-size:18px}
 #adri-cinema.inline-finale #cg-party .party-player{width:min(92%,380px);bottom:14px}
@@ -230,7 +230,7 @@ dialog#adri-cinema:not([open]){display:none!important}
 #adri-cinema #cg-party .party-fx::before{animation:none!important}
 #adri-cinema #cg-party:not(.showing-ending) .heart-stage{will-change:transform,opacity}
 @media(prefers-reduced-motion:no-preference){
- #adri-cinema[open] .cinema-stars{animation:sky-float 18s ease-in-out infinite alternate}
+ #adri-cinema:is([open],.inline-finale) .cinema-stars{animation:sky-float 18s ease-in-out infinite alternate}
  @keyframes sky-float{from{transform:scale(1.06) translate(-1%,-1%)}to{transform:scale(1.08) translate(1%,2%)}}
 }
 @media(orientation:landscape) and (max-height:650px){

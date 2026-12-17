@@ -565,6 +565,18 @@ function updateVisibility(){
 window.addEventListener('pagehide',silenceAll,true);
 window.addEventListener('pageshow',updateVisibility,true);
 document.addEventListener('visibilitychange',updateVisibility,true);
+const entryGuide=document.getElementById('entry-guide');
+function startGuideAudio(){
+  if(!enabled||document.hidden||occupied())return;
+  closing=false;bgPausedByPage=false;
+  if(bg.paused)resumeBg();
+}
+for(const type of ['pointerup','touchend','click','keydown']){
+  entryGuide?.addEventListener(type,startGuideAudio,{capture:true,passive:true});
+}
+document.addEventListener('visibilitychange',()=>{
+  if(entryGuide?.open&&!document.hidden)startGuideAudio();
+});
 refresh();resumeBg();
 window.addEventListener('pageshow',()=>{
   if(document.getElementById('entry-guide')?.open&&!document.hidden&&enabled){

@@ -43,15 +43,6 @@ const flexionarPapel = (() => {
     source.strokeStyle = '#fffdf294';
     source.strokeRect(1.5, 1.5, width - 3, height - 3);
 
-    source.textAlign = 'center';
-    source.textBaseline = 'middle';
-    for (const line of paper.querySelectorAll('.envelope-name, small')) {
-      const style = getComputedStyle(line);
-      source.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
-      source.fillStyle = style.color;
-      source.fillText(line.textContent, width / 2, line.offsetTop + line.offsetHeight / 2);
-    }
-
     const { delay, duration } = extraction.effect.getTiming();
     const bands = 23;
     let frame;

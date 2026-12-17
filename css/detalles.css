@@ -118,3 +118,17 @@
 @keyframes pocket-depth{0%{opacity:0;transform:scaleY(.5)}40%{opacity:1;transform:scaleY(1)}100%{opacity:.55;transform:scaleY(.65)}}
 #cover .wax-fleck{position:absolute;left:50%;top:calc(var(--wax-top) + 21px);z-index:9;pointer-events:none;border-radius:50%;background:#ffedac;box-shadow:0 0 2px #9f6023,0 0 5px #f4c864}
 #cover .wax-fleck:nth-child(3n){border-radius:0;background:#b78436}
+
+/* Una sola impresión, desde la hoja hasta la cabecera. */
+#cover.physical-opening .cover-name.ink-writing,
+#cover.physical-opening #birthday-greeting:not([hidden]){animation:envelope-clear-space .35s ease-out both!important}
+#cover .paper-title{
+  position:absolute;left:50%;top:50%;width:max-content;z-index:3;pointer-events:none;
+  transform-origin:center;animation:print-appear .24s var(--envelope-paper-at) both;
+}
+@keyframes print-appear{from{opacity:0}to{opacity:1}}
+.envelope-flight-label{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+#cover .paper-title .envelope-flight-label{position:static}
+.envelope-flight-label.paper-greeting::before,.envelope-flight-label.paper-greeting::after{
+  content:"";width:var(--rule-width);height:1px;background:var(--rule-fill);opacity:.7;
+}

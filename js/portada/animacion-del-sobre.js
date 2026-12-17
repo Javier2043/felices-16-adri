@@ -1,8 +1,16 @@
+// Start loading both faces while the guide is visible, before measuring the paper.
+if (document.fonts) {
+  for (const heading of document.querySelectorAll('#playlist .intro h1, #playlist .intro h2')) {
+    const style = getComputedStyle(heading);
+    const font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+    document.fonts.load(font, heading.textContent).catch(() => {});
+  }
+}
+
 function animarSobre(cover, panel) {
   const envelope = cover.querySelector('.envelope');
   const paper = envelope.querySelector('.envelope-letter');
   const headings = [...panel.querySelectorAll('.intro h1, .intro h2')];
-  const paperHeadings = [...paper.querySelectorAll('.envelope-name, small')];
   const effects = [];
   const labels = [];
   const animations = [];
@@ -34,34 +42,48 @@ function animarSobre(cover, panel) {
     return animation.finished;
   }
 
-  function flyHeading(heading, from, options) {
+  // Use the playlist's live typography throughout extraction and flight.
+  function printTitle() {
+    const group = document.createElement('div');
+    group.className = 'paper-title';
+    group.setAttribute('aria-hidden','true');
+    paper.append(group);
+    for (const heading of headings) {
+      const style = getComputedStyle(heading);
+      const line = document.createElement('div');
+      line.className = 'envelope-flight-label';
+      line.textContent = heading.textContent;
+      for (const key of ['fontFamily','fontSize','fontWeight','fontStyle','lineHeight',
+        'letterSpacing','color','textShadow','textTransform','gap']) line.style[key] = style[key];
+      if (heading.matches('h2')) {
+        const rule = getComputedStyle(heading,'::before');
+        line.style.marginTop = style.marginTop;
+        line.style.setProperty('--rule-width',rule.width);
+        line.style.setProperty('--rule-fill',rule.backgroundImage);
+        line.classList.add('paper-greeting');
+      }
+      group.append(line);
+    }
+    const scale = Math.min((paper.clientWidth-22)/group.offsetWidth,
+      (paper.clientHeight-20)/group.offsetHeight);
+    group.style.transform = 'translate(-50%,-50%) scale('+scale+')';
+    return group;
+  }
+
+  function flyHeading(line, origin, heading, options) {
     const destination = heading.getBoundingClientRect();
-    const style = getComputedStyle(heading);
-    const label = document.createElement('span');
-    label.className = 'envelope-flight-label';
-    label.setAttribute('aria-hidden', 'true');
-    label.textContent = heading.textContent;
-    Object.assign(label.style, {
-      left: destination.left + 'px',
-      top: destination.top + 'px',
-      width: destination.width + 'px',
-      fontFamily: style.fontFamily,
-      fontSize: style.fontSize,
-      fontStyle: style.fontStyle,
-      fontWeight: style.fontWeight,
-      lineHeight: style.lineHeight,
-      letterSpacing: style.letterSpacing,
-      textAlign: 'center',
-      color: style.color
+    const x = origin.left + origin.width / 2 - destination.left - destination.width / 2;
+    const y = origin.top + origin.height / 2 - destination.top - destination.height / 2;
+    Object.assign(line.style, {
+      left: destination.left + 'px', top: destination.top + 'px',
+      width: destination.width + 'px', margin: '0'
     });
-    document.body.append(label);
-    labels.push(label);
-    const x = from.rect.left + from.rect.width / 2 - destination.left - destination.width / 2;
-    const y = from.rect.top + from.rect.height / 2 - destination.top - destination.height / 2;
-    const scale = from.fontSize / parseFloat(style.fontSize);
-    return animate(label, [
-      { transform: `translate(${x}px,${y}px) scale(${scale})` },
-      { transform: 'translate(0,0) scale(1)' }
+    document.body.append(line);
+    labels.push(line);
+    const scale = origin.height / line.getBoundingClientRect().height;
+    return animate(line, [
+      {transform:'translate('+x+'px,'+y+'px) scale('+scale+')'},
+      {transform:'translate(0,0) scale(1)'}
     ], options);
   }
 
@@ -104,6 +126,7 @@ function animarSobre(cover, panel) {
 
   (async () => {
     try {
+      const title = printTitle();
       const extraction = paper.getAnimations().find(animation => animation.animationName === 'envelope-extract');
       if (!extraction) return;
       effects.push(setTimeout(() => {
@@ -112,10 +135,8 @@ function animarSobre(cover, panel) {
       }, paperDelay));
       await extraction.finished;
 
-      const origins = paperHeadings.map(element => ({
-        rect: element.getBoundingClientRect(),
-        fontSize: parseFloat(getComputedStyle(element).fontSize)
-      }));
+      const lines = [...title.children];
+      const origins = lines.map(line => line.getBoundingClientRect());
       const coverRect = cover.getBoundingClientRect();
       Object.assign(cover.style, {
         position: 'fixed', left: coverRect.left + 'px', top: coverRect.top + 'px',
@@ -131,12 +152,13 @@ function animarSobre(cover, panel) {
       await Promise.all([
         animate(cover, [{ opacity: 1 }, { opacity: 0 }], options),
         animate(panel, [{ opacity: 0 }, { opacity: 0, offset: .14 }, { opacity: 1 }], options),
-        ...headings.map((heading, i) => flyHeading(heading, origins[i], options))
+        ...headings.map((heading, i) => flyHeading(lines[i], origins[i], heading, options))
       ]);
     } finally {
       effects.forEach(timer => clearTimeout(timer));
       flecks.forEach(fleck => fleck.remove());
       releasePaper?.();
+      paper.querySelector('.paper-title')?.remove();
       labels.forEach(label => label.remove());
       animations.forEach(animation => animation.cancel());
       reveal();

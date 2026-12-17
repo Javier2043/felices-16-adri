@@ -77,5 +77,5 @@
   #cover:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 20rem)); align-items: center; }
   #cover .envelope { grid-column: 1; grid-row: 1 / span 6; }
   #cover .cover-name, #cover .cover-date, #cover .countdown, #cover .birthday-greeting,
-  #cover .birthday-lock-notice, #cover .reveal-button { grid-column: 2; margin-block: 3px; }
+  #cover .reveal-button { grid-column: 2; margin-block: 3px; }
 }

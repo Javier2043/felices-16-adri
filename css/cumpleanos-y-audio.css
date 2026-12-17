@@ -1,5 +1,4 @@
-.birthday-greeting{color:#822e46;margin:0 auto 20px;display:grid;gap:4px;text-align:center;justify-items:center}.birthday-greeting span{font-size:30px;line-height:1}.birthday-greeting strong{font:italic 24px Georgia,serif}.birthday-greeting em{font:italic 16px Georgia,serif}.birthday-lock-notice{font-size:13px;color:#822e46;margin:0 auto 16px;max-width:260px;text-align:center;line-height:1.5}
-
+.birthday-greeting{color:#822e46;margin:0 auto 20px;display:grid;gap:4px;text-align:center;justify-items:center}.birthday-greeting span{font-size:30px;line-height:1}.birthday-greeting strong{font:italic 24px Georgia,serif}.birthday-greeting em{font:italic 16px Georgia,serif}
 /* song-player-styles */
 .song-inline{margin-top:9px}.song-player{margin-top:12px;width:100%;aspect-ratio:16/9;min-height:200px;background:#24191d;border-radius:12px;overflow:hidden}.song-player[hidden]{display:none!important}.song-player iframe{display:block;width:100%;height:100%;border:0}
 

@@ -21,7 +21,6 @@
 #cover .reveal-button{background:linear-gradient(145deg,#a24a61,#70233b);border:1px solid #c79d7799;box-shadow:0 9px 24px #70233b28,inset 0 1px 0 #ffffff35;padding:12px 19px 12px 12px;font-weight:600;}
 #cover .reveal-button:not(:disabled):hover{box-shadow:0 13px 30px #70233b38,inset 0 1px 0 #ffffff45;}
 #cover .play-disc{background:#ffffff16;border:1px solid #ffffff36;}
-#cover .birthday-lock-notice{color:#8a6c58;font-size:12px}
 @media(max-width:480px){#cover{padding:35px 12px;border-radius:23px}#cover .welcome-ornaments{inset:13px}#cover .cover-name{font-size:clamp(43px,11vw,62px)}#cover #birthday-countdown{width:min(100%,285px)}#cover #birthday-countdown .countdown-number{font-size:23px}}
 
 /* Glass heading and continuous envelope sequence */

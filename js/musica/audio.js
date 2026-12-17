@@ -24,7 +24,9 @@ window.adriSetLevel=setLevel;
 window.adriFade=fade;
 // Equal-power crossfade. A new request continues from the current gain.
 function curve(f,t){
-  const phase=Math.PI*.5*Math.max(0,Math.min(1,t));
+  const u=Math.max(0,Math.min(1,t));
+  // Make the first part of the overlap audible while keeping a soft landing.
+  const phase=Math.PI*.5*(u+f.attack*u*(1-u));
   return Math.hypot(f.from*Math.cos(phase), f.target*Math.sin(phase));
 }
 function cancelFade(audio){
@@ -44,7 +46,7 @@ function fade(audio,target,duration=FADE_MS){
   const from=levels.get(audio)??audio.volume;
   const node=gainFor(audio);
   if(Math.abs(from-target)<.001||duration<=0){setLevel(audio,target);return Promise.resolve(true);}
-  const f={frame:0,timer:0,start:performance.now(),duration,from,target,node};
+  const f={frame:0,timer:0,start:performance.now(),duration,from,target,node,attack:musicPlayers.has(audio) ? .88 : 0};
   f.promise=new Promise(resolve=>{f.resolve=resolve;});
   fades.set(audio,f);
   function finish(){
@@ -97,7 +99,20 @@ function silence(audio,ms){
     else if(audio!==pendingBg)dispose(audio);
   });
 }
-// Keep the previous source alive until the new one can actually play.
+// Start the volume change in the click handler, independently of the tonearm.
+// During a cold network request, keep a bed of sound instead of fading to silence.
+function leadIn(next){
+  if(next===audible || next.error || closing)return;
+  if(audible && !audible.paused){
+    cancelFade(audible);
+    const level=levels.get(audible)??audible.volume;
+    fade(audible,Math.max(.7,level*.84),420);
+  }
+  cancelFade(next);
+  const level=levels.get(next)??next.volume;
+  fade(next,Math.max(level,.25),420);
+}
+
 function mixTo(next,ms=FADE_MS){
   audible=next;
   if(next)fade(next,1,ms);
@@ -139,7 +154,10 @@ function resumeBg(ms=FADE_MS){
   }
   if(!deck.paused&&deck.readyState>=3&&!deck.seeking){ready();return;}
   if(deck.paused){cancelFade(deck);setLevel(deck,0);}
-  deck.play().then(ready).catch(()=>{
+  const playback=deck.play();
+  if(!deck.paused && deck.readyState>=3 && !deck.seeking)ready();
+  else leadIn(deck);
+  playback.then(ready).catch(()=>{
     if(req!==bgRequest)return;
     blocked=true;
     mixTo(null);
@@ -178,7 +196,11 @@ async function choose(i){
   setLevel(incoming,0);
   musicPlayers.add(incoming);
   try{
-    if(enabled&&!bgPausedByPage&&!occupied())await incoming.play();
+    if(enabled&&!bgPausedByPage&&!occupied()){
+      const playback=incoming.play();
+      if(incoming.readyState<3 || incoming.seeking)leadIn(incoming);
+      await playback;
+    }
     if(req!==bgRequest||pendingBg!==incoming)return;
     const old=bg, oldIndex=bgIndex;
     pendingBg=null;switching=false;
@@ -230,7 +252,7 @@ for(const type of ['pointerup','touchend','click','keydown']){
   document.addEventListener(type,retryBackground,{capture:true,passive:true});
 }
 
-// Warm just the first marked fragment on recently expanded cards.
+// Prime the first excerpt immediately, then other play buttons as they enter view.
 const cache=new Map();
 function sourceFor(button){
   const pd=button.dataset.background;
@@ -240,7 +262,7 @@ function warm(button){
   if(!button||closing||button===active?.button||cache.has(button)||navigator.connection?.saveData)return;
   const [file,start]=sourceFor(button);
   if(!file)return;
-  if(cache.size>=2){
+  if(cache.size>=3){
     const first=cache.keys().next().value;
     dispose(cache.get(first));
     cache.delete(first);
@@ -253,10 +275,21 @@ function warm(button){
 document.querySelectorAll('#playlist .track details').forEach(details=>{
   details.addEventListener('toggle',()=>{if(details.open)warm(details.querySelector('.song-play'));});
 });
-document.addEventListener('pointerdown',event=>{
+if('IntersectionObserver' in window){
+  const nearby=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.isIntersecting && entry.target.closest('details')?.open)warm(entry.target);
+    }
+  },{rootMargin:'60px 0px'});
+  document.querySelectorAll('#playlist .song-play').forEach(button=>nearby.observe(button));
+}
+function anticipate(event){
   const button=event.target.closest('.song-play,.postscript-funds [data-background]');
   if(button)warm(button);
-},{passive:true});
+  const note=event.target.closest('[data-letter-fragment]');
+  if(note)warm(document.querySelector('.song-play[aria-controls="'+CSS.escape(note.dataset.letterFragment)+'"]'));
+}
+for(const type of ['pointerdown','focusin'])document.addEventListener(type,anticipate,{passive:true});
 
 function close(resume=true,hold=false){
   if(active){
@@ -269,7 +302,10 @@ function close(resume=true,hold=false){
     old.panel.hidden=true;
     if(old.button.hasAttribute('data-background'))old.button.setAttribute('aria-pressed','false');
     else{old.button.setAttribute('aria-expanded','false');old.button.textContent=old.label;}
-    if(old.audio!==audible)silence(old.audio,FADE_MS);
+    if(old.audio!==audible){
+      if(old.audio.readyState<3 || old.audio.paused)dispose(old.audio);
+      else silence(old.audio,FADE_MS);
+    }
   }
   if(hold)return;
   if(resume&&!closing&&!bgPausedByPage)resumeBg();
@@ -358,7 +394,10 @@ audio.adriPlay=()=>{
   if(audio.ended){limit=Infinity;audio.currentTime=0;}
   state.wantsPlay=true;state.ending=false;audio.muted=false;
   if(!audio.paused){ready();return Promise.resolve();}
-  return audio.play().then(ready).catch(err=>{
+  const playback=audio.play();
+  if(!audio.paused && !audio.seeking && audio.readyState>=3)ready();
+  else leadIn(audio);
+  return playback.then(ready).catch(err=>{
     if(active===state&&audio.paused)stopped();
     throw err;
   });

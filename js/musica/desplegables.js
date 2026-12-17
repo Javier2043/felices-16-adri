@@ -2,6 +2,44 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const folding = new Set();
 
+  // Reveal each card once without changing its layout or waiting for images.
+  if ('IntersectionObserver' in window && Element.prototype.animate && !reduce.matches) {
+    const cards = document.querySelectorAll('#playlist .track');
+    const pending = new Set(cards);
+    const active = new Map();
+    function show(card, immediate, delay = 0) {
+      if (immediate) active.get(card)?.cancel();
+      if (!pending.delete(card)) return;
+      observer.unobserve(card);
+      card.style.removeProperty('opacity');
+      if (immediate || reduce.matches) return;
+      const anim = card.animate([
+        {opacity:0, transform:'translateY(16px)'},
+        {opacity:1, transform:'translateY(0)'}
+      ], {duration:485, delay, easing:'cubic-bezier(.22,.65,.3,1)', fill:'backwards'});
+      active.set(card, anim);
+      anim.onfinish = anim.oncancel = () => active.delete(card);
+    }
+    const observer = new IntersectionObserver(entries => {
+      let count = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting || !pending.has(entry.target)) continue;
+        show(entry.target, false, Math.min(4, count++) * 65);
+      }
+    }, {threshold:0});
+    for (const card of cards) {
+      card.style.animation = 'none';
+      card.style.opacity = '0';
+      observer.observe(card);
+      const revealNow = () => show(card, true);
+      card.addEventListener('focusin', revealNow, {once:true});
+      card.addEventListener('click', revealNow, {once:true, capture:true});
+    }
+    reduce.addEventListener?.('change', () => {
+      if (reduce.matches) cards.forEach(card => show(card, true));
+    });
+  }
+
   function mark(details, active) {
     details.classList.toggle('song-folding-active', active);
     if (active) folding.add(details);
@@ -22,34 +60,21 @@
     const deck = summary.querySelector('.vinyl-deck');
     let flight = null;
     function moveDeck(open, duration) {
-      const sleeve = summary.querySelector('.sleeve-cover');
-      if (!deck || !sleeve || !deck.animate || reduce.matches) return;
+      if (!deck || !deck.animate || reduce.matches) return;
       if (flight && flight.playState !== 'finished') {
         const remaining = open ? flight.effect.getTiming().duration - flight.currentTime : flight.currentTime;
         flight.updatePlaybackRate((open ? 1 : -1) * Math.max(.05, remaining / duration));
         return;
       }
       flight?.cancel();
-      const a = sleeve.getBoundingClientRect();
-      const b = deck.getBoundingClientRect();
-      if (!a.width || !b.width) return;
-      const dx = a.left + a.width / 2 - b.left - b.width / 2;
-      const dy = a.top + a.height / 2 - b.top - b.height / 2;
-      const drop = summary.getBoundingClientRect().bottom - b.top - b.height * .08;
-      const start = Math.min(.76, a.width / b.width * .72);
-      // Travel below the title, preserving the tilt and rotation of the record.
-      const frames = Array.from({length: 33}, (_, i) => {
-        const t = i / 32;
-        const x = t * t * (3 - 2 * t);
-        const arc = Math.sin(Math.PI * t) ** .82;
-        return {
-          translate: (dx * (1 - x)) + 'px ' + (dy * (1 - x) + drop * arc) + 'px',
-          scale: String(start + (1 - start) * x - .13 * arc),
-          rotate: (-7 * arc) + 'deg',
-          opacity: Math.min(1, t * 5)
-        };
+      // Keep the arm, disc and tilt independent of the short horizontal slide.
+      const frames = [
+        { translate:'16px 0', opacity:0, scale:'.94' },
+        { translate:'0px 0', opacity:1, scale:'1' }
+      ];
+      const anim = deck.animate(frames, {
+        duration, easing:'cubic-bezier(.36,.12,.26,1)', fill:'both'
       });
-      const anim = deck.animate(frames, {duration, easing:'cubic-bezier(.32,.23,.68,.77)', fill:'both'});
       if (!open) {
         anim.currentTime = duration;
         anim.playbackRate = -1;

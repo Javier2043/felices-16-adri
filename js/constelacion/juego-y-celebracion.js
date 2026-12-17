@@ -318,7 +318,14 @@ function partyUI(){if(!partyAudio)return;const a=partyAudio;party.classList.togg
 progress.style.setProperty('--played',(100*a.currentTime/Math.max(1,Number(progress.max))).toFixed(2)+'%');$('cg-party-time').textContent=partyClock(a.currentTime);updatePartyLyric(a.currentTime);}
 const cinemaCanvas=document.createElement('canvas');cinemaCanvas.className='cinema-stars';cinemaCanvas.setAttribute('aria-hidden','true');fx.prepend(cinemaCanvas);const cinemaCtx=cinemaCanvas.getContext('2d');const cinemaPoints=Array.from({length:110},(_,i)=>({x:((i*73.137)%100)/100,y:((i*47.731)%100)/100,r:.5+(i%5)*.24,phase:i*2.39}));const partyMotes=Array.from({length:26},(_,i)=>({x:.14+((i*31.7)%72)/100,y:.30+((i*19.3)%66)/100,r:1.3+(i%4)*.65,speed:.028+(i%5)*.01,sway:.01+(i%3)*.007,phase:i*1.47}));let cinemaStart=0,cinemaEnergy=0;
 let partyInView = true;
-let lastSkyDraw = -Infinity;
+let skyDirty=true;
+const refreshSky=()=>{
+  skyDirty=true;
+  if(!partyRaf && partyInView && !party.hidden)requestAnimationFrame(()=>cinemaDraw(performance.now(),.2));
+};
+party.addEventListener('sky-ready',refreshSky);
+if(window.ResizeObserver)new ResizeObserver(refreshSky).observe(cinemaCanvas);
+else window.addEventListener('resize',refreshSky);
 if ('IntersectionObserver' in window) {
   const view = new IntersectionObserver(([entry]) => {
     partyInView = entry.isIntersecting;
@@ -333,18 +340,18 @@ if ('IntersectionObserver' in window) {
 }
 function cinemaDraw(now,beat){
   if (!cinemaCtx || quietFinal.matches) return;
-  const interval = document.documentElement.classList.contains('light-fx') ? 50 : 1000/30;
-  if (now - lastSkyDraw < interval - 1) return;
-  lastSkyDraw = now;const w=cinemaCanvas.clientWidth,h=cinemaCanvas.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,document.documentElement.classList.contains('light-fx')?1:1.5);if(cinemaCanvas.width!==Math.round(w*dpr)||cinemaCanvas.height!==Math.round(h*dpr)){cinemaCanvas.width=Math.round(w*dpr);cinemaCanvas.height=Math.round(h*dpr);}const c=cinemaCtx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);cinemaEnergy=cinemaEnergy*.87+beat*.13;const t=(now-cinemaStart)/1000;for(const p of cinemaPoints){const a=.15+.55*(.5+.5*Math.sin(t*(.55+cinemaEnergy*1.6)+p.phase));c.fillStyle=`rgba(246,219,164,${a})`;c.beginPath();c.arc(p.x*w,p.y*h,p.r*(1+cinemaEnergy*.5),0,Math.PI*2);c.fill();}for(const m of partyMotes){const prog=((m.y-t*m.speed)%0.68+0.68)%0.68,py=0.28+prog,px=m.x+Math.sin(t*.85+m.phase)*m.sway,fade=Math.sin((prog/0.68)*Math.PI),alpha=(0.18+0.42*fade)*(0.65+cinemaEnergy*0.6),rad=m.r*(1+cinemaEnergy*0.45),g=c.createRadialGradient(px*w,py*h,0,px*w,py*h,rad*3.4);g.addColorStop(0,`rgba(255,232,178,${alpha})`);g.addColorStop(0.45,`rgba(235,194,116,${alpha*0.45})`);g.addColorStop(1,'rgba(235,194,116,0)');c.fillStyle=g;c.beginPath();c.arc(px*w,py*h,rad*3.4,0,Math.PI*2);c.fill();}}
+  // Paint the star field once per size and let the compositor drift it.
+  if(!skyDirty)return;
+  const w=cinemaCanvas.clientWidth,h=cinemaCanvas.clientHeight;if(!w||!h)return;skyDirty=false;const dpr=Math.min(devicePixelRatio||1,document.documentElement.classList.contains('light-fx')?1:1.5);if(cinemaCanvas.width!==Math.round(w*dpr)||cinemaCanvas.height!==Math.round(h*dpr)){cinemaCanvas.width=Math.round(w*dpr);cinemaCanvas.height=Math.round(h*dpr);}const c=cinemaCtx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);cinemaEnergy=cinemaEnergy*.87+beat*.13;const t=(now-cinemaStart)/1000;for(const p of cinemaPoints){const a=.15+.55*(.5+.5*Math.sin(t*(.55+cinemaEnergy*1.6)+p.phase));c.fillStyle=`rgba(246,219,164,${a})`;c.beginPath();c.arc(p.x*w,p.y*h,p.r*(1+cinemaEnergy*.5),0,Math.PI*2);c.fill();}for(const m of partyMotes){const prog=((m.y-t*m.speed)%0.68+0.68)%0.68,py=0.28+prog,px=m.x+Math.sin(t*.85+m.phase)*m.sway,fade=Math.sin((prog/0.68)*Math.PI),alpha=(0.18+0.42*fade)*(0.65+cinemaEnergy*0.6),rad=m.r*(1+cinemaEnergy*0.45),g=c.createRadialGradient(px*w,py*h,0,px*w,py*h,rad*3.4);g.addColorStop(0,`rgba(255,232,178,${alpha})`);g.addColorStop(0.45,`rgba(235,194,116,${alpha*0.45})`);g.addColorStop(1,'rgba(235,194,116,0)');c.fillStyle=g;c.beginPath();c.arc(px*w,py*h,rad*3.4,0,Math.PI*2);c.fill();}}
 let partyLastTick=-1;function partyFrame(){if(!partyInView || party.closest('dialog:not([open])')){partyRaf=0;return;}if(!partyActive||!partyAudio||partyAudio.paused||document.hidden){partyRaf=0;partyLastTick=-1;party.classList.remove('party-playing');party.style.setProperty('--beat',0);partyStars.forEach(el=>el.style.setProperty('--star-light','.25'));return;}// The audio timeupdate listener keeps lyrics and controls in sync after the sky fades.
-if(party.classList.contains('afterglow') || quietFinal.matches){
+if(party.classList.contains('afterglow') || quietFinal.matches || party.closest('.inline-finale')){
   partyRaf=0;
   party.style.setProperty('--beat',0);
   return;
 }
-party.classList.add('party-playing');
+if(!party.classList.contains('party-playing'))party.classList.add('party-playing');
 const i=Math.max(0,Math.floor(partyAudio.currentTime*20));
-if(i!==partyLastTick){partyLastTick=i;updatePartyLyric(partyAudio.currentTime);const beat=(partyEnvelope[i]||0)/100;party.style.setProperty('--beat',beat*.55);partyStars.forEach((el,k)=>{const shift=(k*7)%29;const level=(partyEnvelope[Math.max(0,i-shift)]||0)/100;const wave=.45+.55*Math.max(0,Math.cos(i*.13+k*1.7));el.style.setProperty('--star-light',(.18+.64*level*wave).toFixed(2));});}cinemaDraw(performance.now(),(partyEnvelope[i]||0)/100);partyRaf=requestAnimationFrame(partyFrame);}
+if(i!==partyLastTick){partyLastTick=i;updatePartyLyric(partyAudio.currentTime);const beat=(partyEnvelope[i]||0)/100;party.style.setProperty('--beat',beat*.55);}if(skyDirty)cinemaDraw(performance.now(),.2);partyRaf=requestAnimationFrame(partyFrame);}
 function partyBurst(){party.classList.remove('burst');void party.offsetWidth;party.classList.add('burst');}
 function partyLock(){if(!partyHold){partyHold=true;document.dispatchEvent(new Event('cg-audio-open'));}}function partyUnlock(){if(partyHold){partyHold=false;document.dispatchEvent(new Event('cg-audio-close'));}}
 function partyError(){party.classList.remove('party-playing');status.hidden=false;status.textContent='No se ha podido cargar la canción.';fileLabel.hidden=false;partyControl.textContent='▷ Reproducir canción final';}

@@ -2,8 +2,8 @@
 html.in-cinema,html.in-cinema body{overscroll-behavior:none;overflow:hidden!important;scroll-behavior:auto!important}
 html.in-cinema body{position:fixed;inset:var(--cinema-scroll) 0 auto;width:100%}
 html.in-cinema :is(.music-stars,#fusion-dust,.sparkles,.vinyl-deck,#cg-sky) *{animation-play-state:paused!important}
-#adri-cinema:not([open]){display:none!important}
-#adri-cinema[open]{
+dialog#adri-cinema:not([open]){display:none!important}
+#adri-cinema[open],#adri-cinema.inline-finale{
   --safe-t:max(12px,env(safe-area-inset-top));--safe-b:max(16px,env(safe-area-inset-bottom));
   --gold:#e4bd83;--paper:#fff1d2;
   position:fixed;inset:0;box-sizing:border-box;display:block;width:100%;height:100vh;height:100dvh;
@@ -168,7 +168,7 @@ html.in-cinema :is(.music-stars,#fusion-dust,.sparkles,.vinyl-deck,#cg-sky) *{an
  #constellation #adri-cinema #cg-party.showing-ending .last-spark{animation:gilded-heart 5.6s ease both,three-beats .75s 5.6s ease-in-out 3,lift-heart 1.55s 11.85s ease-in forwards}
  #adri-cinema #cg-party.showing-ending .party-player{animation:none}
  #adri-cinema #cg-party.showing-ending .party-kicker{animation:none}
- #adri-cinema #last-scene nav{animation:cinema-arrive 1s 3.7s backwards}
+ #adri-cinema #last-scene nav{animation:cinema-arrive .45s backwards}
  #adri-cinema #last-scene nav:focus-within{animation:none}
  #adri-cinema.held *,#adri-cinema.signed #cg-party *{animation-play-state:paused!important}
  @keyframes cinema-arrive{from{opacity:0}to{opacity:1}}
@@ -210,4 +210,33 @@ html.in-cinema :is(.music-stars,#fusion-dust,.sparkles,.vinyl-deck,#cg-sky) *{an
  #adri-cinema #cg-party.showing-ending .light-run{animation:none;opacity:0}
  #adri-cinema #cg-party .sky-char{filter:none;transition:opacity .32s ease,color .32s ease}
  #adri-cinema #cg-party.showing-ending .party-fx::before{animation-play-state:paused}
+}
+
+#constellation #adri-cinema.inline-finale{
+ position:relative;inset:auto;width:100%;height:min(78dvh,720px);min-height:530px;
+ border:1px solid #d5ab6959;border-radius:20px;margin:20px auto;touch-action:auto;overscroll-behavior:auto
+}
+#constellation #adri-cinema.inline-finale #cg-party{--heart-top:35%}
+#adri-cinema.inline-finale #cg-party .heart-stage{width:min(94%,34dvh,330px);animation:none}
+#adri-cinema.inline-finale #cg-party .party-kicker{top:5%;font-size:23px}
+#adri-cinema.inline-finale #cg-party #cg-party-lyric{top:61%;font-size:18px}
+#adri-cinema.inline-finale #cg-party .party-player{width:min(92%,380px);bottom:14px}
+#adri-cinema.inline-finale .heart-stage *{animation:none!important}
+#adri-cinema.inline-finale .party-fx,.inline-finale .party-fx .cinema-stars{opacity:1;transition:none}
+#adri-cinema.inline-finale .party-song{font-size:17px}
+#adri-cinema .heart-stage .heart-thread,#adri-cinema .adri-script,#adri-cinema .light-run{filter:none}
+#adri-cinema .heart-stage .sky-lines{scale:1!important}
+#adri-cinema #cg-party .party-disc{box-shadow:0 0 15px #f4bc672f;transform:none;transition:none}
+#adri-cinema #cg-party .party-fx::before{animation:none!important}
+#adri-cinema #cg-party:not(.showing-ending) .heart-stage{will-change:transform,opacity}
+@media(prefers-reduced-motion:no-preference){
+ #adri-cinema[open] .cinema-stars{animation:sky-float 18s ease-in-out infinite alternate}
+ @keyframes sky-float{from{transform:scale(1.06) translate(-1%,-1%)}to{transform:scale(1.08) translate(1%,2%)}}
+}
+@media(orientation:landscape) and (max-height:650px){
+ #constellation #adri-cinema.inline-finale{min-height:320px}
+ #adri-cinema.inline-finale #cg-party .heart-stage{width:43%}
+ #constellation #adri-cinema.inline-finale #cg-party{--heart-top:50%}
+ #adri-cinema.inline-finale #cg-party #cg-party-lyric{top:40%;font-size:15px}
+ #adri-cinema.inline-finale #cg-party .party-player{width:43%}
 }

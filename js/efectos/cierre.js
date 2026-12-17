@@ -170,18 +170,23 @@
   opener.setAttribute('aria-haspopup','dialog');
   opener.setAttribute('aria-controls',scene.id);
   const control=q('#cg-music');
-  const outside=document.createElement('button');
-  outside.id='outside-play';
-  outside.type='button';
-  outside.hidden=true;
-  outside.className='cg-secondary';
-  opener.after(outside);
-  outside.onclick=()=>control.click();
+  const inline=document.createElement('div');
+  inline.className='inline-finale';
+  inline.hidden=true;
+  scene.after(inline);
+  function mount(modal){
+    const from=modal?inline:scene,to=modal?scene:inline;
+    from.removeAttribute('id');
+    to.id='adri-cinema';
+    inline.hidden=modal;
+    to.prepend(party);
+    party.dispatchEvent(new Event('sky-ready'));
+  }
   function syncPlay(){
     const playing=party.classList.contains('party-playing');
-    outside.textContent=playing?'Pausar la canción':'Reanudar la canción';
-    control.setAttribute('aria-label',outside.textContent);
-    control.title=outside.textContent;
+    const label=playing?'Pausar la canción':'Reanudar la canción';
+    control.setAttribute('aria-label',label);
+    control.title=label;
   }
   new MutationObserver(syncPlay).observe(party,{attributes:true,attributeFilter:['class']});
   syncPlay();
@@ -219,11 +224,6 @@
     <div class="ember"><i></i><i></i><i></i></div>`;
   party.insertBefore(sky,party.querySelector('.party-player'));
   sky.querySelector('.ember').append(party.querySelector('.last-spark'));
-  const close=document.createElement('button');
-  close.type='button';close.className='exit-cinema';close.autofocus=true;
-  close.setAttribute('aria-label','Salir del final');
-  close.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>';
-  scene.append(close);
   const end=document.createElement('section');
   end.id='last-scene';
   end.hidden=true;
@@ -232,17 +232,20 @@
     '</div><nav><button type="button" class="watch-again">Repetir despedida</button><button type="button" class="back-home">Volver a la web</button></nav>';
   scene.append(end);
   const replay=end.querySelector('.watch-again'), back=end.querySelector('.back-home');
+  const nav=end.querySelector('nav');
+  let revealButtons;
   let timer,started=false,leaving=false,savedY=0;
-  let deadline=0,remaining=0,openerTop=0;
+  let deadline=0,remaining=0;
   const html=document.documentElement;
   function show(){
     clearTimeout(timer);
     remaining=0;
     if(!scene.open || leaving || !end.hidden)return;
+    nav.hidden=true;
     end.hidden=false;
+    revealButtons=setTimeout(()=>{nav.hidden=false;},reduce.matches?0:5400);
     end.setAttribute('open','');
     party.inert=true;
-    close.hidden=true;
     scene.classList.add('signed');
     end.tabIndex=-1;
     end.focus({preventScroll:true});
@@ -270,11 +273,11 @@
     }
   });
   function resetEnd(){
+    clearTimeout(revealButtons);
     scene.classList.remove('signed','held');
     end.hidden=true;
     end.removeAttribute('open');
     party.inert=false;
-    close.hidden=false;
   }
   function exit(){
     if(leaving || !scene.open)return;
@@ -293,13 +296,14 @@
     html.classList.remove('in-cinema');
     document.body.style.removeProperty('--cinema-scroll');
     opener.textContent=party.hidden?original:started?'✧ Repetir despedida':'✧ Volver al final';
-    outside.hidden=party.hidden || !q('#cg-file-label').hidden;
-    if(!opener.closest('[hidden]'))opener.focus({preventScroll:true});
-    const visible=opener.getClientRects().length>0;
-    const target=visible?scrollY+opener.getBoundingClientRect().top-Math.min(openerTop,innerHeight-115):savedY;
-    window.scrollTo({top:target,behavior:'instant'});
+    if(!party.hidden){
+      party.classList.remove('afterglow','showing-ending');
+      mount(false);
+      opener.focus({preventScroll:true});
+      inline.scrollIntoView({block:'center',behavior:'instant'});
+    }else window.scrollTo({top:savedY,behavior:'instant'});
   });
-  scene.addEventListener('cancel',e=>{e.preventDefault();exit();});
+  scene.addEventListener('cancel',e=>{e.preventDefault();if(!end.hidden && !nav.hidden)exit();});
   scene.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
   scene.addEventListener('touchmove',e=>{
     if(!e.target.closest('input[type="range"]') && e.touches.length===1)e.preventDefault();
@@ -307,7 +311,7 @@
   scene.addEventListener('keydown',e=>{
     if(!e.target.matches('input') && ['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key))e.preventDefault();
   });
-  close.onclick=back.onclick=exit;
+  back.onclick=exit;
   function restart(){
     if(leaving)return;
     resetEnd();
@@ -325,10 +329,11 @@
   document.addEventListener('adri-final-surprise-opened',()=>{
     if(scene.open)return;
     savedY=scrollY;
-    openerTop=opener.getBoundingClientRect().top;
+
     document.body.style.setProperty('--cinema-scroll',-savedY+'px');
     html.classList.add('in-cinema');
     resetEnd();
+    if(!inline.hidden)mount(true);
     scene.showModal();
     scene.tabIndex=-1;
     scene.focus({preventScroll:true});
@@ -347,7 +352,7 @@
     clearTimeout(timer);
     started=false;
     party.classList.remove('showing-ending');
-    outside.hidden=true;
+    if(!inline.hidden)mount(true);
     opener.textContent=original;
     if(scene.open)exit();
   }).observe(party,{attributes:true,attributeFilter:['hidden']});

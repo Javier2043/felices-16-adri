@@ -34,7 +34,7 @@
       maskImage:'linear-gradient(100deg,#000 30%,rgba(0,0,0,.92) 39%,rgba(0,0,0,.42) 50%,rgba(0,0,0,.12) 63%,rgba(0,0,0,.12) 100%)',
       maskSize:'360% 100%',maskRepeat:'no-repeat',maskPosition
     })) : [{opacity:.12},{opacity:1}];
-    el.animate(frames,{duration,easing:'cubic-bezier(.36,.1,.25,1)'});
+    return el.animate(frames,{duration,easing:'cubic-bezier(.36,.1,.25,1)'});
   }
   const digits = new MutationObserver(records => {
     if (light() || cover.hidden || document.hidden || byId('entry-guide').open) return;
@@ -66,6 +66,43 @@
     }
     if (img.naturalWidth) tint(); else img.addEventListener('load',tint,{once:true});
   });
+  // Preserve the text for assistive technology while the pen follows each stroke.
+  function lettering(host, greeting){
+    if(!host)return;
+    const ns='http://www.w3.org/2000/svg';
+    const pen=document.createElementNS(ns,'svg');
+    pen.setAttribute('viewBox',greeting?'-10 0 220 54':'0 0 198 54');
+    pen.setAttribute('aria-hidden','true');
+    pen.classList.add('birthday-ink');
+    const paths=[
+      'M4 20 C3 5 29 6 46 8 Q54 9 57 4',
+      'M36 8 C28 13 27 39 15 44 C8 48 4 41 11 38',
+      'M14 28 Q27 21 41 23',
+      'M31 38 C40 38 55 24 48 23 C41 21 33 43 44 42 C55 42 79 5 70 4 C64 3 48 43 60 42 Q66 42 77 25 C71 37 71 50 86 33',
+      'M80 16 l.6 -1.6',
+      'M95 28 C100 18 86 23 84 35 C81 51 109 33 111 25 C113 18 96 24 98 37 C100 50 122 34 127 21 C116 27 136 42 118 42 Q112 42 116 38 Q125 43 139 33',
+      'M149 21 Q159 17 166 8 Q158 23 152 43',
+      'M193 10 C193 2 182 11 175 22 C160 47 182 49 188 33 C194 18 176 24 171 33'
+    ];
+    if(greeting){paths.unshift('M-3 15 l.2 -1 M-3 22 L-8 43');paths.push('M207 9 L201 32 M198 41 l.3 -1');}
+    let offset=0;
+    for(const path of paths){
+      const stroke=document.createElementNS(ns,'path');
+      stroke.setAttribute('d',path);
+      stroke.setAttribute('pathLength','1');
+      pen.append(stroke);
+      const duration=stroke.getTotalLength()*.0016+.028;
+      stroke.style.setProperty('--at',offset+'s');
+      stroke.style.setProperty('--duration',duration+'s');
+      offset+=duration;
+    }
+    const label=document.createElement('span');
+    label.className='ink-accessible';
+    label.textContent=host.textContent;
+    host.replaceChildren(label,pen);
+  }
+  lettering(document.querySelector('#playlist .intro h2'),false);
+  lettering(document.querySelector('#birthday-greeting em'),true);
   let lastMeter = 0;
   window.adriMeter = (data, time) => {
     if (reduce.matches || time-lastMeter < (light()?150:75)) return;
@@ -82,8 +119,30 @@
   const full = document.createElement('button');
   full.type='button';full.className='reading-full';full.setAttribute('aria-controls','letter-pages');
   dialog.querySelector('.dialog-close').before(full);
+  let hideTimer;
+  function showChrome(){
+    clearTimeout(hideTimer);
+    dialog.classList.remove('quiet-reader');
+    if(dialog.classList.contains('immersive')&&!reduce.matches)
+      hideTimer=setTimeout(()=>dialog.classList.add('quiet-reader'),2700);
+  }
+  let touchPoint;
+  pages.addEventListener('pointerdown',e=>{
+    touchPoint=e.isPrimary?[e.clientX,e.clientY]:null;
+  });
+  pages.addEventListener('click',e=>{
+    if(!dialog.classList.contains('immersive') || e.target.closest('button,a') || !touchPoint)return;
+    if(Math.hypot(e.clientX-touchPoint[0],e.clientY-touchPoint[1])>9)return;
+    if(dialog.classList.contains('quiet-reader'))showChrome();
+    else {clearTimeout(hideTimer);dialog.classList.add('quiet-reader');}
+  });
+  dialog.addEventListener('keydown',()=>{showChrome();clearTimeout(hideTimer);});
+  dialog.addEventListener('click',e=>{
+    if(e.target.closest('.letter-nav,.dialog-head'))showChrome();
+  });
   function immersive(on) {
     dialog.classList.toggle('immersive',on);
+    showChrome();
     full.textContent = on ? 'Salir' : 'Pantalla completa';
     full.setAttribute('aria-pressed',String(on));
     full.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa');
@@ -130,13 +189,68 @@
     }
   });
   sky.querySelectorAll('.cg-star').forEach(el=>burst.observe(el,{attributes:true,attributeOldValue:true,attributeFilter:['aria-pressed']}));
+  // Only surface waits for visible artwork or a requested player.
+  const loading=document.createElement('span');
+  loading.className='resource-wait';
+  loading.setAttribute('role','status');
+  loading.textContent='Cargando…';
+  const visibleImages=new Set(), readyFrames=new WeakSet();
+  let delay;
+  function checkLoading(){
+    const modal=document.querySelector('dialog[open]');
+    const frame=modal?.querySelector('#yt-video iframe');
+    const pending=modal ? frame && !readyFrames.has(frame) :
+      [...visibleImages].some(img=>!img.complete) ||
+      [...document.querySelectorAll('.song-player audio,#postscript-player audio')].some(audio=>
+        !audio.paused && !audio.error && (audio.seeking||audio.readyState<3));
+    const host=modal||document.body;
+    if(loading.parentNode!==host)loading.remove();
+    if(!pending){
+      clearTimeout(delay);delay=null;loading.remove();
+    }else if(!delay&&!loading.isConnected){
+      delay=setTimeout(()=>{delay=null;host.append(loading);checkLoading();},450);
+    }
+  }
+  // The soundtrack script is deferred and creates the thumbnails before DOMContentLoaded.
+  document.addEventListener('DOMContentLoaded',()=>{
+    for(const image of document.querySelectorAll('img.sleeve-cover')){
+      const sleeve=document.createElement('span');
+      sleeve.className='sleeve-cover card-stock';
+      image.before(sleeve);
+      image.classList.remove('sleeve-cover');
+      sleeve.append(image);
+    }
+    if(!('IntersectionObserver' in window))return;
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(entry.isIntersecting)visibleImages.add(entry.target);
+        else visibleImages.delete(entry.target);
+      }
+      checkLoading();
+    });
+    document.querySelectorAll('.card-stock img,.cover-art img,#cg-party img').forEach(img=>observer.observe(img));
+  },{once:true});
+  for(const name of ['load','error','play','playing','waiting','pause','canplay','seeking','seeked','emptied']){
+    document.addEventListener(name,e=>{
+      if(e.target instanceof HTMLIFrameElement)readyFrames.add(e.target);
+      checkLoading();
+    },true);
+  }
+  const changes=new MutationObserver(checkLoading);
+  document.querySelectorAll('dialog').forEach(el=>changes.observe(el,{attributes:true,attributeFilter:['open']}));
+  document.querySelectorAll('#yt-video,.song-player,#postscript-player').forEach(el=>changes.observe(el,{childList:true}));
   const wish=party.querySelector(':scope > p:last-child');
-  let outro;
+  let finishInk;
   party.addEventListener('adri-finale',()=>{
-    clearTimeout(outro);
+    if(party.classList.contains("afterglow"))return;
+    finishInk?.cancel();
     party.classList.add('afterglow');
-    write(wish,2300);
-    outro=setTimeout(()=>party.classList.remove('afterglow'),6500);
+    if(!reduce.matches && wish?.animate)finishInk=write(wish,5200);
   });
-  new MutationObserver(()=>{if(party.hidden){clearTimeout(outro);party.classList.remove('afterglow');}}).observe(party,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(()=>{
+    if(party.hidden){
+      finishInk?.cancel();
+      party.classList.remove('afterglow');
+    }
+  }).observe(party,{attributes:true,attributeFilter:['hidden']});
 })();

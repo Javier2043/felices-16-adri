@@ -462,8 +462,11 @@
     });
   }
 
-  function setZoom(active) {
-    if (active) viewport.style.setProperty('--letter-zoom-width', Math.round(stage.offsetWidth * 1.7) + 'px');
+  let zoomFactor=1, baseWidth=0;
+  function setZoom(active, factor=1.7, width=stage.offsetWidth) {
+    if(active && !zoomed) baseWidth=width/(stage.classList.contains('book-spread')?2:1);
+    zoomFactor=active?factor:1;
+    if (active) viewport.style.setProperty('--letter-zoom-width', Math.round(baseWidth * zoomFactor) + 'px');
     else viewport.style.removeProperty('--letter-zoom-width');
     zoomed = active;
     viewport.classList.toggle('letter-zoomed', active);
@@ -789,7 +792,7 @@
     if (!turning && index > 0) setZoom(!zoomed);
   });
   stage.addEventListener('pointerdown', event => {
-    if (reading || zoomed || turning || event.target.closest('button') || !event.isPrimary || event.button !== 0) return;
+    if (pinch || reading || zoomed || turning || event.target.closest('button') || !event.isPrimary || event.button !== 0) return;
     gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, direction: 0 };
   });
   stage.addEventListener('pointermove', event => {
@@ -849,26 +852,61 @@
     if (zoomed) setZoom(false);
     settle(index);
   });
-  const syncLayout = () => settle(index);
-  let pinchStart = 0;
+  let pinch=null, zoomFrame=0;
   const separation = ([a,b]) => Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
-  viewport.addEventListener('touchstart', event => {
-    if (event.touches.length !== 2 || reading || !index) return;
-    if (turning && !gesture) return;
-    if (gesture) settle(index);
-    pinchStart = separation(event.touches);
-  }, {passive:true});
-  viewport.addEventListener('touchmove', event => {
-    if (!pinchStart || event.touches.length !== 2 || !event.cancelable) return;
-    event.preventDefault();
-    if (pinchStart < 0) return;
-    const factor = separation(event.touches) / pinchStart;
-    if ((!zoomed && factor > 1.18) || (zoomed && factor < .84)) {
-      setZoom(!zoomed);
-      pinchStart = -1;
+  function paintZoom(){
+    zoomFrame=0;
+    if(!pinch)return;
+    const {factor,x,y,u,v}=pinch;
+    if(factor<=1.015){
+      if(zoomed)setZoom(false);
+      return;
     }
-  }, {passive:false});
-  for (const type of ['touchend','touchcancel']) viewport.addEventListener(type, () => { pinchStart = 0; }, {passive:true});
+    if(!zoomed)setZoom(true,factor,pinch.width);
+    else {
+      zoomFactor=factor;
+      viewport.style.setProperty('--letter-zoom-width',Math.round(baseWidth*factor)+'px');
+    }
+    const box=stage.getBoundingClientRect();
+    viewport.scrollLeft+=box.left+u*box.width-x;
+    viewport.scrollTop+=box.top+v*box.height-y;
+  }
+  function stopPinch(){
+    if(zoomFrame){cancelAnimationFrame(zoomFrame);paintZoom();}
+    pinch=null;
+  }
+  function syncLayout(){
+    stopPinch();
+    if(zoomed)setZoom(false);
+    settle(index);
+  }
+  dialog.addEventListener('close',()=>{cancelAnimationFrame(zoomFrame);zoomFrame=0;pinch=null;});
+  viewport.addEventListener('touchstart', event=>{
+    if(event.touches.length!==2||reading||!index||(turning&&!gesture))return;
+    if(gesture)settle(index);
+    const [a,b]=event.touches, rect=stage.getBoundingClientRect();
+    const x=(a.clientX+b.clientX)/2, y=(a.clientY+b.clientY)/2;
+    const spreadView=stage.classList.contains('book-spread');
+    const pageWidth=rect.width/(spreadView?2:1);
+    const right=spreadView && x>rect.left+pageWidth;
+    const page=spreadView?Math.min(pages.length-1,first(index)+Number(right)):index;
+    pinch={x,y,width:rect.width,page,origin:zoomFactor,factor:zoomFactor,
+      distance:Math.max(1,separation(event.touches)),
+      u:Math.max(0,Math.min(1,(x-rect.left)/pageWidth-Number(right))),
+      v:Math.max(0,Math.min(1,(y-rect.top)/rect.height))};
+  },{passive:true});
+  viewport.addEventListener('touchmove',event=>{
+    if(!pinch||event.touches.length!==2)return;
+    if(event.cancelable)event.preventDefault();
+    const [a,b]=event.touches;
+    pinch.x=(a.clientX+b.clientX)/2;
+    pinch.y=(a.clientY+b.clientY)/2;
+    pinch.factor=Math.max(1,Math.min(3.5,pinch.origin*separation(event.touches)/pinch.distance));
+    if(pinch.factor>1.015 && index!==pinch.page)index=pinch.page;
+    if(!zoomFrame)zoomFrame=requestAnimationFrame(paintZoom);
+  },{passive:false});
+  for(const type of ['touchend','touchcancel']) viewport.addEventListener(type,stopPinch,{passive:true});
+  window.addEventListener('orientationchange',syncLayout);
   if (desktop.addEventListener) desktop.addEventListener('change', syncLayout);
   else desktop.addListener(syncLayout);
   settle(0);

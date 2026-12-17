@@ -52,7 +52,9 @@ function animarSobre(cover, panel) {
       const style = getComputedStyle(heading);
       const line = document.createElement('div');
       line.className = 'envelope-flight-label';
-      line.textContent = heading.textContent;
+      const ink = heading.querySelector('.birthday-ink');
+      if(ink)line.append(ink.cloneNode(true));
+      else line.textContent = heading.textContent;
       for (const key of ['fontFamily','fontSize','fontWeight','fontStyle','lineHeight',
         'letterSpacing','color','textShadow','textTransform','gap']) line.style[key] = style[key];
       if (heading.matches('h2')) {

@@ -83,7 +83,7 @@
 
 /* Papel de algodón, pliegues y sello de lacre */
 #cover .envelope {
-  --fibres:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69' height='55' viewBox='0 0 69 55'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='.65'%3E%3Cpath stroke='%23895c34' opacity='.14' d='M4 9q2 2 4 1m11 7l1-3m18 18l3-1m5-25l3 2M8 41l2-2m16 6l5 2m25-31q0 2 3 3m-7 25l2-3M35 9l2 1M63 37l2 1M11 25l3 1'/%3E%3Cpath stroke='white' opacity='.48' d='M8 8l2 2M16 36l3-2m24-10l5 1M9 49l5-1m17-27l1 3M43 40l3 2M60 10l2 4M25 5l2 1M55 51l2 1'/%3E%3C/g%3E%3C/svg%3E");
+
   --envelope-flap-stock:var(--fibres),linear-gradient(154deg,#fffffaaa,transparent 58%,#87593442),var(--envelope-stock-map) center/cover;
 }
 #cover .envelope-front {
@@ -210,3 +210,51 @@ body:has(#entry-guide[open]) #cover .sparkles i{animation-play-state:paused!impo
 @media(prefers-reduced-motion:reduce){
  #playlist .track details[open]>summary::before{transition:none}
 }
+
+:root{  --fibres:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69' height='55' viewBox='0 0 69 55'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='.65'%3E%3Cpath stroke='%23895c34' opacity='.14' d='M4 9q2 2 4 1m11 7l1-3m18 18l3-1m5-25l3 2M8 41l2-2m16 6l5 2m25-31q0 2 3 3m-7 25l2-3M35 9l2 1M63 37l2 1M11 25l3 1'/%3E%3Cpath stroke='white' opacity='.48' d='M8 8l2 2M16 36l3-2m24-10l5 1M9 49l5-1m17-27l1 3M43 40l3 2M60 10l2 4M25 5l2 1M55 51l2 1'/%3E%3C/g%3E%3C/svg%3E");}
+.birthday-ink{display:block;width:4.25em;height:1.16em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ink-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#birthday-greeting em .birthday-ink{margin:auto;width:4.73em}
+@media(prefers-reduced-motion:no-preference){
+ .paper-title .birthday-ink path,#birthday-greeting .birthday-ink path{stroke-dasharray:1;animation:draw-ink var(--duration) linear calc(1.24s + var(--at)) both}
+ #birthday-greeting .birthday-ink path{animation-delay:calc(.2s + var(--at))}
+}
+@keyframes draw-ink{0%{stroke-dashoffset:1;opacity:0}4%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+.card-stock{position:relative;overflow:hidden;isolation:isolate;background:#dfcaa7}
+.card-stock img{display:block;width:100%;height:100%!important;object-fit:cover}
+.card-stock::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#49271d66,transparent 4%,#45251b80 6%,transparent 8%),var(--fibres),url("../assets/imagenes/texturas/algodon-fino.webp") center/135px;mix-blend-mode:multiply;opacity:.38}
+#letter-pages.flip-ready:not(.letter-reading){touch-action:pan-y}
+#letter-pages.flip-ready.letter-zoomed:not(.letter-reading){touch-action:pan-x pan-y}
+#letter-pages:not(.letter-reading) .letter-page:not(.book-cover-page)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#78431955,transparent 4%,transparent 96%,#78431955),linear-gradient(#924f2044,transparent 3%,transparent 97%,#924f2044),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 425' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%237c4b26' stroke-width='2' opacity='.6' stroke-dasharray='1 2 7 11 2 1 4 17 10 5 1 1 3 6 19 3' d='M0 0L300 0V425H0Z'/%3E%3C/svg%3E") center/100% 100%,url("../assets/imagenes/texturas/algodon-fino.webp") center/cover;
+}
+#pdf-dialog.immersive :is(.dialog-head,.letter-nav,.letter-bookmark,.letter-notes){transition:opacity .32s ease}
+#pdf-dialog.immersive.quiet-reader :is(.dialog-head,.letter-nav,.letter-bookmark,.letter-notes){opacity:0;pointer-events:none}
+#pdf-dialog.immersive.quiet-reader :is(.dialog-head,.letter-nav,.letter-notes) *{pointer-events:none}
+#pdf-dialog.immersive::after{content:"Toca la hoja para ver u ocultar los controles";position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:7px 12px;border-radius:20px;background:#401325eb;color:#fff4db;font:13px system-ui;pointer-events:none;z-index:20;animation:reader-tip 2.6s both}
+@keyframes reader-tip{0%,100%{opacity:0}12%,84%{opacity:1}}
+#constellation #cg-party>p:last-child{animation:none;opacity:0}
+#constellation #cg-party.afterglow>p:last-child{opacity:1}
+#constellation #cg-party .party-fx,#constellation #cg-sky{transition:opacity 5.2s ease}
+#constellation:has(#cg-party.afterglow) #cg-sky{opacity:.17}
+.resource-wait{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:9999;background:#47162afa;color:#ffedc8;font:14px system-ui;padding:9px 16px;border:1px solid #deb87988;border-radius:24px;pointer-events:none;white-space:nowrap}
+.resource-wait::before{content:"";display:inline-block;width:11px;height:11px;vertical-align:-2px;border:2px solid #deb87955;border-top-color:#ffe3a2;border-radius:50%;margin-right:8px;animation:wait-turn .9s linear infinite}
+@keyframes wait-turn{to{transform:rotate(360deg)}}
+@supports (transition-behavior:allow-discrete){
+ html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal),html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal)::backdrop{
+ animation:none!important;transition:opacity .22s ease,translate .22s ease,display .22s allow-discrete,overlay .22s allow-discrete!important;opacity:0}
+ html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal){translate:0 6px}
+ html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal)[open],html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal)[open]::backdrop{opacity:1;translate:0 0}
+ @starting-style{
+ html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal)[open],html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal)[open]::backdrop{opacity:0;translate:0 6px}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal),html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal)::backdrop,#constellation #cg-party .party-fx,#constellation #cg-sky,#pdf-dialog.immersive :is(.dialog-head,.letter-nav){transition:none!important}
+ .resource-wait::before{animation:none}
+}
+
+#constellation #cg-party::before{content:"";position:absolute;inset:0;pointer-events:none;background:#050410;opacity:0;transition:opacity 5.2s ease;z-index:0}
+#constellation #cg-party.afterglow::before{opacity:.79}
+@media(prefers-reduced-motion:reduce){#constellation #cg-party::before,#constellation #cg-party>p:last-child{transition:none}}

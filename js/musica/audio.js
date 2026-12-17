@@ -167,7 +167,7 @@ function resumeBg(ms=FADE_MS){
 function nextIndex(){return bgOrder[(bgOrder.indexOf(bgIndex)+1)%bgOrder.length];}
 function loadAt(audio,file,start){
   audio.preload='auto';
-  audio.src=file+(start?'#t='+start:'');
+  audio.src=localSource(file)+(start?'#t='+start:'');
   if(start)audio.addEventListener('loadedmetadata',()=>{
     if(Math.abs(audio.currentTime-start)>.35 && start<audio.duration)audio.currentTime=start;
   },{once:true});
@@ -212,7 +212,7 @@ async function choose(i){
       mixTo(bg,duration);
     }else if(!occupied())mixTo(null);
     else silence(old,FADE_MS);
-    prepare(nextIndex());
+    queueBackground();
     refresh();
   }catch{
     if(req!==bgRequest)return;
@@ -242,7 +242,7 @@ document.querySelectorAll('.postscript-funds [data-background]').forEach(button 
 window.adriBgControl={getAudio:()=>bg,isPlaying:()=>enabled&&!occupied()&&!bg.paused&&!bg.ended&&!bg.error,isBlocked:()=>blocked,setEnabled:setBackgroundEnabled,choose(i){close(false,true);bgPausedByPage=false;enabled=true;choose(i);}};
 function nextBackground(){if(!closing&&!bgPausedByPage&&!switching&&bgIndex===Number(select.value)){choose(nextIndex());}}
 function bindBackground(deck){musicPlayers.add(deck);for(const ev of ['play','playing','pause','waiting','ended','timeupdate','loadedmetadata','durationchange','seeking','seeked','error'])deck.addEventListener(ev,()=>{if(deck===bg)document.dispatchEvent(new Event('adri-bg-update'));});deck.addEventListener('loadedmetadata',()=>{if(deck!==bg)return;const start=bgStarts[bgIndex];if(Number.isFinite(deck.duration)&&deck.duration>start&&Math.abs(deck.currentTime-start)>.5)deck.currentTime=start;});deck.addEventListener('timeupdate',()=>{if(deck!==bg||deck.paused||deck.seeking||!enabled||occupied()||switching)return;const end=Math.min(bgEnds[bgIndex],Number.isFinite(deck.duration)?deck.duration:Infinity);if(end-deck.currentTime<=FADE_MS/1000)nextBackground();});deck.addEventListener('ended',()=>{if(deck===bg&&enabled&&!occupied())nextBackground();});deck.addEventListener('error',()=>{if(deck===bg)refresh();});}
-bindBackground(bg);prepare(nextIndex());
+bindBackground(bg);
 // Retry in the browser's gesture handler when autoplay needs user interaction.
 function retryBackground(event){
   if(event.target.closest?.('#background-music-toggle,#background-music-select,.song-play,#fusion-mini,.postscript-funds'))return;
@@ -258,10 +258,105 @@ function sourceFor(button){
   const pd=button.dataset.background;
   return pd===undefined ? [button.dataset.audio||songs[button.dataset.video],Number(button.dataset.start)||0] : [files[pd],bgStarts[pd]];
 }
+// The HTTP cache handles subsequent visits and revalidation. During this visit
+// one object URL per complete file supports all its fragment offsets.
+const localFiles = new Map();
+const inFlight = new Map();
+const connection = navigator.connection;
+const canPrefetch = /^https?:$/.test(location.protocol) && typeof fetch==='function' &&
+  typeof URL.createObjectURL==='function' && typeof AbortController==='function';
+const saveData = () => connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType);
+const firstButtons = [...document.querySelectorAll('#playlist .track')]
+  .map(card => card.querySelector('.song-play')).filter(Boolean);
+const firstSongs = firstButtons.map(button => sourceFor(button)[0]);
+const initialFile = files[bgIndex];
+const queue = [...new Set([...firstSongs.slice(0,2),files[nextIndex()],...firstSongs,
+  'assets/audio/canciones/luces-de-navidad.webm',...bgOrder.map(i=>files[i])])]
+  .filter(file=>file && file!==initialFile);
+let initialLoading = true;
+let started = false;
+function localSource(file){
+  if(localFiles.has(file))return localFiles.get(file);
+  // Never wait behind a speculative fetch after a real tap.
+  const at=queue.indexOf(file);
+  if(at>=0)queue.splice(at,1);
+  inFlight.get(file)?.abort();
+  return file;
+}
+window.adriAudioSource=localSource;
+function prioritize(file){
+  const at=queue.indexOf(file);
+  if(at>0)queue.unshift(...queue.splice(at,1));
+}
+function queueBackground(){
+  const file=files[nextIndex()];
+  if(localFiles.has(file)||!canPrefetch||file===initialFile)prepare(nextIndex());
+  else prioritize(file);
+}
+function primeAvailable(file){
+  if(file===files[nextIndex()]&&!pendingBg)prepare(nextIndex());
+  for(const button of firstButtons){
+    if(sourceFor(button)[0]===file && (button.closest('details')?.open ||
+        (firstButtons.indexOf(button)<2 && document.getElementById('revealed').hidden)))warm(button);
+  }
+}
+async function preloadFile(file){
+  const controller=new AbortController();
+  inFlight.set(file,controller);
+  const timeout=setTimeout(()=>controller.abort(),30000);
+  try{
+    const response=await fetch(file,{cache:'default',priority:'low',signal:controller.signal});
+    if(response.status!==200||response.headers.has('content-range'))return;
+    const blob=await response.blob();
+    if(controller.signal.aborted||!blob.size||blob.type.startsWith('text/'))return;
+    localFiles.set(file,URL.createObjectURL(blob));
+    primeAvailable(file);
+  }catch{
+    // A failed preload must leave the normal media URL usable.
+  }finally{
+    clearTimeout(timeout);
+    inFlight.delete(file);
+    pump();
+  }
+}
+function pump(){
+  if(!started||!canPrefetch||document.hidden||closing||saveData())return;
+  const slots=initialLoading?1:2;
+  while(queue.length && inFlight.size<slots)preloadFile(queue.shift());
+}
+function initialReady(){
+  initialLoading=false;
+  pump();
+}
+for(const type of ['canplaythrough','suspend','error'])bg.addEventListener(type,initialReady,{once:true});
+if(bg.readyState>=4 || bg.networkState===1)initialReady();
+function beginPreload(){started=true;pump();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',beginPreload,{once:true});
+else beginPreload();
+document.addEventListener('adri-envelope-begin',()=>{
+  for(const file of [...firstSongs].reverse())prioritize(file);
+  beginPreload();
+});
+window.addEventListener('pageshow',()=>queueMicrotask(pump));
+document.addEventListener('visibilitychange',()=>queueMicrotask(pump));
+connection?.addEventListener?.('change',pump);
+window.addEventListener('pagehide',event=>{
+  if(event.persisted)return;
+  for(const controller of inFlight.values())controller.abort();
+  for(const url of localFiles.values())URL.revokeObjectURL(url);
+  localFiles.clear();
+});
+if(!canPrefetch)prepare(nextIndex());
+
 function warm(button){
   if(!button||closing||button===active?.button||cache.has(button)||navigator.connection?.saveData)return;
   const [file,start]=sourceFor(button);
   if(!file)return;
+  if(canPrefetch&&!localFiles.has(file)){
+    prioritize(file);
+    pump();
+    return;
+  }
   if(cache.size>=3){
     const first=cache.keys().next().value;
     dispose(cache.get(first));

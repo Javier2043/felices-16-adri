@@ -177,13 +177,21 @@
     if(light()) return;
     for (const {target,oldValue} of records) {
       if(oldValue!=='false'||target.getAttribute('aria-pressed')!=='true')continue;
-      for(let i=0;i<9;i++){
-        const dot = document.createElement('i');
-        dot.className='gold-flake'; dot.setAttribute('aria-hidden','true');
-        dot.style.left=target.style.left;dot.style.top=target.style.top;
+      // Follow each point of light with two smaller, delayed grains.
+      for(let i=0;i<12;i++){
+        const dot=document.createElement('i');
+        dot.className='gold-flake';
+        dot.setAttribute('aria-hidden','true');
+        dot.style.left=target.style.left;
+        dot.style.top=target.style.top;
         sky.append(dot);
-        const a=i*Math.PI*2/9;
-        const anim=dot.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*43+'px,'+Math.sin(a)*43+'px)',opacity:0}],{duration:720,easing:'ease-out'});
+        const a=Math.floor(i/3)*Math.PI/2-.65, lag=i%3;
+        const x=Math.cos(a),y=Math.sin(a);
+        const anim=dot.animate([
+          {transform:'translate(0,0) scale(.5)',opacity:0},
+          {transform:'translate('+x*25+'px,'+y*25+'px) scale('+(1.15-lag*.24)+')',opacity:1-lag*.22,offset:.34},
+          {transform:'translate('+x*50+'px,'+(y*50+14)+'px) scale(.15)',opacity:0}
+        ],{duration:930,delay:lag*65,easing:'ease-out',fill:'both'});
         anim.onfinish=anim.oncancel=()=>dot.remove();
       }
     }
@@ -218,7 +226,10 @@
       sleeve.className='sleeve-cover card-stock';
       image.before(sleeve);
       image.classList.remove('sleeve-cover');
-      sleeve.append(image);
+      const lip=document.createElement('span');
+      lip.className='sleeve-lip';
+      lip.setAttribute('aria-hidden','true');
+      sleeve.append(image,lip);
     }
     if(!('IntersectionObserver' in window))return;
     const observer=new IntersectionObserver(entries=>{

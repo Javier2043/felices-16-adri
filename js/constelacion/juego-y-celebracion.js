@@ -335,8 +335,15 @@ function cinemaDraw(now,beat){
   const interval = document.documentElement.classList.contains('light-fx') ? 50 : 1000/30;
   if (now - lastSkyDraw < interval - 1) return;
   lastSkyDraw = now;const w=cinemaCanvas.clientWidth,h=cinemaCanvas.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,document.documentElement.classList.contains('light-fx')?1:1.5);if(cinemaCanvas.width!==Math.round(w*dpr)||cinemaCanvas.height!==Math.round(h*dpr)){cinemaCanvas.width=Math.round(w*dpr);cinemaCanvas.height=Math.round(h*dpr);}const c=cinemaCtx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);cinemaEnergy=cinemaEnergy*.87+beat*.13;const t=(now-cinemaStart)/1000;for(const p of cinemaPoints){const a=.15+.55*(.5+.5*Math.sin(t*(.55+cinemaEnergy*1.6)+p.phase));c.fillStyle=`rgba(246,219,164,${a})`;c.beginPath();c.arc(p.x*w,p.y*h,p.r*(1+cinemaEnergy*.5),0,Math.PI*2);c.fill();}for(const m of partyMotes){const prog=((m.y-t*m.speed)%0.68+0.68)%0.68,py=0.28+prog,px=m.x+Math.sin(t*.85+m.phase)*m.sway,fade=Math.sin((prog/0.68)*Math.PI),alpha=(0.18+0.42*fade)*(0.65+cinemaEnergy*0.6),rad=m.r*(1+cinemaEnergy*0.45),g=c.createRadialGradient(px*w,py*h,0,px*w,py*h,rad*3.4);g.addColorStop(0,`rgba(255,232,178,${alpha})`);g.addColorStop(0.45,`rgba(235,194,116,${alpha*0.45})`);g.addColorStop(1,'rgba(235,194,116,0)');c.fillStyle=g;c.beginPath();c.arc(px*w,py*h,rad*3.4,0,Math.PI*2);c.fill();}const n=Math.min(cinemaPath.length-1,Math.max(0,(t-1)/1.1));c.strokeStyle='rgba(227,187,121,.7)';c.lineWidth=1.1;c.beginPath();cinemaPath.forEach((p,i)=>{if(i===0)c.moveTo(p[0]*w,p[1]*h);else if(i<=n)c.lineTo(p[0]*w,p[1]*h);else if(i-1<n){const f=n-i+1,q=cinemaPath[i-1];c.lineTo((q[0]+(p[0]-q[0])*f)*w,(q[1]+(p[1]-q[1])*f)*h);}});c.stroke();cinemaPath.forEach((p,i)=>{if(i>n+.1)return;c.shadowBlur=12;c.shadowColor='#f5cb83';c.fillStyle='#ffe8b7';c.beginPath();c.arc(p[0]*w,p[1]*h,2.1+cinemaEnergy*1.6,0,Math.PI*2);c.fill();c.shadowBlur=0;});}
-let partyLastTick=-1;function partyFrame(){if(!partyInView){partyRaf=0;return;}if(!partyActive||!partyAudio||partyAudio.paused||document.hidden){partyRaf=0;partyLastTick=-1;party.classList.remove('party-playing');party.style.setProperty('--beat',0);partyStars.forEach(el=>el.style.setProperty('--star-light','.25'));return;}party.classList.add('party-playing');updatePartyLyric(partyAudio.currentTime);const i=Math.max(0,Math.floor(partyAudio.currentTime*20));const dark=party.classList.contains('afterglow');
-if(!dark && i!==partyLastTick){partyLastTick=i;const beat=(partyEnvelope[i]||0)/100;party.style.setProperty('--beat',beat*.55);partyStars.forEach((el,k)=>{const shift=(k*7)%29;const level=(partyEnvelope[Math.max(0,i-shift)]||0)/100;const wave=.45+.55*Math.max(0,Math.cos(i*.13+k*1.7));el.style.setProperty('--star-light',(.18+.64*level*wave).toFixed(2));});}if(!dark)cinemaDraw(performance.now(),(partyEnvelope[i]||0)/100);partyRaf=requestAnimationFrame(partyFrame);}
+let partyLastTick=-1;function partyFrame(){if(!partyInView){partyRaf=0;return;}if(!partyActive||!partyAudio||partyAudio.paused||document.hidden){partyRaf=0;partyLastTick=-1;party.classList.remove('party-playing');party.style.setProperty('--beat',0);partyStars.forEach(el=>el.style.setProperty('--star-light','.25'));return;}// The audio timeupdate listener keeps lyrics and controls in sync after the sky fades.
+if(party.classList.contains('afterglow') || quietFinal.matches){
+  partyRaf=0;
+  party.style.setProperty('--beat',0);
+  return;
+}
+party.classList.add('party-playing');
+const i=Math.max(0,Math.floor(partyAudio.currentTime*20));
+if(i!==partyLastTick){partyLastTick=i;updatePartyLyric(partyAudio.currentTime);const beat=(partyEnvelope[i]||0)/100;party.style.setProperty('--beat',beat*.55);partyStars.forEach((el,k)=>{const shift=(k*7)%29;const level=(partyEnvelope[Math.max(0,i-shift)]||0)/100;const wave=.45+.55*Math.max(0,Math.cos(i*.13+k*1.7));el.style.setProperty('--star-light',(.18+.64*level*wave).toFixed(2));});}cinemaDraw(performance.now(),(partyEnvelope[i]||0)/100);partyRaf=requestAnimationFrame(partyFrame);}
 function partyBurst(){party.classList.remove('burst');void party.offsetWidth;party.classList.add('burst');}
 function partyLock(){if(!partyHold){partyHold=true;document.dispatchEvent(new Event('cg-audio-open'));}}function partyUnlock(){if(partyHold){partyHold=false;document.dispatchEvent(new Event('cg-audio-close'));}}
 function partyError(){status.hidden=false;status.textContent='No se ha podido abrir el audio. Selecciona el archivo original o colócalo junto al HTML.';fileLabel.hidden=false;partyControl.textContent='▷ Reproducir canción final';}
@@ -437,7 +444,7 @@ function render(){
   root.dataset.stars=String(isComplete?questions.length:solved.size);
   drawThreads();
   letterCells.forEach((cell,index)=>{
-    const visible=index===lastStar?(firstRiddleOfLastStarSolved||solved.has(lastStar)):solved.has(Math.min(index,lastStar));
+    const visible=solved.has(index);
     const value=visible?letters[index]:'·';
     if(cell.textContent===value)return;
     cell.textContent=value;
@@ -500,11 +507,11 @@ function success(){
   nextBtn.hidden=false;
   if(current===lastStar&&!firstRiddleOfLastStarSolved){
     firstRiddleOfLastStarSolved=true;
-    feedback.textContent='¡Adivinanza resuelta! Letra: '+letters[lastStar];
+    feedback.textContent='¡Primera adivinanza resuelta! Queda una para descubrir la última letra.';
     nextBtn.textContent='Última adivinanza';
   }else{
     solved.add(current);
-    const letter=current===lastStar?letters[lastStar+1]:letters[current];
+    const letter=letters[current];
     feedback.textContent='¡Estrella descubierta! Letra: '+letter;
     nextBtn.textContent=solved.size===questions.length?'Revelar el último mensaje':'Continuar';
   }

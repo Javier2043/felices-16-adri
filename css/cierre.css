@@ -6,7 +6,7 @@
 #playlist .card-stock img,#playlist .card-stock::after{border-radius:inherit}
 #playlist .card-stock::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fibres),linear-gradient(110deg,#884053,#521729);border:1px solid #b68750}
 #playlist .card-stock img{position:relative}
-#playlist details[open] .card-stock img,#playlist details[open] .card-stock::after{transform:translate(5%,-10%) rotate(-4deg);transform-origin:bottom left}
+#playlist details[open] .card-stock img,#playlist details[open] .card-stock::after{transform:translate(3%,-13%) rotate(-3deg);transform-origin:bottom left}
 .metal-glint{opacity:0;stroke-dasharray:6 60}
 .song-play,#cg-music{position:relative}
 .play-ring{position:absolute;pointer-events:none;left:calc(50% - 17px);top:calc(50% - 17px);width:34px;height:34px;border-radius:50%;border:1px solid #cda059}
@@ -29,8 +29,8 @@
 @media(prefers-reduced-motion:no-preference){
  html:not(.light-fx) #cover:not(.physical-opening,.fx-rest) .envelope{animation:breathing-letter 7s ease-in-out infinite}
  @keyframes breathing-letter{50%{translate:0 -3px}}
- #cover.physical-opening{background-image:radial-gradient(ellipse closest-side,#fff3d98c,transparent)}
- #playlist .card-stock img,#playlist .card-stock::after{transition:transform .75s cubic-bezier(.27,.1,.23,1);transform-origin:bottom left}
+
+ #playlist .card-stock img,#playlist .card-stock::after{transition:transform .82s cubic-bezier(.27,.1,.23,1);transform-origin:bottom left}
  html:not(.light-fx) .fusion-playing .vinyl-deck:not(.fx-rest) .metal-glint{animation:arm-shine 5.2s ease-in-out infinite}
  @keyframes arm-shine{0%,55%{stroke-dashoffset:7;opacity:0}67%{opacity:.95}94%,100%{opacity:0;stroke-dashoffset:-53}}
  #letter-pages .letter-manuscript-mark.is-song-active::after{animation:underline-ink 1s .25s ease both}
@@ -73,3 +73,34 @@ body:has(#last-scene[open]){overflow:hidden}
  #last-scene .javi-ink{width:88px;margin-top:8px}
  #last-scene button{bottom:max(8px,env(safe-area-inset-bottom))}
 }
+
+/* Paper, binding and the light cast across the envelope. */
+.opening-light{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse closest-side at 50% 48%,#fff5cdcc,#fbd29945 53%,transparent 99%)}
+#pdf-dialog .closing-cover{position:absolute;display:block;max-width:none;transform-origin:left center;pointer-events:none;z-index:25;border-radius:2px 6px 6px 2px;box-shadow:4px 6px 12px #280c1b50,0 1px 0 #f1d59d,0 3px 0 #ad8255}
+#pdf-dialog.folding-book #letter-pages{pointer-events:none}
+#pdf-dialog.folding-book :is(.letter-nav,.letter-actions,.letter-nav-hint,.page-signature,.quiet-signature){opacity:0;transition:opacity .32s ease}
+#letter-pages:not(.letter-reading) .letter-page:not(.book-cover-page)::before{width:var(--curl-size,18px);height:var(--curl-size,18px)}
+#letter-pages .letter-page:nth-child(2){--curl-size:13px}
+#letter-pages .letter-page:nth-child(3){--curl-size:20px}
+#letter-pages .letter-page:nth-child(4){--curl-size:16px}
+#letter-pages .letter-page:nth-child(5){--curl-size:11px}
+#letter-pages:not(.letter-reading) .letter-page:nth-child(4)::after{background-position:center,center,center,72% 21%;background-size:auto,auto,100% 100%,134% auto}
+#letter-pages:not(.letter-reading) .letter-page:nth-child(5)::after{background-position:center,center,center,18% 82%;background-size:auto,auto,100% 100%,118% auto}
+#playlist .card-stock::before{background:var(--fibres),linear-gradient(115deg,#ab7755,#722d41 40%,#451026);box-shadow:inset 0 1px 4px #2c061dac}
+#playlist .card-stock::after{pointer-events:none}
+#playlist .card-stock .sleeve-lip{position:absolute;inset:auto 0 0;height:24%;background:var(--fibres),linear-gradient(158deg,#914557,#5b1930);box-shadow:inset 0 -2px 0 #d9b36b88;clip-path:polygon(0 0,26% 0,34% 20%,66% 20%,74% 0,100% 0,100% 100%,0 100%);border-radius:0 0 4px 4px;pointer-events:none;opacity:0;transform:scaleY(.35);transform-origin:bottom;z-index:2}
+#playlist details[open] .card-stock .sleeve-lip{opacity:1;transform:scaleY(1)}
+#cg-sky .gold-flake{z-index:5}
+@media(prefers-reduced-motion:no-preference){
+ #cover.physical-opening .opening-light{animation:light-on-paper 3.8s ease-in-out both}
+ @keyframes light-on-paper{0%,100%{opacity:0}38%{opacity:.64}64%{opacity:1}}
+ #playlist .card-stock .sleeve-lip{transition:opacity .42s ease,transform .58s ease}
+ #playlist summary:active .chev{scale:.85}
+ #pdf-dialog .letter-nav button:not(:disabled):active{translate:2px 0}
+ #pdf-dialog .letter-nav button:first-child:not(:disabled):active{translate:-2px 0}
+ #pdf-dialog .dialog-close:active{rotate:12deg}
+ #quick-nav-tools button:active{translate:0 -2px}
+ #constellation .cg-secondary:active{box-shadow:0 0 14px #efd59366}
+ #playlist .chev,#pdf-dialog .letter-nav button,#pdf-dialog .dialog-close,#quick-nav-tools button{transition-property:transform,scale,rotate,translate,opacity,background-color;transition-duration:.24s}
+}
+@media(prefers-reduced-motion:reduce){.card-stock img,.card-stock::after,.sleeve-lip{transition:none!important}}

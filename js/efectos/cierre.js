@@ -25,6 +25,10 @@
   reader.addEventListener('close',sign);
   sign();
 
+  const openingLight=document.createElement('span');
+  openingLight.className='opening-light';
+  openingLight.setAttribute('aria-hidden','true');
+  q('#cover').prepend(openingLight);
   let folding;
   function closeReader(e){
     if(reduce.matches || !reader.open || !pages.animate)return;
@@ -34,13 +38,38 @@
     e.stopImmediatePropagation();
     if(folding)return;
     const book=pages.querySelector('.book-stage');
-    const target=pages.matches('.letter-reading,.letter-zoomed') ? pages : book;
-    if(!target){reader.close();return;}
-    folding=target.animate([
-      {transform:'perspective(1100px) rotateY(0deg)',opacity:1},
-      {transform:'perspective(1100px) rotateY(-58deg)',opacity:.95,offset:.7},
-      {transform:'perspective(1100px) rotateY(-88deg)',opacity:0}
-    ],{duration:480,fill:'forwards',easing:'cubic-bezier(.36,.03,.35,1)'});
+    if(!book || book.classList.contains('cover-closed')){reader.close();return;}
+    const source=book.querySelector('.book-cover-page img');
+    const stage=book.getBoundingClientRect(), viewport=pages.getBoundingClientRect();
+    const spread=book.classList.contains('book-spread');
+    const height=Math.min(stage.height,viewport.height);
+    const width=Math.min(stage.width/(spread?2:1),height*.7077,viewport.width);
+    const bounds=reader.getBoundingClientRect();
+    const fit=pages.matches('.letter-reading,.letter-zoomed');
+    const left=fit?viewport.left+(viewport.width-width)/2:stage.left+(spread?stage.width/2:0);
+    const top=fit?viewport.top+(viewport.height-width/.7077)/2:stage.top;
+    const lid=source.cloneNode(false);
+    lid.className='closing-cover';
+    lid.alt='';
+    lid.setAttribute('aria-hidden','true');
+    Object.assign(lid.style,{
+      width:width+'px',height:(width/.7077)+'px',
+      left:(left-bounds.left-reader.clientLeft)+'px',
+      top:(top-bounds.top-reader.clientTop)+'px'
+    });
+    reader.append(lid);
+    reader.classList.add('folding-book');
+    const timing={duration:720,fill:'forwards',easing:'cubic-bezier(.27,.04,.22,1)'};
+    const leaves=book.animate([
+      {opacity:1},{opacity:1,offset:.48},{opacity:0,offset:.9},{opacity:0}
+    ],timing);
+    folding=lid.animate([
+      {transform:'perspective(1250px) rotateY(-89deg)',opacity:.15},
+      {transform:'perspective(1250px) rotateY(-64deg)',opacity:1,offset:.24},
+      {transform:'perspective(1250px) rotateY(-3deg)',opacity:1,offset:.73},
+      {transform:'perspective(1250px) rotateY(0deg) translateX('+(spread?'-50%':'0')+')',opacity:1}
+    ],timing);
+    folding.dispose=()=>{lid.remove();leaves.cancel();};
     document.dispatchEvent(new Event('adri-page-turn'));
     folding.onfinish=()=>{if(reader.open)reader.close();};
   }
@@ -48,7 +77,12 @@
   reader.addEventListener('cancel',closeReader,true);
   reader.addEventListener('close',()=>{
     const old=folding;folding=null;
-    if(old)setTimeout(()=>old.cancel(),240);
+    reader.classList.remove('folding-book');
+    if(old){
+      const cleanup=()=>{old.dispose();old.cancel();reader.removeEventListener('adri-letter-view',cleanup);};
+      reader.addEventListener('adri-letter-view',cleanup,{once:true});
+      setTimeout(cleanup,240);
+    }
   });
 
   document.addEventListener('adri-wax-open',()=>vibrate(10));

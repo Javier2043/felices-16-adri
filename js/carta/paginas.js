@@ -77,6 +77,18 @@
   }
   let zoomed = false;
   let reading = false;
+  const lastKey = 'adri-last-read';
+  let lastRead = 0;
+  try {
+    const n = Number(localStorage.getItem(lastKey));
+    if (Number.isInteger(n) && n > 0 && n < pages.length) lastRead = n;
+  } catch {}
+  const resumeLast = document.createElement('button');
+  resumeLast.type = 'button';
+  resumeLast.className = 'btn outline';
+  resumeLast.hidden = true;
+  resumeButton?.after(resumeLast);
+  resumeLast.onclick = () => { if (!turning && lastRead) settle(lastRead); };
   let saved = 0;
   try {
     const stored = Number(localStorage.getItem(storageKey));
@@ -427,6 +439,9 @@
       modeButton.hidden = index === 0 || !hasTranscript;
       modeButton.disabled = Boolean(turning);
     }
+    resumeLast.hidden = index !== 0 || !lastRead || lastRead === saved;
+    resumeLast.disabled = Boolean(turning);
+    resumeLast.textContent = 'Seguir en la página ' + lastRead;
     if (resumeButton) {
       resumeButton.hidden = index !== 0 || !saved;
       resumeButton.disabled = Boolean(turning);
@@ -471,6 +486,10 @@
     canvas.hidden = true;
     if (destination !== index) viewport.scrollTo(0, 0);
     index = destination;
+    if (dialog.open && index > 0 && index !== lastRead) {
+      lastRead = index;
+      try { localStorage.setItem(lastKey, String(index)); } catch {}
+    }
     if (index === 0 && zoomed) setZoom(false);
     display(index);
     updateControls();
@@ -796,6 +815,25 @@
     settle(index);
   });
   const syncLayout = () => settle(index);
+  let pinchStart = 0;
+  const separation = ([a,b]) => Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+  viewport.addEventListener('touchstart', event => {
+    if (event.touches.length !== 2 || reading || !index) return;
+    if (turning && !gesture) return;
+    if (gesture) settle(index);
+    pinchStart = separation(event.touches);
+  }, {passive:true});
+  viewport.addEventListener('touchmove', event => {
+    if (!pinchStart || event.touches.length !== 2 || !event.cancelable) return;
+    event.preventDefault();
+    if (pinchStart < 0) return;
+    const factor = separation(event.touches) / pinchStart;
+    if ((!zoomed && factor > 1.18) || (zoomed && factor < .84)) {
+      setZoom(!zoomed);
+      pinchStart = -1;
+    }
+  }, {passive:false});
+  for (const type of ['touchend','touchcancel']) viewport.addEventListener(type, () => { pinchStart = 0; }, {passive:true});
   if (desktop.addEventListener) desktop.addEventListener('change', syncLayout);
   else desktop.addListener(syncLayout);
   settle(0);

@@ -84,6 +84,7 @@
     if (now - lastSample < 22) return;
     lastSample = now;
     analyser.getByteFrequencyData(spectrum);
+    if (window.adriMeter) window.adriMeter(spectrum, now);
     let flux = 0, peak = 0;
     for (let i = 1; i < spectrum.length; i++) {
       const weight = i < 10 ? 3 : 1;

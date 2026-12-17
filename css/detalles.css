@@ -1,0 +1,60 @@
+#playlist .sleeve-cover{border-radius:4px;box-shadow:0 1px 1px #fff9 inset,0 1px 0 #805f47,0 2px 0 #ad9374,0 5px 9px #46273728;outline:1px solid #fff4;outline-offset:-2px}
+#playlist .tracktop{position:relative;isolation:isolate}
+#playlist .tracktop::before{content:"";position:absolute;inset:-9px -5px;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 30% 50%,rgb(var(--album,139 65 78) / .2),transparent 74%);opacity:0;transition:opacity .85s}
+#playlist .fusion-playing .tracktop::before{opacity:1}
+#playlist .music-eq i{animation:none;transform:scaleY(var(--level,.25));transition:transform 90ms linear}
+#playlist .tonearm .arm-moving{transition:transform .82s cubic-bezier(.33,.04,.22,1)!important}
+#playlist .fusion-playing .arm-shadow-path{animation:stylus-land .84s both}
+@keyframes stylus-land{0%{transform:translate(3px,4px)}32%{transform:translate(6px,7px);opacity:.28}100%{transform:translate(1px,1.6px);opacity:.72}}
+#cover .countdown-number{font-variant-numeric:tabular-nums;display:inline-block}
+#cd-seconds{animation:none}
+#cover:not(.physical-opening) .envelope::after{animation:seal-light 8s ease-in-out infinite}
+@keyframes seal-light{0%,68%,100%{filter:none}79%{filter:brightness(1.23) saturate(1.07)}}
+#cover:not(.physical-opening) .envelope{box-shadow:calc(0px - var(--cast-x,0px)) calc(18px + var(--cast-y,0px)) 26px -8px #52322254,0 6px 9px -4px #40271e54,inset 0 1px #fff8}
+#cover .sparkles i{animation:gold-float 7s ease-in-out infinite alternate}
+#cover .sparkles i:nth-child(even){animation-duration:9s;animation-direction:alternate-reverse}
+@keyframes gold-float{from{translate:0 6px;opacity:.34}to{translate:6px -9px;opacity:.93}}
+#playlist .intro h2,#birthday-greeting em{font-family:Sacramento,"Segoe Script",cursive;font-weight:400}
+#pdf-dialog .dialog-head{gap:6px}
+#pdf-dialog .reading-full{margin-left:auto;border:1px solid #c9ab8e;border-radius:22px;min-height:38px;padding:6px 12px;color:#752b42;background:#fffbf3;font:500 13px system-ui;cursor:pointer}
+#pdf-dialog .dialog-close{margin:0;flex:none}
+#pdf-dialog[open].immersive{width:100%;height:100dvh;max-height:100dvh;max-width:100%;margin:0;border:none;border-radius:0;padding: max(8px,env(safe-area-inset-top)) 6px max(8px,env(safe-area-inset-bottom));background:#451728;gap:4px}
+#pdf-dialog.immersive :is(.letter-nav-hint,.letter-actions,.letter-dots,.dialog-head strong){display:none}
+#pdf-dialog.immersive .letter-nav-status{color:#ffe7bd}
+#pdf-dialog.immersive .letter-nav button{background:#fff8ec;color:#72283f}
+#pdf-dialog.immersive #letter-pages.flip-ready{padding-inline:12px;border:0;box-shadow:none}
+#pdf-dialog.immersive .letter-nav{margin:0;padding:0}
+#pdf-dialog .letter-bookmark{background:repeating-linear-gradient(90deg,transparent 0 2px,#ffffff0d 2px 3px),linear-gradient(90deg,#4c152c,#a44e61 35%,#7d2a42 66%,#54172d);box-shadow:inset 1px 0 #f6c28766,inset -1px 0 #f6c28766}
+#letter-pages .letter-page:not(.book-cover-page){border-radius:2px 5px 8px 2px}
+#letter-pages .letter-page:not(.book-cover-page)::after{box-shadow:inset 0 0 14px #91633044,inset -2px -2px 3px #90623144}
+#letter-pages:not(.letter-reading) .letter-page:not(.book-cover-page)::before{content:"";display:block;position:absolute;inset:auto 0 0 auto;width:18px;height:18px;background:linear-gradient(135deg,transparent 42%,#b49a7c77 49%,#fff7e2 54%,#d1ba98 95%);border:none;box-shadow:none;pointer-events:none;z-index:2}
+.paper-wait{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);background:#571c33;color:#fff4db;padding:8px 15px;border-radius:20px;z-index:10;font:14px system-ui;white-space:nowrap}
+#cg-sky::before{content:"";position:absolute;pointer-events:none;width:52px;height:1px;background:linear-gradient(90deg,transparent,#ffedc8);top:8%;left:8%;opacity:0;animation:meteor 12s 3s infinite}
+@keyframes meteor{0%{transform:translate(0,0) rotate(28deg);opacity:0}3%{opacity:.9}9%,100%{transform:translate(157px,84px) rotate(28deg);opacity:0}}
+.gold-flake{position:absolute;pointer-events:none;width:3px;height:3px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 6px #ffcd73}
+#constellation{position:relative}
+#constellation::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,#303250,#100f20 78%);opacity:0;transition:opacity 2s}
+#constellation.cg-lit::before{opacity:.52}
+#constellation.complete::before{opacity:1}
+#cg-party .party-fx,#cg-party>p:last-child{transition:opacity 2.4s,color 1.6s,text-shadow 1.6s}
+#cg-party.afterglow .party-fx{opacity:.12}
+#cg-party.afterglow>p:last-child{color:#ffe4a5;text-shadow:0 0 15px #e6ad775e}
+@media(max-height:520px) and (orientation:landscape){
+ #pdf-dialog[open]{height:100dvh;max-height:100dvh;width:100%;max-width:100%;gap:3px;padding:4px;overflow:auto}
+ #pdf-dialog .letter-nav-hint,#pdf-dialog .letter-dots{display:none}
+ #pdf-dialog #letter-pages.flip-ready{padding:9px 14px;min-height:135px}
+ #pdf-dialog .letter-actions .btn{min-height:32px;font-size:12px}
+ #pdf-dialog .dialog-head{margin:0}
+}
+@media(max-width:365px){#pdf-dialog .reading-full{font-size:11px;padding:5px 8px}#pdf-dialog .letter-actions .btn{font-size:11px;padding:5px 7px}}
+@media(prefers-reduced-motion:no-preference){
+ .extra-dialog[open]:not(#pdf-dialog):not(#entry-riddle),#yt-modal[open]{animation:section-arrival .28s ease-out}
+ dialog[open]::backdrop{animation:pdf-backdrop-open .24s ease-out}
+ @supports (transition-behavior:allow-discrete){dialog.extra-dialog{transition:opacity .19s,display .19s allow-discrete,overlay .19s allow-discrete}dialog.extra-dialog:not([open]){opacity:0}}
+}
+.light-fx #cg-sky::before,.light-fx #cover .sparkles i,.light-fx #cover:not(.physical-opening) .envelope::after{animation:none}
+.light-fx #playlist .track details[open]>summary{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){#cg-sky::before,#cover .sparkles i,#cover:not(.physical-opening) .envelope::after,#playlist .fusion-playing .arm-shadow-path{animation:none}#playlist .tonearm .arm-moving{transition:none!important}}
+
+@media(max-width:365px){#pdf-dialog[open] .letter-handwriting{font-size:16px;animation-duration:.58s}}
+@media(prefers-reduced-motion:reduce){#pdf-dialog[open] .letter-handwriting{animation:none}}

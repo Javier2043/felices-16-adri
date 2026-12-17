@@ -226,10 +226,7 @@
       sleeve.className='sleeve-cover card-stock';
       image.before(sleeve);
       image.classList.remove('sleeve-cover');
-      const lip=document.createElement('span');
-      lip.className='sleeve-lip';
-      lip.setAttribute('aria-hidden','true');
-      sleeve.append(image,lip);
+      sleeve.append(image);
     }
     if(!('IntersectionObserver' in window))return;
     const observer=new IntersectionObserver(entries=>{

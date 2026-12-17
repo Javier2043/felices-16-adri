@@ -7,6 +7,7 @@
   if (!pages.length) return;
   const images = pages.map(page => page.querySelector('img'));
   const desktop = matchMedia('(min-width: 760px)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const zoomButton = document.getElementById('letter-zoom');
   const modeButton = document.getElementById('letter-mode');
   const resumeButton = document.getElementById('letter-resume');
@@ -15,7 +16,7 @@
   const hasTranscript = Array.isArray(content) && content.length === pages.length - 1
     && content.every(page => Array.isArray(page) && page.length > 0);
   const paperTexture = new Image();
-  paperTexture.src = 'assets/imagenes/texturas/hoja-algodon.webp';
+  paperTexture.src = 'assets/imagenes/texturas/algodon-fino.webp';
 
   const stage = document.createElement('div');
   stage.className = 'book-stage';
@@ -494,7 +495,7 @@
 
     turning = {
       forward, destination, image, reverseImage, width, height, ratio, progress: 0,
-      cover: source === 0, strips: Math.min(34, Math.max(20, Math.round(width / 12))),
+      cover: source === 0, strips: Math.min(36, Math.max(22, Math.round(width / 11))),
       verticalLift: Math.min(40, Math.max(8, (viewport.clientHeight - height) / 2 - 2)),
       paper: source > 0 && paperTexture.naturalWidth ? ctx.createPattern(paperTexture, 'repeat') : null
     };
@@ -515,7 +516,7 @@
     const rotation = forward ? progress : 1 - progress;
     const angle = Math.PI * rotation;
     const lift = Math.sin(angle);
-    const curl = lift * (cover ? .1 : 1.64);
+    const curl = lift * (cover ? .1 : 1.78);
     const perspective = width * 4.3;
     const stripWidth = width / strips;
     const sourceWidth = image.naturalWidth / strips;
@@ -526,8 +527,9 @@
     ctx.setTransform(ratio, 0, 0, ratio, width * 1.1 * ratio, height * .2 * ratio);
 
     if (lift > .01) {
-      const shade = ctx.createLinearGradient(0, 0, width * (.38 + lift * .62), 0);
-      shade.addColorStop(0, `rgba(46,27,17,${lift * .29})`);
+      const shade = ctx.createLinearGradient(0, 0, width * (.27 + lift * .73), 0);
+      shade.addColorStop(0, `rgba(46,27,17,${lift * .34})`);
+      shade.addColorStop(.42, `rgba(46,27,17,${lift * .12})`);
       shade.addColorStop(1, 'rgba(46,27,17,0)');
       ctx.fillStyle = shade;
       ctx.fillRect(0, 0, width, height);
@@ -553,7 +555,7 @@
       const strip = right - left;
       if (Math.abs(strip) > .05) {
         const front = strip > 0;
-        const edge = Math.sign(strip) * .55;
+        const edge = Math.sign(strip) * .85;
         ctx.save();
         ctx.beginPath();
         ctx.moveTo(left, top);
@@ -567,7 +569,9 @@
           ctx.transform((strip + edge) / sourceWidth, (nextTop - top) / sourceWidth, 0,
             (height - top - nextTop) / sourceHeight, left, top);
           ctx.drawImage(image, i * sourceWidth, 0, sourceWidth, sourceHeight, 0, 0, sourceWidth, sourceHeight);
-          ctx.fillStyle = `rgba(64,39,23,${(1 - Math.abs(cosine)) * .24})`;
+          ctx.fillStyle = `rgba(64,39,23,${(1 - Math.abs(cosine)) * .22})`;
+          ctx.fillRect(0, 0, sourceWidth, sourceHeight);
+          ctx.fillStyle = `rgba(255,244,218,${lift * Math.max(0, cosine) * .10})`;
           ctx.fillRect(0, 0, sourceWidth, sourceHeight);
         } else {
           // Fade the back of the sheet as it settles behind the spine.
@@ -604,7 +608,7 @@
     const destination = commit ? current.destination : index;
     if (commit) playSound();
     const from = current.progress;
-    const duration = Math.max(150, Math.abs(end - from) * (current.cover ? 690 : 565));
+    const duration = Math.max(150, Math.abs(end - from) * (current.cover ? 850 : 710));
     let start;
     function tick(now) {
       start ??= now;
@@ -623,7 +627,7 @@
 
   function turn(destination) {
     if (!canTurn(destination)) return;
-    if (zoomed || reading || !begin(destination)) {
+    if (reducedMotion.matches || zoomed || reading || !begin(destination)) {
       playSound();
       settle(destination);
       return;
@@ -652,7 +656,7 @@
     if (!turning && index > 0) setZoom(!zoomed);
   });
   stage.addEventListener('pointerdown', event => {
-    if (reading || zoomed || turning || event.target.closest('button') || !event.isPrimary || event.button !== 0) return;
+    if (reducedMotion.matches || reading || zoomed || turning || event.target.closest('button') || !event.isPrimary || event.button !== 0) return;
     gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, direction: 0 };
   });
   stage.addEventListener('pointermove', event => {

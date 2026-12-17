@@ -6,11 +6,14 @@ stars.setAttribute('aria-hidden', 'true');
 document.body.append(stars);
 let starTimer;function scheduleStar(){clearTimeout(starTimer);if(document.hidden)return;starTimer=setTimeout(()=>{if(!document.hidden){const star=document.createElement('i');star.className='artisan-star';star.style.left=(5+Math.random()*85)+'%';star.style.top=(5+Math.random()*80)+'%';stars.append(star);setTimeout(()=>star.remove(),2300);}scheduleStar();},1800+Math.random()*2600);}
 scheduleStar();document.addEventListener('visibilitychange',scheduleStar);
-document.addEventListener('adri-wax-open',()=>{try{navigator.vibrate?.(22);}catch{}});
-const visibleTilt=new Set();const tiltEls=[cover.querySelector('.envelope'),...panel.querySelectorAll('.vinyl-deck')];if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visibleTilt.add(e.target);else visibleTilt.delete(e.target);}});tiltEls.forEach(el=>io.observe(el));}else tiltEls.forEach(el=>visibleTilt.add(el));let base=null,lastTilt=0;function orientation(e){if(document.body.classList.contains('perf-scrolling')||document.hidden||e.beta==null||e.gamma==null||performance.now()-lastTilt<45)return;lastTilt=performance.now();if(!base)base=[e.beta,e.gamma];const clamp=v=>Math.max(-7,Math.min(7,v));for(const el of visibleTilt){el.style.setProperty('--tilt-x',clamp((e.beta-base[0])*.25)+'deg');el.style.setProperty('--tilt-y',clamp((e.gamma-base[1])*.35)+'deg');}}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function tactile(ms){if(!reduce.matches && matchMedia('(pointer:coarse)').matches){try{navigator.vibrate?.(ms);}catch{}}}
+document.addEventListener('adri-wax-open',()=>tactile(22));
+document.addEventListener('adri-page-turn',()=>tactile(8));
+const visibleTilt=new Set();const tiltEls=[cover.querySelector('.envelope'),...panel.querySelectorAll('.vinyl-deck')];if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visibleTilt.add(e.target);else visibleTilt.delete(e.target);}});tiltEls.forEach(el=>io.observe(el));}else tiltEls.forEach(el=>visibleTilt.add(el));let base=null,lastTilt=0;function orientation(e){if(reduce.matches||document.body.classList.contains('perf-scrolling')||document.hidden||e.beta==null||e.gamma==null||performance.now()-lastTilt<45)return;lastTilt=performance.now();if(!base)base=[e.beta,e.gamma];const clamp=v=>Math.max(-7,Math.min(7,v));for(const el of visibleTilt){el.style.setProperty('--tilt-x',clamp((e.beta-base[0])*.25)+'deg');el.style.setProperty('--tilt-y',clamp((e.gamma-base[1])*.35)+'deg');}}
 function startTilt() {
   const sensor = window.DeviceOrientationEvent;
-  if (!matchMedia('(pointer:coarse)').matches || !sensor || typeof sensor.requestPermission === 'function') return;
+  if (reduce.matches || !matchMedia('(pointer:coarse)').matches || !sensor || typeof sensor.requestPermission === 'function') return;
   window.addEventListener('deviceorientation', orientation, {passive: true});
 }
 document.getElementById('discover').addEventListener('click',startTilt,{once:true});window.addEventListener('orientationchange',()=>{base=null;});

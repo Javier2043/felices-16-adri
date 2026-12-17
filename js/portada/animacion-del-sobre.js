@@ -66,7 +66,7 @@ function animarSobre(cover, panel) {
   }
 
   dispatch('adri-envelope-begin');
-  if (!paper.getAnimations || !paper.animate) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !paper.getAnimations || !paper.animate) {
     dispatch('adri-wax-open');
     reveal();
     return;

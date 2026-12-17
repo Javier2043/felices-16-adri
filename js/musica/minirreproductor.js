@@ -33,6 +33,8 @@ const trackRefs = new WeakMap();
 const coastingTracks = new Map();
 const visibleTracks = new Set();
 const hasIO = 'IntersectionObserver' in window;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const RECORD_SPEED = 200; // 33 1/3 RPM, degrees per second
 if (hasIO) {
   const io = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -73,6 +75,7 @@ function getTrackRefs(track) {
     };
     trackRefs.set(track, refs);
   }
+  if (!refs.armWobble) refs.armWobble = track.querySelector('.tonearm .arm-wobble');
   return refs;
 }
 
@@ -86,6 +89,7 @@ function applyDiscAngle(track, angle, force = false) {
 function applyArmWobble(track, deg, force = false) {
   const refs = getTrackRefs(track);
   if (!refs.armWobble) return;
+  if (!force && hasIO && !visibleTracks.has(track)) return;
   if (!force && Math.abs(deg - refs.lastWobble) < 0.02) return;
   refs.lastWobble = deg;
   refs.armWobble.style.transform = deg === 0 ? 'rotate(0deg)' : 'rotate(' + deg.toFixed(2) + 'deg)';
@@ -116,8 +120,8 @@ function stepVinyl(now) {
 
   let activeRunning = false;
   if (vinylTrack) {
-    const target = vinylPlaying ? 150 : 0;
-    vinylSpeed += (target - vinylSpeed) * Math.min(1, dt * (vinylPlaying ? 2.2 : 1.8));
+    const target = vinylPlaying ? RECORD_SPEED : 0;
+    vinylSpeed += (target - vinylSpeed) * Math.min(1, dt * (vinylPlaying ? 2.0 : 1.65));
     if (vinylSpeed >= 0.25 || vinylPlaying) {
       activeRunning = true;
       vinylAngle = (vinylAngle + vinylSpeed * dt) % 360;
@@ -126,7 +130,7 @@ function stepVinyl(now) {
       applyMiniAngle(vinylTrack, miniAngle);
       const sweepGoal = vinylPlaying ? vinylTargetSweep : 0;
       vinylSweep += (sweepGoal - vinylSweep) * Math.min(1, dt * 2.5);
-      const breathe = vinylPlaying ? Math.sin(now * 0.0026) * 0.35 * (vinylSpeed / 150) : 0;
+      const breathe = vinylPlaying ? Math.sin(now * 0.00349) * 0.15 * (vinylSpeed / RECORD_SPEED) : 0;
       applyArmWobble(vinylTrack, vinylSweep + breathe);
     } else {
       vinylSpeed = 0;
@@ -140,17 +144,17 @@ function stepVinyl(now) {
   let pdRunning = false;
   if (pdSpinning()) {
     pdRunning = true;
-    pdMiniAngle = (pdMiniAngle + 150 * 0.45 * dt) % 360;
+    pdMiniAngle = (pdMiniAngle + RECORD_SPEED * 0.45 * dt) % 360;
     if (miniImg) miniImg.style.transform = 'rotate(' + pdMiniAngle.toFixed(2) + 'deg)';
   }
 
-  if (activeRunning || coastingTracks.size > 0 || pdRunning) {
+  if (!document.hidden && !reducedMotion.matches && (activeRunning || coastingTracks.size > 0 || pdRunning)) {
     vinylRaf = requestAnimationFrame(stepVinyl);
   }
 }
 
 function ensureVinylSpin() {
-  if (vinylRaf || (!vinylPlaying && vinylSpeed <= 0 && coastingTracks.size === 0 && !pdSpinning())) return;
+  if (document.hidden || reducedMotion.matches || vinylRaf || (!vinylPlaying && vinylSpeed <= 0 && coastingTracks.size === 0 && !pdSpinning())) return;
   vinylLast = performance.now();
   vinylRaf = requestAnimationFrame(stepVinyl);
 }
@@ -205,7 +209,8 @@ function updateVinyl(track, audio) {
   vinylPlaying = playing;
   activeTrack.classList.toggle('fusion-playing', playing);
   mini.classList.toggle('is-playing', playing);
-  if (playing || vinylSpeed > 0 || coastingTracks.size > 0) ensureVinylSpin();
+  if (reducedMotion.matches) applyArmWobble(activeTrack, playing ? vinylTargetSweep : 0, true);
+  else if (playing || vinylSpeed > 0 || coastingTracks.size > 0) ensureVinylSpin();
 }
 function fmt(n){n=Math.floor(Number(n)||0);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 function update(){
@@ -244,6 +249,8 @@ mini.addEventListener('click',e=>{const action=e.target.dataset.action;if(!curre
 seek.addEventListener('pointerdown',()=>dragging=true);seek.addEventListener('input',()=>{if(current&&Number.isFinite(current.duration)){const position=Number(seek.value)/100*current.duration;if(current.adriSeek)current.adriSeek(position);else current.currentTime=position;}});seek.addEventListener('change',()=>{dragging=false;update();});seek.addEventListener('pointercancel',()=>{dragging=false;update();});panel.addEventListener('playblocked',()=>{message.textContent='Pulsa reproducir para activar el sonido.';},true);panel.addEventListener('playing',()=>{message.textContent='';},true);
 document.addEventListener('yt-modal-open',e=>{pdIndex=null;ytTrack=e.detail?.track||null;update();});
 document.addEventListener('yt-modal-close',()=>{ytTrack=null;update();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(vinylRaf);vinylRaf=0;}else{update();ensureVinylSpin();}});
+if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches){cancelAnimationFrame(vinylRaf);vinylRaf=0;}update();});
 document.addEventListener('cg-audio-open',()=>{if(pdIndex!==null){pdIndex=null;update();}});
 update();
 })();

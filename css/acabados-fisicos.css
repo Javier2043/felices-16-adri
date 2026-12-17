@@ -1,0 +1,77 @@
+/* Acabados físicos: papel, lacre, tocadiscos y cielo final. */
+#cover {
+  --envelope-stock-map: url("../assets/imagenes/texturas/algodon-fino.webp");
+  --envelope-sheet-map: url("../assets/imagenes/texturas/algodon-fino.webp");
+  --envelope-stock: linear-gradient(147deg,#fffdfa54,transparent 58%,#a87c502c),var(--envelope-stock-map) center/cover;
+  --envelope-flap-stock: linear-gradient(158deg,#fffaf06e,transparent 54%,#9b704035),var(--envelope-stock-map) center/cover;
+}
+#cover .envelope {
+  border-color:#bc9d78;
+  box-shadow:0 22px 30px -8px #52322242,0 7px 10px -5px #40271e54,inset 0 1px 0 #fff8,inset 0 -1px 2px #8b5f3133;
+}
+#cover .envelope-front {
+  background:
+    linear-gradient(36deg,transparent 47.8%,#916b4138 49.4%,#fff5dc9c 50.8%,transparent 52.3%) left/50% 100% no-repeat,
+    linear-gradient(-36deg,transparent 47.8%,#916b4138 49.4%,#fff5dc9c 50.8%,transparent 52.3%) right/50% 100% no-repeat,
+    linear-gradient(155deg,#fffef33b,transparent 63%,#a9804c38),var(--envelope-stock-map) center/cover;
+  box-shadow:inset 0 -1px 1px #92704966,inset 1px 0 #fff7,inset -1px 0 #ac805733;
+}
+#cover .envelope::before {filter:drop-shadow(0 3px 1px #7551314d);}
+#cover .envelope::after,#cover .envelope .wax-piece {
+  border-radius:47% 53% 48% 52% / 52% 47% 53% 48%;
+  background:
+    radial-gradient(ellipse at 29% 18%,#f3a5a248,transparent 32%),
+    radial-gradient(ellipse at 52% 55%,transparent 41%,#481020b3 70%,#bc697c99 87%,#5a142e 98%),
+    url("../assets/imagenes/texturas/lacre-fino.webp") center/cover;
+  box-shadow:0 3px 4px #39101c65,inset 0 1px 1px #f0a2b080,inset 0 -2px 3px #33101a9c,inset 0 0 0 4px #67192e70,inset 0 0 0 5px #c28a7755;
+  text-shadow:0 -1px #4c1424,0 1px #f4ba9e70;
+}
+#cover .envelope-letter {background:linear-gradient(139deg,#fffdf365,transparent 55%,#ac865022),var(--envelope-sheet-map) center/cover;}
+#cover.physical-opening .envelope-letter {background:linear-gradient(152deg,#fffaf075,transparent 53%,#a783512f),var(--envelope-sheet-map) center/cover;}
+#cover.physical-opening .envelope-letter.envelope-flexing {background:none;}
+#cover.physical-opening .envelope-mouth {
+  background:linear-gradient(180deg,#37241bac,transparent 46%) center top/92% 9px no-repeat,radial-gradient(ellipse at 50% 0%,#78533878,transparent 71%);
+}
+#playlist .vinyl-sheen {
+  background:conic-gradient(from calc(-28deg + var(--tilt-y,0deg)),transparent 0deg 12deg,#dbd8cb09 20deg,#f7f4e533 36deg,#d4d8db15 50deg,transparent 76deg 192deg,#eeece61a 213deg,#a4a8aa0f 231deg,transparent 250deg 360deg);
+  opacity:.72;transition:opacity .8s ease;
+}
+#playlist .track.fusion-playing .vinyl-sheen {opacity:1;}
+#playlist details[open] .vinyl-deck::after {
+  content:"";position:absolute;inset:1px;z-index:1;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 1px 1px 1px #f0c99233,inset -1px -1px 1px #2c160e65;
+}
+#playlist .track.fusion-playing .vinyl-led {transition:background .6s,box-shadow .8s;}
+#letter-pages.flip-ready .book-stage:not(.cover-closed) {
+  box-shadow:-3px 1px 2px #4b1f29,1px 2px 0 #f6e8cd,3px 4px 0 #c6ae88,5px 5px 0 #efe0c4,6px 6px 0 #b8a180,8px 8px 0 #dcc6a1,10px 10px 0 #54232f,13px 15px 20px #250c1766;
+}
+#letter-pages .letter-page:not(.book-cover-page)::after {
+  background:linear-gradient(90deg,#6e50351e,transparent 7%,transparent 93%,#92683e17),url("../assets/imagenes/texturas/algodon-fino.webp") center/cover;
+  box-shadow:inset 0 0 13px #90623120;opacity:.38;mix-blend-mode:multiply;pointer-events:none;
+}
+#letter-pages .book-stage:not(.cover-closed)::after {
+  background:linear-gradient(90deg,#59412c66, #ac855733 1.4%,transparent 7%,transparent 94%,#ac835016 98%,#77533631 100%);
+}
+#letter-pages .book-stage.book-spread::after {
+  background:linear-gradient(90deg,#73533849,transparent 4%,transparent 44%,#89623a21 47%,#6a482650 49%,#49321c8c 50%,#be98545a 50.4%,transparent 55%,transparent 97%,#77533631);
+}
+#letter-pages.letter-reading .letter-page:not(.book-cover-page) {
+  background:linear-gradient(145deg,#fffdf47a,transparent 70%),url("../assets/imagenes/texturas/algodon-fino.webp") center/cover;
+}
+#constellation {
+  background:radial-gradient(ellipse at 42% 26%,#79415135,transparent 51%),radial-gradient(ellipse at 80% 75%,#47304a40,transparent 54%),linear-gradient(155deg,#321d36,#171220 75%);
+}
+#cg-sky {
+  background:radial-gradient(ellipse at center,#a160752c,transparent 68%),radial-gradient(circle at 23% 36%,#f4dbab5e 0 .65px,transparent 1.6px),radial-gradient(circle at 82% 74%,#f4dbab44 0 .7px,transparent 1.8px),radial-gradient(circle at 63% 14%,#f4dbab50 0 .7px,transparent 1.6px);
+  background-size:auto,43px 47px,71px 61px,89px 83px;
+  border-radius:48%;
+}
+#cg-depth-stars .cg-depth-star:nth-child(3n){animation-duration:6.4s;fill:#dcb9c9;}
+#cg-depth-stars .cg-depth-star:nth-child(5n){animation-duration:3.7s;fill:#ffe9bb;}
+#constellation.complete #cg-sky {background-color:#edba6610;transition:background-color 1.8s ease;}
+#constellation.party-mode {background:radial-gradient(ellipse at 48% 12%,#78426352,transparent 62%),#161020;}
+#constellation #cg-party {background:radial-gradient(ellipse at 48% 75%,#792e4a4b,transparent 66%),radial-gradient(ellipse at 18% 20%,#2c365d70,transparent 66%),#100f20;}
+@media (prefers-reduced-motion:reduce){
+  #cg-depth-stars .cg-depth-star,#playlist .vinyl-sheen {animation:none!important;transition:none!important;}
+  #cover:not(.physical-opening) .envelope,#playlist .vinyl-deck{transform:none!important;transition:none!important;}
+}

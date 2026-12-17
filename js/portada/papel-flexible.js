@@ -1,6 +1,6 @@
 const flexionarPapel = (() => {
   const texture = new Image();
-  texture.src = 'assets/imagenes/texturas/hoja-algodon.webp';
+  texture.src = 'assets/imagenes/texturas/algodon-fino.webp';
 
   return function flexionarPapel(paper, extraction) {
     const width = paper.offsetWidth;
@@ -53,7 +53,7 @@ const flexionarPapel = (() => {
     }
 
     const { delay, duration } = extraction.effect.getTiming();
-    const bands = 20;
+    const bands = 23;
     let frame;
     let mounted = false;
 
@@ -82,13 +82,13 @@ const flexionarPapel = (() => {
           const v = i / bands;
           const next = (i + 1) / bands;
           const flex = (1 - v) ** 2 * tension;
-          const y = v * height - flex * height * .057;
+          const y = v * height - flex * height * .063;
           const bottom = next * height - (1 - next) ** 2 * tension * height * .057;
           const x = flex * width * .034;
           const bandWidth = width * (1 - flex * .026);
           const bandHeight = bottom - y + .45;
           target.drawImage(atlas, 0, atlas.height * v, atlas.width, atlas.height / bands, x, y, bandWidth, bandHeight);
-          target.fillStyle = `rgba(99,64,33,${tension * .085 * Math.sin(v * Math.PI)})`;
+          target.fillStyle = `rgba(99,64,33,${tension * .12 * Math.sin(v * Math.PI)})`;
           target.fillRect(x, y, bandWidth, bandHeight);
         }
       }

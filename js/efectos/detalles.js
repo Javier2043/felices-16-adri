@@ -326,7 +326,9 @@
     try{
       if(panel.hidden||panel.inert){sessionStorage.removeItem(key);return;}
       sessionStorage.setItem(key,JSON.stringify({
-        y:scrollY,open:details.map(el=>el.open),
+        y:document.documentElement.classList.contains('in-cinema')
+          ? -parseFloat(document.body.style.getPropertyValue('--cinema-scroll')) || 0 : scrollY,
+        open:details.map(el=>el.open),
         page:reader.open?Number(pages.dataset.page):null,
         full:reader.classList.contains('immersive'),reading:pages.classList.contains('letter-reading'),
         top:pages.scrollTop

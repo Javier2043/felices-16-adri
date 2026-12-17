@@ -159,66 +159,203 @@
     done=complete;
   }).observe(constellation,{attributes:true,attributeFilter:['class']});
 
-  const end=document.createElement('dialog');
+  // One modal for the whole sequence. Keep the existing player and its event handlers.
+  const scene=document.createElement('dialog');
+  scene.id='adri-cinema';
+  scene.setAttribute('aria-label','La última canción para Adri');
+  party.before(scene);
+  scene.append(party);
+  const opener=q('#cg-surprise-button');
+  const original=opener.textContent;
+  opener.setAttribute('aria-haspopup','dialog');
+  opener.setAttribute('aria-controls',scene.id);
+  const control=q('#cg-music');
+  const outside=document.createElement('button');
+  outside.id='outside-play';
+  outside.type='button';
+  outside.hidden=true;
+  outside.className='cg-secondary';
+  opener.after(outside);
+  outside.onclick=()=>control.click();
+  function syncPlay(){
+    const playing=party.classList.contains('party-playing');
+    outside.textContent=playing?'Pausar la canción':'Reanudar la canción';
+    control.setAttribute('aria-label',outside.textContent);
+    control.title=outside.textContent;
+  }
+  new MutationObserver(syncPlay).observe(party,{attributes:true,attributeFilter:['class']});
+  syncPlay();
+
+  const fallback=document.createElement('button');
+  fallback.type='button';
+  fallback.id='quiet-ending';
+  fallback.textContent='Ver la despedida sin música';
+  fallback.onclick=()=>party.dispatchEvent(new Event('adri-finale'));
+  party.querySelector('.party-player').append(fallback);
+  const sky=document.createElement('div');
+  sky.className='heart-stage';
+  sky.setAttribute('aria-hidden','true');
+  const shape=q('#cg-heart').getAttribute('d');
+  const stars=[[160,234],[49,128],[72,24],[160,71],[248,24],[271,128]];
+  const points=stars.map(([x,y],i)=>`<g transform="translate(${x} ${y})">
+    <g class="star-home" style="--dx:${160-x}px;--dy:${130-y}px;--order:${i}">
+      <g class="north-star"><circle r="15" fill="url(#glint-halo)"/>
+      <path d="M0 -12 Q1 -1 9 0 Q1 1 0 12 Q-1 1 -9 0 Q-1 -1 0 -12" fill="#ffefbf"/>
+      <circle r="1.85" fill="white"/></g>
+    </g></g>`).join('');
+  sky.innerHTML=`<svg viewBox="-20 -12 360 284" focusable="false">
+    <defs>
+      <linearGradient id="warm-thread" x1="0%" y1="0%" x2="95%" y2="68%">
+        <stop stop-color="#a95c41"/><stop offset=".29" stop-color="#ffeac1"/><stop offset=".65" stop-color="#d39654"/><stop offset="1" stop-color="#ffdaa0"/>
+      </linearGradient>
+      <radialGradient id="glint-halo"><stop stop-color="#fff5c9"/><stop offset=".23" stop-color="#ffc367" stop-opacity=".6"/><stop offset="1" stop-color="#dd722f" stop-opacity="0"/></radialGradient>
+      <radialGradient id="wine-heart"><stop stop-color="#d14857" stop-opacity=".21"/><stop offset="1" stop-color="#d14857" stop-opacity=".035"/></radialGradient>
+    </defs>
+    <g class="sky-lines" fill="none" stroke="url(#warm-thread)">
+      <path d="${shape}" pathLength="1" class="heart-thread" stroke-width="1.2" fill="url(#wine-heart)"/>
+      <path d="${shape}" pathLength="1" class="heart-echo" transform="translate(160 130) scale(1.055) translate(-160 -130)" stroke-width=".6"/>
+      <path d="${shape}" pathLength="1" class="light-run" stroke="#fff4dd" stroke-linecap="round" stroke-width="1.7"/>
+    </g>
+    ${points}
+    <g class="adri-script" transform="translate(94 95)" fill="none" stroke="#ffe8b7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path pathLength="1" d="M0 49 C19 58 45 4 55 6 C60 9 27 72 56 48 M16 40 Q39 34 61 36"/>
+      <path pathLength="1" d="M73 40 C69 27 47 57 59 57 C70 57 100 1 91 5 C86 6 62 57 74 57 C80 57 96 34 91 33 C86 33 90 43 103 34 C95 42 100 51 115 36 C97 68 123 55 135 41 M119 26 l1 -2"/>
+      <path pathLength="1" d="M29 70 Q74 60 112 66"/>
+    </g></svg>
+    <div class="ember"><i></i><i></i><i></i></div>`;
+  party.insertBefore(sky,party.querySelector('.party-player'));
+  sky.querySelector('.ember').append(party.querySelector('.last-spark'));
+  const close=document.createElement('button');
+  close.type='button';close.className='exit-cinema';close.autofocus=true;
+  close.setAttribute('aria-label','Salir del final');
+  close.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>';
+  scene.append(close);
+  const skip=document.createElement('button');
+  skip.type='button';skip.className='cinema-skip';skip.textContent='Ir a la firma';
+  scene.append(skip);
+  const end=document.createElement('section');
   end.id='last-scene';
+  end.hidden=true;
   end.setAttribute('aria-labelledby','last-line');
-  end.innerHTML='<div><p id="last-line">Y si pudiera volver al principio, volvería a elegirte.</p>'+signature+
-    '</div><button type="button" autofocus>Volver a la web</button>';
-  document.body.append(end);
-  let fading;
-  function returnToPage(){
-    if(fading)return;
-    if(reduce.matches || !end.animate){end.close();return;}
-    fading=end.animate([{opacity:getComputedStyle(end).opacity},{opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'});
-    fading.onfinish=()=>end.close();
-  }
-  end.querySelector('button').onclick=returnToPage;
-  end.addEventListener('cancel',e=>{e.preventDefault();returnToPage();});
-  end.addEventListener('close',()=>{fading?.cancel();fading=null;});
-  const replay=document.createElement('button');
-  replay.type='button';
-  replay.className='cg-secondary open-ending';
-  replay.textContent='Ver despedida';
-  replay.hidden=true;
-  party.querySelector('.party-player').append(replay);
-  let timer,started=false,running=false;
-  function finishSequence(){
-    running=false;
-    party.classList.remove('showing-ending');
-    replay.textContent='Repetir despedida';
-  }
+  end.innerHTML='<div><div class="final-date" aria-hidden="true">07 · 01 · 2027</div><p id="last-line">Y si pudiera volver al principio, volvería a elegirte.</p>'+signature+
+    '</div><nav><button type="button" class="watch-again">Repetir despedida</button><button type="button" class="back-home">Volver a la web</button></nav>';
+  scene.append(end);
+  const replay=end.querySelector('.watch-again'), back=end.querySelector('.back-home');
+  let timer,started=false,leaving=false,savedY=0;
+  let deadline=0,remaining=0,openerTop=0;
+  const html=document.documentElement;
   function show(){
     clearTimeout(timer);
-    finishSequence();
-    if(!party.hidden && !document.hidden && !document.querySelector('dialog[open]'))end.showModal();
+    remaining=0;
+    if(!scene.open || leaving || !end.hidden)return;
+    end.hidden=false;
+    end.setAttribute('open','');
+    party.inert=true;
+    skip.hidden=true;
+    close.hidden=true;
+    scene.classList.add('signed');
+    end.tabIndex=-1;
+    end.focus({preventScroll:true});
   }
-  replay.onclick=()=>{
-    if(running){show();return;}
-    // Restart only the visual sequence, leaving the player and its position intact.
+  function schedule(ms){
+    clearTimeout(timer);
+    remaining=ms;
+    if(document.hidden)return;
+    deadline=performance.now()+ms;
+    timer=setTimeout(show,ms);
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(!scene.open || !remaining)return;
+    if(document.hidden){
+      clearTimeout(timer);
+      remaining=Math.max(1,deadline-performance.now());
+      scene.classList.add('held');
+    }else{
+      scene.classList.remove('held');
+      schedule(remaining);
+    }
+  });
+  function resetEnd(){
+    scene.classList.remove('signed','held');
+    end.hidden=true;
+    end.removeAttribute('open');
+    party.inert=false;
+    close.hidden=false;
+    skip.hidden=true;
+  }
+  function exit(){
+    if(leaving || !scene.open)return;
+    clearTimeout(timer);
+    remaining=0;
+    leaving=true;
+    if(reduce.matches || !scene.animate){scene.close();return;}
+    const fade=scene.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-in',fill:'forwards'});
+    fade.onfinish=()=>{scene.close();fade.cancel();};
+  }
+  scene.addEventListener('close',()=>{
+    clearTimeout(timer);
+    remaining=0;
+    leaving=false;
+    resetEnd();
+    html.classList.remove('in-cinema');
+    document.body.style.removeProperty('--cinema-scroll');
+    opener.textContent=party.hidden?original:started?'✧ Repetir despedida':'✧ Volver al final';
+    outside.hidden=party.hidden || !q('#cg-file-label').hidden;
+    if(!opener.closest('[hidden]'))opener.focus({preventScroll:true});
+    const visible=opener.getClientRects().length>0;
+    const target=visible?scrollY+opener.getBoundingClientRect().top-Math.min(openerTop,innerHeight-115):savedY;
+    window.scrollTo({top:target,behavior:'instant'});
+  });
+  scene.addEventListener('cancel',e=>{e.preventDefault();exit();});
+  scene.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+  scene.addEventListener('touchmove',e=>{
+    if(!e.target.closest('input[type="range"]') && e.touches.length===1)e.preventDefault();
+  },{passive:false});
+  scene.addEventListener('keydown',e=>{
+    if(!e.target.matches('input') && ['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key))e.preventDefault();
+  });
+  close.onclick=back.onclick=exit;
+  skip.onclick=show;
+  function restart(){
+    if(leaving)return;
+    resetEnd();
+    started=false;
     party.classList.add('reset-ending');
-    party.classList.remove('afterglow');
+    party.classList.remove('afterglow','showing-ending');
     void party.offsetWidth;
     party.classList.remove('reset-ending');
-    started=false;
-    party.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});
+    scene.focus({preventScroll:true});
     party.dispatchEvent(new Event('adri-finale'));
-  };
+  }
+  replay.onclick=restart;
+  document.addEventListener('adri-final-surprise-opened',()=>{
+    if(scene.open)return;
+    savedY=scrollY;
+    openerTop=opener.getBoundingClientRect().top;
+    document.body.style.setProperty('--cinema-scroll',-savedY+'px');
+    html.classList.add('in-cinema');
+    resetEnd();
+    scene.showModal();
+    scene.tabIndex=-1;
+    scene.focus({preventScroll:true});
+    if(party.classList.contains('afterglow'))restart();
+  });
   party.addEventListener('adri-finale',()=>{
     if(started)return;
-    started=running=true;
+    started=true;
+    if(!scene.open){opener.textContent='✧ Repetir despedida';return;}
+    if(leaving)return;
     party.classList.add('showing-ending');
-    replay.textContent='Ir a la firma';
-    replay.hidden=false;
-    const inView=()=>{const r=party.getBoundingClientRect();return r.top<innerHeight && r.bottom>0;};
-    if(document.hidden){finishSequence();return;}
-    timer=setTimeout(()=>{
-      if(inView())show();
-      else finishSequence();
-    },reduce.matches?3000:13400);
+    skip.hidden=false;
+    schedule(reduce.matches?4000:13400);
   });
   new MutationObserver(()=>{
     if(!party.hidden)return;
-    clearTimeout(timer);finishSequence();started=false;replay.hidden=true;
-    if(end.open)end.close();
+    clearTimeout(timer);
+    started=false;
+    party.classList.remove('showing-ending');
+    outside.hidden=true;
+    opener.textContent=original;
+    if(scene.open)exit();
   }).observe(party,{attributes:true,attributeFilter:['hidden']});
 })();

@@ -1,11 +1,29 @@
 #playlist .sleeve-cover{border-radius:4px;box-shadow:0 1px 1px #fff9 inset,0 1px 0 #805f47,0 2px 0 #ad9374,0 5px 9px #46273728;outline:1px solid #fff4;outline-offset:-2px}
 #playlist .tracktop{position:relative;isolation:isolate}
-#playlist .tracktop::before{content:"";position:absolute;inset:-9px -5px;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 30% 50%,rgb(var(--album,139 65 78) / .2),transparent 74%);opacity:0;transition:opacity .85s}
+#playlist .tracktop::before{content:"";position:absolute;inset:-9px -5px;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 46% 50% at 48% 50%,rgb(var(--album,139 65 78) / .19),transparent 100%);opacity:0;transition:opacity .85s}
 #playlist .fusion-playing .tracktop::before{opacity:1}
 #playlist .music-eq i{animation:none;transform:scaleY(var(--level,.25));transition:transform 90ms linear}
-#playlist .tonearm .arm-moving{transition:transform .82s cubic-bezier(.33,.04,.22,1)!important}
-#playlist .fusion-playing .arm-shadow-path{animation:stylus-land .84s both}
-@keyframes stylus-land{0%{transform:translate(3px,4px)}32%{transform:translate(6px,7px);opacity:.28}100%{transform:translate(1px,1.6px);opacity:.72}}
+#playlist .tonearm .arm-moving{transform-origin:85px 14px;transition:transform .68s .14s cubic-bezier(.35,.03,.24,1)!important}
+#playlist .track.fusion-playing .tonearm .arm-moving{transform:rotate(-22deg)}
+#playlist .arm-shadow-path{transform:translate(3px,4px);opacity:.48;transition:transform .22s,opacity .22s}
+#playlist .fusion-playing .arm-shadow-path{transform:translate(1px,1.3px);opacity:.88;transition-delay:.72s}
+@media(prefers-reduced-motion:no-preference){
+  #playlist .fusion-playing .arm-moving{animation:needle-down 1s both}
+  @keyframes needle-down{0%{scale:1}18%,68%{scale:1.065}100%{scale:1}}
+}
+#playlist details[open] .vinyl-deck{
+  background:linear-gradient(130deg,#ffe3a526,transparent 47%,#1609055c),url("../assets/imagenes/texturas/madera-tocadiscos.webp") 45% 45% / 155% auto;
+  box-shadow:inset 1px 1px 1px #ffdfa080,inset -1px -2px 2px #351609aa,0 2px 0 #442515,0 5px 8px -1px #32160954;
+}
+#playlist .vinyl-deck .record.cover-art{
+  background:radial-gradient(circle closest-side,transparent 57%,#03030999 59%,transparent 63% 75%,#08070a99 77%,transparent 81% 94%,#050408 97%),
+    repeating-radial-gradient(circle,#121116 0 .58px,#46434a .76px,#1c1b21 1.12px,#121116 1.55px);
+  box-shadow:0 1px 2px #060206df,0 0 0 1px #95795f,inset 0 0 2px #050408;
+}
+#playlist .vinyl-sheen{
+  background:conic-gradient(from -29deg,transparent 0deg 7deg,#dce1ff12 15deg,#fff8eb4d 31deg,#fef2dd30 39deg,transparent 62deg 123deg,#b3bde511 142deg,transparent 160deg 190deg,#f6e2d638 211deg,#f7edff1a 223deg,transparent 245deg 360deg);
+  mask-image:radial-gradient(circle closest-side,transparent 51%,#000 55% 93%,transparent 100%);
+}
 #cover .countdown-number{font-variant-numeric:tabular-nums;display:inline-block}
 #cd-seconds{animation:none}
 #cover:not(.physical-opening) .envelope::after{animation:seal-light 8s ease-in-out infinite}
@@ -58,3 +76,7 @@
 
 @media(max-width:365px){#pdf-dialog[open] .letter-handwriting{font-size:16px;animation-duration:.58s}}
 @media(prefers-reduced-motion:reduce){#pdf-dialog[open] .letter-handwriting{animation:none}}
+
+#pdf-dialog[open] .letter-handwriting{animation-name:soft-ink}
+@keyframes soft-ink{from{opacity:.08}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#pdf-dialog[open] .letter-handwriting{animation:none}#playlist .arm-shadow-path{transition:none}}

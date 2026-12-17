@@ -21,8 +21,13 @@
   document.addEventListener('adri-envelope-opened', assess, {once:true});
   function write(el, duration) {
     if (!el?.animate || reduce.matches) return;
-    el.animate([{clipPath:'inset(-8% 100% -8% -4%)'}, {clipPath:'inset(-8% -4% -8% -4%)'}],
-      {duration, easing:'cubic-bezier(.36,.1,.25,1)'});
+    // A broad feathered edge lets the ink deepen without slicing the letters.
+    const soft = CSS.supports('mask-image','linear-gradient(black,transparent)');
+    const frames = soft ? ['100% 50%','0% 50%'].map(maskPosition => ({
+      maskImage:'linear-gradient(100deg,#000 30%,rgba(0,0,0,.92) 39%,rgba(0,0,0,.42) 50%,rgba(0,0,0,.12) 63%,rgba(0,0,0,.12) 100%)',
+      maskSize:'360% 100%',maskRepeat:'no-repeat',maskPosition
+    })) : [{opacity:.12},{opacity:1}];
+    el.animate(frames,{duration,easing:'cubic-bezier(.36,.1,.25,1)'});
   }
   document.addEventListener('adri-envelope-opened', () => write(document.querySelector('#playlist .intro h2'), 1600));
   const digits = new MutationObserver(records => {

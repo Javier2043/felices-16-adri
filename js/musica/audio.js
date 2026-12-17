@@ -14,6 +14,8 @@ let cgOpen=false;function occupied(){return ytOpen || cgOpen || !!(active?.wants
 function refresh(){toggle.textContent=enabled&&bgPausedByPage?'♫ Reanudar fondo':enabled?'♫ Fondo: activado':'♫ Fondo: desactivado';toggle.setAttribute('aria-pressed',String(enabled&&!bgPausedByPage));const msg=!enabled?'':occupied()?'Fondo en pausa':bg.error?'Error de audio':blocked?'Activa el sonido':'';const detail=!enabled?'':occupied()?'Pausado mientras escuchas una canción':bg.error?'No se ha podido cargar el fondo':blocked?'Pulsa para activar el sonido':'';if(status.textContent!==msg)status.textContent=msg;status.title=detail;status.setAttribute('aria-label',detail);document.dispatchEvent(new Event('adri-bg-update'));}
 const fades=new WeakMap(), levels=new WeakMap(), gains=new WeakMap();
 const FADE_MS=2000;
+const SEPARATE_FADE_MS=650, SEPARATE_GAP_MS=150;
+let mixTimer=0;
 let soundContext=null;
 levels.set(bg,0);
 function unlockSound(){try{if(closing||document.hidden||location.protocol==='file:')return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!soundContext)soundContext=new AC();if(soundContext.state!=='running')soundContext.resume().then(()=>{gainFor(bg);}).catch(()=>{});else gainFor(bg);}catch{}}
@@ -103,6 +105,7 @@ function silence(audio,ms){
 // During a cold network request, keep a bed of sound instead of fading to silence.
 function leadIn(next){
   if(next===audible || next.error || closing)return;
+  if(audible && (next===bg || next===active?.audio))return;
   if(audible && !audible.paused){
     cancelFade(audible);
     const level=levels.get(audible)??audible.volume;
@@ -114,7 +117,24 @@ function leadIn(next){
 }
 
 function mixTo(next,ms=FADE_MS){
+  if(next===audible && mixTimer)return;
+  clearTimeout(mixTimer);mixTimer=0;
+  const previous=audible;
+  const separate=next && previous && previous!==next &&
+    (next===active?.audio || (next===bg && previous!==bg && !previous.dataset.track));
   audible=next;
+  if(separate){
+    const outMs=Math.min(SEPARATE_FADE_MS,ms);
+    cancelFade(next);setLevel(next,0);
+    for(const other of musicPlayers){
+      if(other!==next && other!==pendingBg) silence(other,outMs);
+    }
+    mixTimer=setTimeout(()=>{
+      mixTimer=0;
+      if(audible===next&&!closing&&!next.paused)fade(next,1,SEPARATE_FADE_MS);
+    },outMs+SEPARATE_GAP_MS);
+    return;
+  }
   if(next)fade(next,1,ms);
   for(const other of musicPlayers){
     if(other!==next && other!==pendingBg) silence(other,ms);
@@ -432,7 +452,7 @@ const finish=button.dataset.end===undefined?Infinity:Number(button.dataset.end);
 let limit=finish,clipFinished=false;
 
 let endTimer;
-let returnWindow=FADE_MS;
+let returnWindow=SEPARATE_FADE_MS;
 state.cancelEnd=()=>clearTimeout(endTimer);
 state.remaining=()=>1000*(Math.min(limit,Number.isFinite(audio.duration)?audio.duration:Infinity)-audio.currentTime);
 audio.fragmentTimeLeft=state.remaining;
@@ -461,7 +481,7 @@ function monitor(){
 function ready(){
   if(!audio.adriPlaying()||closing||audio.seeking||state.ending||audio.readyState<3)return;
   if(audible!==audio){
-    returnWindow=Math.min(FADE_MS,Math.max(30,state.remaining()/2));
+    returnWindow=Math.min(SEPARATE_FADE_MS,Math.max(30,state.remaining()/2));
     mixTo(audio,returnWindow);
     refresh();
   }
@@ -520,6 +540,7 @@ document.addEventListener('cg-audio-open',()=>{cgOpen=true;close(false);pauseBg(
 document.addEventListener('yt-modal-close',()=>{ytOpen=false;resumeBg();});
 function silenceAll(){
   closing=true;
+  clearTimeout(mixTimer);mixTimer=0;
   bgPausedByPage=true;
   blocked=false;
   cancelPending();

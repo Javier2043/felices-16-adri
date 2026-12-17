@@ -19,17 +19,68 @@
     list.before(content);
     content.append(list);
 
+    const deck = summary.querySelector('.vinyl-deck');
+    let flight = null;
+    function moveDeck(open, duration) {
+      const sleeve = summary.querySelector('.sleeve-cover');
+      if (!deck || !sleeve || !deck.animate || reduce.matches) return;
+      if (flight && flight.playState !== 'finished') {
+        flight.updatePlaybackRate(open ? 1 : -1.35);
+        return;
+      }
+      flight?.cancel();
+      const a = sleeve.getBoundingClientRect();
+      const b = deck.getBoundingClientRect();
+      if (!a.width || !b.width) return;
+      const dx = a.left + a.width / 2 - b.left - b.width / 2;
+      const dy = a.top + a.height / 2 - b.top - b.height / 2;
+      const drop = summary.getBoundingClientRect().bottom - b.top - b.height * .08;
+      const start = Math.min(.76, a.width / b.width * .72);
+      // Travel below the title, preserving the tilt and rotation of the record.
+      const frames = Array.from({length: 33}, (_, i) => {
+        const t = i / 32;
+        const x = t * t * (3 - 2 * t);
+        const arc = Math.sin(Math.PI * t) ** .82;
+        return {
+          translate: (dx * (1 - x)) + 'px ' + (dy * (1 - x) + drop * arc) + 'px',
+          scale: String(start + (1 - start) * x - .13 * arc),
+          rotate: (-7 * arc) + 'deg',
+          opacity: Math.min(1, t * 5)
+        };
+      });
+      const anim = deck.animate(frames, {duration, easing:'cubic-bezier(.32,.23,.68,.77)', fill:'both'});
+      if (!open) {
+        anim.currentTime = duration;
+        anim.playbackRate = -1;
+      }
+      flight = anim;
+      anim.onfinish = () => {
+        if (flight === anim && anim.playbackRate > 0) {
+          anim.cancel();
+          flight = null;
+        }
+      };
+    }
+
     let motion = null;
     let targetOpen = details.open;
 
     function settle(open) {
       motion?.cancel();
       motion = null;
-      details.open = open;
+      if (!open) {
+        flight?.cancel();
+        flight = null;
+      }
+      if (details.open !== open) details.open = open;
       targetOpen = open;
       content.style.removeProperty('height');
       mark(details, false);
     }
+
+    details.foldSong = open => {
+      if ((motion ? targetOpen : details.open) !== open) summary.click();
+    };
 
     summary.addEventListener('click', event => {
       if (!content.animate || reduce.matches) {
@@ -61,8 +112,9 @@
       content.style.height = from + 'px';
       const duration = opening
         ? Math.min(480, 195 + Math.sqrt(distance) * 9)
-        : Math.min(280, 145 + Math.sqrt(distance) * 7);
+        : Math.min(390, 240 + Math.sqrt(distance) * 6);
       const easing = opening ? 'cubic-bezier(.28,.18,.25,1)' : 'cubic-bezier(.24,.68,.26,1)';
+      moveDeck(opening, duration);
       const animation = content.animate(
         [{ height: from + 'px', opacity }, { height: to + 'px', opacity: Number(opening) }],
         { duration, easing, fill: 'forwards' }
@@ -73,8 +125,10 @@
       };
     });
 
-    details.addEventListener('toggle', () => {
-      if (!details.open && motion) settle(false);
-    });
+    // Start programmatic openings before the browser paints the open state.
+    new MutationObserver(() => {
+      if (!details.open && (motion || flight)) settle(false);
+      else if (details.open && !motion && !flight) moveDeck(true, 450);
+    }).observe(details, {attributes:true, attributeFilter:['open']});
   }
 })();

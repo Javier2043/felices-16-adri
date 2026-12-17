@@ -83,13 +83,13 @@
 #playlist .song-folding-active>summary {backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #playlist .sleeve-cover {aspect-ratio:1;object-fit:cover}
 @media(prefers-reduced-motion:no-preference){
-  #playlist details[open] .vinyl-deck {animation:disc-arrival .32s ease-out both}
+  #playlist .sleeve-cover {position:relative;z-index:3}
+  #playlist .vinyl-deck {z-index:2;pointer-events:none}
   #entry-riddle[open], #pdf-dialog[open] .letter-actions, #constellation .cg-panel:not([hidden]) {animation:section-arrival .32s ease-out both}
   #constellation.party-mode #cg-party:not([hidden]) {animation:last-song-in 1.15s cubic-bezier(.2,.7,.25,1) both}
   #constellation.party-mode #cg-party .party-player {animation:section-arrival .72s .38s backwards}
   #constellation.party-mode #cg-party::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,#ffe4b13b,transparent 67%);animation:last-light 1.85s both}
 }
-@keyframes disc-arrival {from{opacity:0;translate:4px 0}to{opacity:1;translate:0 0}}
 @keyframes section-arrival {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes last-song-in {from{opacity:0;transform:translateY(14px) scale(.978)}to{opacity:1;transform:none}}
 @keyframes last-light {0%,100%{opacity:0}40%{opacity:1}}

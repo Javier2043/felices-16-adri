@@ -73,7 +73,7 @@
     }
 
     collapseBtn.addEventListener('click', () => {
-      revealed.querySelectorAll('.track details[open]').forEach(d => { d.open = false; });
+      revealed.querySelectorAll('.track details[open]').forEach(d => { if (d.foldSong) d.foldSong(false); else d.open = false; });
       syncTools();
     });
     topBtn.addEventListener('click', () => {

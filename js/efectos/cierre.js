@@ -228,7 +228,7 @@
   end.id='last-scene';
   end.hidden=true;
   end.setAttribute('aria-labelledby','last-line');
-  end.innerHTML='<div><div class="final-date" aria-hidden="true">07 · 01 · 2027</div><p id="last-line">Y si pudiera volver al principio, volvería a elegirte.</p>'+signature+
+  end.innerHTML='<div><div class="final-date" aria-hidden="true">07 · 01 · 2027</div><p id="last-line">Si volviera a nacer, volvería a querer conocerte&nbsp;<svg aria-hidden="true" class="ink-heart" viewBox="0 0 42 39"><path pathLength="1" d="M19 35C14 29 1 17 4 9C7 1 16 6 19 15C24 0 40 0 38 12C37 20 24 29 17 36"/></svg></p>'+signature+
     '</div><nav><button type="button" class="watch-again">Repetir despedida</button><button type="button" class="back-home">Volver a la web</button></nav>';
   scene.append(end);
   const replay=end.querySelector('.watch-again'), back=end.querySelector('.back-home');

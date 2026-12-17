@@ -1,4 +1,5 @@
 (() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const folding = new Set();
 
   function mark(details, active) {
@@ -31,7 +32,7 @@
     }
 
     summary.addEventListener('click', event => {
-      if (!content.animate) {
+      if (!content.animate || reduce.matches) {
         if (motion) settle(targetOpen);
         return;
       }
@@ -39,6 +40,7 @@
       event.preventDefault();
       const opening = motion ? !targetOpen : !details.open;
       const from = details.open ? content.getBoundingClientRect().height : 0;
+      const opacity = motion ? Number(getComputedStyle(content).opacity) : Number(details.open);
       motion?.cancel();
       targetOpen = opening;
       mark(details, true);
@@ -57,10 +59,10 @@
       }
 
       content.style.height = from + 'px';
-      const duration = Math.min(340, 150 + distance * 0.16);
+      const duration = Math.min(opening ? 360 : 280, 145 + Math.sqrt(distance) * 7);
       const animation = content.animate(
-        [{ height: from + 'px' }, { height: to + 'px' }],
-        { duration, easing: 'cubic-bezier(.35,.05,.22,1)', fill: 'forwards' }
+        [{ height: from + 'px', opacity }, { height: to + 'px', opacity: Number(opening) }],
+        { duration, easing: 'cubic-bezier(.24,.68,.26,1)', fill: 'forwards' }
       );
       motion = animation;
       animation.onfinish = () => {

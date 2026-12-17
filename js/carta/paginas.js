@@ -63,7 +63,18 @@
   let turning = null;
   let gesture = null;
   let frame = 0;
-  let prepared = false;
+  const warmed = new WeakSet();
+  function warmPages(page) {
+    if (!dialog.open) return;
+    const start = first(page);
+    const end = start + (spread() ? 3 : 1);
+    images.slice(Math.max(0, start - 1), end + 1).forEach(image => {
+      if (!image || warmed.has(image)) return;
+      image.loading = 'eager';
+      warmed.add(image);
+      image.decode?.().catch(() => warmed.delete(image));
+    });
+  }
   let zoomed = false;
   let reading = false;
   let saved = 0;
@@ -397,6 +408,7 @@
   }
 
   function display(page, visible = [first(page), ...(spread() && page > 0 ? [first(page) + 1] : [])]) {
+    warmPages(page);
     stage.classList.toggle('book-spread', spread() && page > 0);
     pages.forEach((element, i) => { element.hidden = !visible.includes(i); });
   }
@@ -474,6 +486,7 @@
   }
 
   function begin(destination) {
+    warmPages(destination);
     const forward = destination > index;
     const spreadTurn = spread() && index > 0 && destination > 0;
     const source = spreadTurn ? first(forward ? index : destination) + 1 : forward ? index : destination;
@@ -580,6 +593,17 @@
             ctx.fillStyle = paper || '#f7ecda';
             ctx.fillRect(right + edge, nextTop, -strip - edge + .6, height - nextTop * 2);
           }
+          if (!cover && !reverseImage && lift > .04) {
+            // Light through a turning sheet: the ink on its front appears mirrored.
+            ctx.save();
+            ctx.globalAlpha *= .095 * lift;
+            ctx.globalCompositeOperation = 'multiply';
+            ctx.translate(left, top);
+            ctx.scale(-1, 1);
+            ctx.drawImage(image, i * sourceWidth, 0, sourceWidth, sourceHeight,
+              0, 0, -strip - edge, height - top - nextTop);
+            ctx.restore();
+          }
           ctx.fillStyle = reverse;
           ctx.fillRect(right + edge, nextTop, -strip - edge + .6, height - nextTop * 2);
           if (reverseImage?.naturalWidth) {
@@ -656,7 +680,7 @@
     if (!turning && index > 0) setZoom(!zoomed);
   });
   stage.addEventListener('pointerdown', event => {
-    if (reducedMotion.matches || reading || zoomed || turning || event.target.closest('button') || !event.isPrimary || event.button !== 0) return;
+    if (reading || zoomed || turning || event.target.closest('button') || !event.isPrimary || event.button !== 0) return;
     gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, direction: 0 };
   });
   stage.addEventListener('pointermove', event => {
@@ -676,7 +700,7 @@
       }
       gesture.direction = direction;
       stage.setPointerCapture(event.pointerId);
-      begin(neighbor(direction));
+      if (!reducedMotion.matches) begin(neighbor(direction));
     }
     if (!turning) return;
     turning.progress = Math.max(0, Math.min(.95, -gesture.direction * dx / turning.width));
@@ -709,9 +733,7 @@
     if (reading) setReading(false);
     settle(0);
     viewport.scrollTop = 0;
-    if (prepared) return;
-    prepared = true;
-    images.forEach(image => image?.decode?.().catch(() => {}));
+    warmPages(0);
   });
   dialog.addEventListener('close', () => {
     lastPageReached = false;

@@ -82,7 +82,13 @@ function getTrackRefs(track) {
 function applyDiscAngle(track, angle, force = false) {
   trackAngles.set(track, angle);
   if (!force && hasIO && !visibleTracks.has(track)) return;
-  const { disc } = getTrackRefs(track);
+  const refs = getTrackRefs(track);
+  const { disc } = refs;
+  refs.sheen ||= track.querySelector('.vinyl-sheen');
+  if (refs.sheen && !reducedMotion.matches) {
+    const phase = angle * Math.PI / 180;
+    refs.sheen.style.transform = 'rotate(' + (Math.sin(phase) * 5).toFixed(2) + 'deg)';
+  }
   if (disc) disc.style.transform = 'rotate(' + angle.toFixed(2) + 'deg)';
 }
 

@@ -54,3 +54,22 @@
  @keyframes sign-javi{0%{stroke-dashoffset:1;opacity:0}4%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 }
 html.light-fx #fusion-mini{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Keep the signature in the space reserved for the immersive toolbar. */
+#pdf-dialog .quiet-signature{display:none}
+#pdf-dialog.immersive .quiet-signature:not([hidden]){
+ display:block;position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;
+ transform:translateX(-50%);color:#eac484;pointer-events:none;z-index:5
+}
+#pdf-dialog.immersive .quiet-signature .javi-ink{width:clamp(64px,18vw,82px);height:34px}
+#constellation #cg-party.reset-ending,#constellation #cg-party.reset-ending::before,
+#constellation #cg-party.reset-ending *{transition:none!important}
+#constellation #cg-party.showing-ending #cg-party-lyric{opacity:0;transition:opacity .6s}
+#constellation #cg-party .open-ending{min-width:10em}
+body:has(#last-scene[open]){overflow:hidden}
+@media (max-height:430px){
+ #last-scene[open]{padding:14px 20px 62px}
+ #last-scene #last-line{font-size:clamp(21px,7vh,30px)}
+ #last-scene .javi-ink{width:88px;margin-top:8px}
+ #last-scene button{bottom:max(8px,env(safe-area-inset-bottom))}
+}

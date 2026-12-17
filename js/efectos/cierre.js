@@ -16,8 +16,11 @@
   ink.className='page-signature';
   ink.innerHTML=signature;
   reader.querySelector('.dialog-head strong').append(ink);
+  const quietInk=ink.cloneNode(true);
+  quietInk.className='quiet-signature';
+  reader.append(quietInk);
   const last=[...pages.querySelectorAll('.letter-page')].pop();
-  function sign(){ink.hidden=!reader.open || !last || last.hidden;}
+  function sign(){quietInk.hidden=ink.hidden=!reader.open || !last || last.hidden;}
   reader.addEventListener('adri-letter-view',sign);
   reader.addEventListener('close',sign);
   sign();
@@ -128,31 +131,60 @@
   end.innerHTML='<div><p id="last-line">Y si pudiera volver al principio, volvería a elegirte.</p>'+signature+
     '</div><button type="button" autofocus>Volver a la web</button>';
   document.body.append(end);
-  end.querySelector('button').onclick=()=>end.close();
+  let fading;
+  function returnToPage(){
+    if(fading)return;
+    if(reduce.matches || !end.animate){end.close();return;}
+    fading=end.animate([{opacity:getComputedStyle(end).opacity},{opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'});
+    fading.onfinish=()=>end.close();
+  }
+  end.querySelector('button').onclick=returnToPage;
+  end.addEventListener('cancel',e=>{e.preventDefault();returnToPage();});
+  end.addEventListener('close',()=>{fading?.cancel();fading=null;});
   const replay=document.createElement('button');
   replay.type='button';
   replay.className='cg-secondary open-ending';
   replay.textContent='Ver despedida';
   replay.hidden=true;
   party.querySelector('.party-player').append(replay);
-  let timer,started=false;
+  let timer,started=false,running=false;
+  function finishSequence(){
+    running=false;
+    party.classList.remove('showing-ending');
+    replay.textContent='Repetir despedida';
+  }
   function show(){
     clearTimeout(timer);
+    finishSequence();
     if(!party.hidden && !document.hidden && !document.querySelector('dialog[open]'))end.showModal();
   }
-  replay.onclick=show;
+  replay.onclick=()=>{
+    if(running){show();return;}
+    // Restart only the visual sequence, leaving the player and its position intact.
+    party.classList.add('reset-ending');
+    party.classList.remove('afterglow');
+    void party.offsetWidth;
+    party.classList.remove('reset-ending');
+    started=false;
+    party.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});
+    party.dispatchEvent(new Event('adri-finale'));
+  };
   party.addEventListener('adri-finale',()=>{
     if(started)return;
-    started=true;
+    started=running=true;
+    party.classList.add('showing-ending');
+    replay.textContent='Ir a la firma';
     replay.hidden=false;
     const inView=()=>{const r=party.getBoundingClientRect();return r.top<innerHeight && r.bottom>0;};
-    if(!document.hidden)timer=setTimeout(()=>{
+    if(document.hidden){finishSequence();return;}
+    timer=setTimeout(()=>{
       if(inView())show();
+      else finishSequence();
     },reduce.matches?3000:13400);
   });
   new MutationObserver(()=>{
     if(!party.hidden)return;
-    clearTimeout(timer);started=false;replay.hidden=true;
+    clearTimeout(timer);finishSequence();started=false;replay.hidden=true;
     if(end.open)end.close();
   }).observe(party,{attributes:true,attributeFilter:['hidden']});
 })();

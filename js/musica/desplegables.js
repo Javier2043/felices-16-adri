@@ -25,7 +25,8 @@
       const sleeve = summary.querySelector('.sleeve-cover');
       if (!deck || !sleeve || !deck.animate || reduce.matches) return;
       if (flight && flight.playState !== 'finished') {
-        flight.updatePlaybackRate(open ? 1 : -1.35);
+        const remaining = open ? flight.effect.getTiming().duration - flight.currentTime : flight.currentTime;
+        flight.updatePlaybackRate((open ? 1 : -1) * Math.max(.05, remaining / duration));
         return;
       }
       flight?.cancel();
@@ -111,9 +112,9 @@
 
       content.style.height = from + 'px';
       const duration = opening
-        ? Math.min(480, 195 + Math.sqrt(distance) * 9)
+        ? Math.min(590, 245 + Math.sqrt(distance) * 11)
         : Math.min(390, 240 + Math.sqrt(distance) * 6);
-      const easing = opening ? 'cubic-bezier(.28,.18,.25,1)' : 'cubic-bezier(.24,.68,.26,1)';
+      const easing = opening ? 'cubic-bezier(.33,.08,.28,1)' : 'cubic-bezier(.24,.68,.26,1)';
       moveDeck(opening, duration);
       const animation = content.animate(
         [{ height: from + 'px', opacity }, { height: to + 'px', opacity: Number(opening) }],
@@ -128,7 +129,7 @@
     // Start programmatic openings before the browser paints the open state.
     new MutationObserver(() => {
       if (!details.open && (motion || flight)) settle(false);
-      else if (details.open && !motion && !flight) moveDeck(true, 450);
+      else if (details.open && !motion && !flight) moveDeck(true, 550);
     }).observe(details, {attributes:true, attributeFilter:['open']});
   }
 })();

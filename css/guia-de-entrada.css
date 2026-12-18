@@ -34,6 +34,20 @@
 
 .entry-guide-paper p { margin: 0; }
 #entry-music-toggle { margin-top: .75rem; }
+.entry-guide-paper .entry-music-hint { margin-top: .4rem; font-size: .88rem; }
+#entry-music-list:not([hidden]) { display: grid; gap: .4rem; margin-top: .75rem; }
+.entry-track {
+  display: flex; align-items: center; gap: .8rem; width: 100%; padding: .45rem .65rem;
+  border: 1px solid #d6bfa3; border-radius: .45rem; color: inherit; background: #fffaf1;
+  text-align: left; font: inherit; line-height: 1.25; cursor: pointer;
+}
+.entry-track[aria-pressed="true"] { border-color: #822e46; background: #f8e9e5; }
+.entry-track-art {
+  flex: 0 0 2.8rem; width: 2.8rem; height: 2.8rem; border-radius: .25rem;
+  object-fit: cover; display: grid; place-items: center; background: #ead9c3; color: #752b42;
+}
+.entry-track small { display: block; color: #654a48; }
+#entry-music-off { justify-self: start; }
 .entry-guide-steps {
   margin: 1.2rem 0 1rem;
   padding-left: 1.6rem;

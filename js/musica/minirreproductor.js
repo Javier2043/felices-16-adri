@@ -51,12 +51,8 @@ if (hasIO) {
   tracks.forEach(t => visibleTracks.add(t));
 }
 let vinylTrack = null, ytTrack = null, vinylPlaying = false, vinylAngle = 0, miniAngle = 0, vinylSpeed = 0, vinylSweep = 0, vinylTargetSweep = 0, vinylRaf = 0, vinylLast = 0, lastMuted = null;
-const pdTracks = {
-  2: { title: 'Interstellar X Experience (Tony Ann - The Interstellar Experience)', cover: 'assets/imagenes/portadas/fondo-3.jpg' },
-  3: { title: 'Jamie Duffy - Solas', cover: 'assets/imagenes/portadas/fondo-4.jpg' },
-  0: { title: 'Kanye West - Runaway (EPIC)｜Dreaming Piano cover', cover: 'assets/imagenes/portadas/fondo-5.jpg' },
-  7: { title: 'Sia - Snowman', cover: 'assets/imagenes/portadas/fondo-7.jpg' }
-};
+const pdTracks = Object.fromEntries([...document.querySelectorAll('#background-music-select option[data-cover]')]
+  .map(option => [option.value, option.dataset]));
 const pdOrder = [2, 3, 0, 7];
 let pdIndex = null, pdMiniAngle = 0;
 function pdSpinning() {

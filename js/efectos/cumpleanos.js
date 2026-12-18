@@ -62,6 +62,7 @@ new MutationObserver(records=>{if(records.some(r=>r.type==='attributes'?r.target
 // Soft synthesized paper and wax sounds; no external assets or changes to the music players.
 let soundContext;
 function prepareSound() {
+  if (!window.adriBgControl?.isEnabled()) return null;
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   if (!AudioContext) return null;
   try {

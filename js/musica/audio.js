@@ -320,7 +320,12 @@ function localSource(file){
   // Never wait behind a speculative fetch after a real tap.
   const at=queue.indexOf(file);
   if(at>=0)queue.splice(at,1);
-  inFlight.get(file)?.abort();
+  // A direct tap takes over the request. Do not retry it behind the player.
+  const pending=inFlight.get(file);
+  if(pending){
+    pending.takenOver=true;
+    pending.abort();
+  }
   return file;
 }
 window.adriAudioSource=localSource;
@@ -357,7 +362,7 @@ async function preloadFile(file){
   }finally{
     clearTimeout(timeout);
     inFlight.delete(file);
-    if(song && !localFiles.has(file) && !retried.has(file) && !closing){
+    if(song && !controller.takenOver && !localFiles.has(file) && !retried.has(file) && (!closing||document.hidden)){
       retried.add(file);
       queue.unshift(file);
     }
@@ -466,6 +471,8 @@ function open(button){
   setLevel(audio,0);
   audio.muted=false;
   audio.setAttribute('aria-label','Reproductor de audio');
+  audio.dataset.waitStart=String(start);
+  audio.dataset.waitEnd=button.dataset.end||'';
   if(!warmSource)loadAt(audio,file,start);
   if(pdIndex===undefined)panel.classList.add('audio-only');const state={button,panel,audio,label:button.textContent,wantsPlay:true,ending:false};active=state;panel.hidden=false;panel.append(audio);if(pdIndex!==undefined)button.setAttribute('aria-pressed','true');else{button.setAttribute('aria-expanded','true');button.textContent='Cerrar reproductor';}const notice=document.createElement('p');notice.className='audio-notice';notice.hidden=true;notice.textContent=pdIndex===undefined?'No se ha podido cargar el audio. Puedes utilizar el enlace de YouTube.':'No se ha podido cargar la canción.';panel.append(notice);
 const finish=button.dataset.end===undefined?Infinity:Number(button.dataset.end);

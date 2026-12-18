@@ -28,7 +28,7 @@
 #cd-seconds{animation:none}
 #cover:not(.physical-opening) .envelope::after{animation:seal-light 8s ease-in-out infinite}
 @keyframes seal-light{0%,68%,100%{filter:none}79%{filter:brightness(1.23) saturate(1.07)}}
-#cover:not(.physical-opening) .envelope{box-shadow:calc(0px - var(--cast-x,0px)) calc(18px + var(--cast-y,0px)) 26px -8px #52322254,0 6px 9px -4px #40271e54,inset 0 1px #fff8}
+#cover:not(.physical-opening) .envelope{box-shadow:calc(0px - var(--cast-x,0px)) calc(18px + var(--cast-y,0px)) 26px -8px #52322254,0 8px 13px -6px #40271e56,0 2px 3px #643c253b,inset 0 1px #fff9}
 #cover .sparkles i{animation:gold-float 7s ease-in-out infinite alternate}
 #cover .sparkles i:nth-child(even){animation-duration:9s;animation-direction:alternate-reverse}
 @keyframes gold-float{from{translate:0 6px;opacity:.34}to{translate:6px -9px;opacity:.93}}
@@ -87,7 +87,7 @@
   --envelope-flap-stock:var(--fibres),linear-gradient(154deg,#fffffaaa,transparent 58%,#87593442),var(--envelope-stock-map) center/cover;
 }
 #cover .envelope-front {
-  background:var(--fibres) 12px 7px, linear-gradient(125deg,#fffdfa88,transparent 39%,#85542e32),var(--envelope-stock-map) center/cover;
+  background:var(--fibres) 12px 7px, linear-gradient(125deg,#fffdfa9e,transparent 41%,#85542e40),var(--envelope-stock-map) center/cover;
 }
 #cover .envelope-front::before {
   content:"";position:absolute;inset:0;clip-path:polygon(0 100%,50% 45%,100% 100%);
@@ -103,9 +103,9 @@
 #cover .envelope-front::after{background-image:var(--crease),var(--lower-fold);background-size:100% 100%}
 #cover.physical-opening .envelope-front::after{background-image:var(--lower-fold)
 }
-#cover .envelope::after,#cover .envelope .wax-piece {
+#cover .envelope::after,#cover .envelope .wax-piece,#last-scene .final-seal {
   border-radius:45% 55% 49% 51% / 56% 45% 55% 44%;
-  background:radial-gradient(ellipse 20% 8% at 32% 10%,#ffe8c68a,transparent),
+  background:radial-gradient(ellipse 20% 8% at 32% 10%,#ffe8c6ae,transparent),
     radial-gradient(circle closest-side at 50% 50%,transparent 61%,#440718b3 68%,#ec99817a 72%,#66142a8c 76%,transparent 82%),
     radial-gradient(ellipse at 32% 26%,#ea83815c,transparent 49%,#36091791 83%),
     url("../assets/imagenes/texturas/lacre-fino.webp") center/cover,#802037;
@@ -157,8 +157,8 @@
 @media(prefers-reduced-motion:no-preference){
  html:not(.light-fx) #cg-depth-stars{animation:near-sky 11s ease-in-out infinite alternate}
  html:not(.light-fx) #cg-dust{animation:far-sky 19s ease-in-out infinite alternate}
- @keyframes near-sky{from{transform:translate(-3px,5px)}to{transform:translate(5px,-6px)}}
- @keyframes far-sky{to{transform:translate(-2px,3px)}}
+ @keyframes near-sky{from{transform:translate(-4px,6px)}to{transform:translate(6px,-7px)}}
+ @keyframes far-sky{to{transform:translate(-2px,2px)}}
  #constellation.party-mode #cg-final{animation:none}
  #constellation.party-mode #cg-party:not([hidden]){animation:last-song-in 1.35s cubic-bezier(.2,.65,.25,1) both}
  #constellation.party-mode #cg-party::after{animation:last-light 2.45s both}
@@ -300,15 +300,23 @@ body:has(#entry-guide[open]) #cover .sparkles i{animation-play-state:paused!impo
  #letter-pages .book-stage::before{transition:left .46s,right .46s}
  #playlist summary .card-stock{transition:transform .38s ease,scale .2s,filter .2s}
  #playlist summary:active .card-stock{transform:perspective(310px) rotateY(-12deg) rotateX(5deg)}
- #playlist .cue-word{transition:color .32s,text-shadow .32s}
+ #playlist .cue-word{transition:color .28s,text-shadow .32s,background-size .34s ease-out}
  .album-light{transition:background-color 1.45s ease,opacity 1.15s ease}
  :where(button,.btn,summary):active:not(:disabled){filter:brightness(.93)}
- #constellation.complete:not(.party-mode) #cg-heart{transform-box:fill-box;transform-origin:center;animation:pulse-line 3.2s 1.9s ease-in-out infinite}
+ #constellation.complete:not(.party-mode) :is(#cg-heart,.heart-glint){transform-box:fill-box;transform-origin:center;animation:pulse-line 3.2s 1.9s ease-in-out infinite}
+ html:not(.light-fx) #constellation.complete:not(.party-mode) .heart-glint{
+  animation:pulse-line 3.2s 1.9s ease-in-out infinite,trace-heart 9.6s 2s ease-in-out infinite;
+ }
+ @keyframes trace-heart{
+  0%{stroke-dashoffset:.065;opacity:0}
+  5%,32%{opacity:.93}
+  42%,100%{stroke-dashoffset:-1;opacity:0}
+ }
  @keyframes pulse-line{0%,43%,100%{scale:1}14%{scale:1.034}26%{scale:1.006}33%{scale:1.016}}
  #constellation #cg-party.afterglow .last-spark{animation:star-heart 5.6s ease-in-out both}
  @keyframes star-heart{0%{opacity:0;scale:.35;clip-path:var(--star-shape)}23%{opacity:1;scale:.73}68%{scale:.95;clip-path:var(--star-shape)}77%{scale:1.13}94%,100%{opacity:1;scale:1;clip-path:var(--heart-shape)}}
 }
-html.light-fx #cover.physical-opening .envelope-flex-surface,html.light-fx #constellation.complete #cg-heart,#constellation:has(.fx-rest#cg-sky).complete #cg-heart{animation:none}
+html.light-fx #cover.physical-opening .envelope-flex-surface,html.light-fx #constellation.complete #cg-heart,#constellation:has(.fx-rest#cg-sky).complete :is(#cg-heart,.heart-glint){animation:none}
 @media(prefers-reduced-motion:reduce){
  #constellation #cg-party.afterglow :is(.party-star,.cinema-stars),#constellation #cg-party.afterglow .party-fx{transition:none}
 }
@@ -322,3 +330,63 @@ body:has(#cg-party.afterglow:not(.fx-rest)) :is(.music-stars,#fusion-dust){opaci
 
 /* The lyric spans belong to the paragraph, not to the list metadata. */
 #playlist .phrase-final .cue-word{display:inline;font:inherit;color:inherit}
+
+#cover .gilt-edge{position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;overflow:hidden}
+#cover.physical-opening .gilt-edge{display:none}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.light-fx) #cover:not(.fx-rest) .gilt-edge::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 25%,#d1a35380 40%,#fff5b9 52%,transparent 73%) top/100% 1px no-repeat,
+             linear-gradient(90deg,transparent 12%,#f8d990 35%,transparent 58%) bottom/100% 1px no-repeat;
+  animation:edge-light 8s ease-in-out infinite;
+ }
+ @keyframes edge-light{0%,65%{transform:translateX(-100%)}93%,100%{transform:translateX(100%)}}
+ html:not(.light-fx) #cover.physical-opening .opening-light::after{
+  content:"";position:absolute;inset:20% 0;
+  background:radial-gradient(ellipse closest-side,#fff9dfaa,#f6bc762b 65%,transparent);
+  animation:paper-warmth 2.45s .35s ease-in-out both;
+ }
+ @keyframes paper-warmth{from{opacity:0;transform:translateY(12%) scale(.6)}45%{opacity:.82}to{opacity:0;transform:translateY(-17%) scale(1.14)}}
+}
+
+#constellation .heart-glint{fill:none;stroke:#fff9d8;stroke-width:2;stroke-linecap:round;stroke-dasharray:.065 .935;opacity:0;pointer-events:none}
+#playlist .arm-penumbra{transform:translate(3.6px,5px);opacity:.11}
+#playlist .fusion-playing .arm-penumbra{transform:translate(1px,1.8px);opacity:.18}
+body #fusion-mini{
+ background:radial-gradient(ellipse 75% 175% at 0% 50%,rgb(var(--mini-tint,212 174 141) / .23),transparent 90%),
+ linear-gradient(115deg,#fffdfaeb,#fff3e1dc)!important;
+}
+#playlist .phrase-final.music-highlight .cue-word{
+ background:linear-gradient(90deg,#d9af6659,#dfb36c8c) left 94%/0 .095em no-repeat;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+#playlist .phrase-final.music-highlight .cue-word.sung{background-size:100% .095em}
+.resource-wait.buffering::after{
+ content:"";position:absolute;inset:auto 12% 3px;height:2px;background:#ffe4a4;border-radius:4px;
+ transform-origin:left;transform:scaleX(var(--buffered,0));
+}
+@media(prefers-reduced-motion:no-preference){
+ .resource-wait.buffering::after{transition:transform .23s}
+ #playlist .arm-penumbra{transition:transform .25s,opacity .25s}
+ #playlist .fusion-playing .arm-penumbra{transition-delay:.72s}
+ html:not(.light-fx) #playlist .fusion-playing .vinyl-sheen{animation:groove-light 4.8s ease-in-out infinite alternate}
+ @keyframes groove-light{from{rotate:-5deg;opacity:.81}to{rotate:7deg;opacity:1}}
+}
+#playlist .vinyl-deck.fx-rest .vinyl-sheen,
+html:has(dialog[open]) :is(#cg-sky,.vinyl-deck,#cover) :is(.vinyl-sheen,.cg-depth-star,.cg-spark,#cg-dust,#cg-depth-stars,#cg-heart,.heart-glint,.sky-glow),
+html:has(dialog[open]) #cover .gilt-edge::before{animation-play-state:paused!important}
+:where(#cover,#playlist,#pdf-dialog,#constellation,#fusion-mini) button{touch-action:manipulation}
+#letter-pages:not(.letter-reading) .letter-page:not(.book-cover-page):nth-child(3n)::after{background-position:center,center,1px -1px,32% 67%}
+#letter-pages:not(.letter-reading) .letter-page:not(.book-cover-page):nth-child(3n+1)::after{background-position:center,center,-1px 1px,69% 24%}
+
+/* Keep both symbols optically centered, independent of the installed fonts. */
+#fusion-mini #mini-transport [data-action=play]{position:relative;font-size:0}
+#fusion-mini #mini-transport [data-action=play]::before{
+ content:"";position:absolute;inset:0;margin:auto;width:12px;height:14px;
+ background:currentColor;clip-path:polygon(5% 0,34% 0,34% 100%,66% 100%,66% 0,95% 0,95% 100%,5% 100%);
+}
+#fusion-mini #mini-transport [data-action=play][aria-label="Reproducir"]::before{
+ clip-path:polygon(10% 0,100% 50%,10% 100%);translate:1px 0;
+}
+body>.resource-wait{bottom:calc(24px + var(--background-bar-height,42px) + env(safe-area-inset-bottom,0px))}
+body.fusion-mini-open>.resource-wait{bottom:min(70dvh,calc(24px + var(--song-bar-height,90px) + var(--background-bar-height,42px) + env(safe-area-inset-bottom,0px)))}

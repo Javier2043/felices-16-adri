@@ -30,15 +30,33 @@ function shadeCue(entry,lit,time){
   if(!entry.words)return;
   const count=lit?Math.min(entry.words.length,1+Math.floor(entry.words.length*(time-entry.time)/(entry.end-entry.time))):0;
   if(count===entry.count)return;
+  const previous=entry.count||0;
   entry.count=count;
-  entry.words.forEach((word,i)=>word.classList.toggle('sung',i<count));
+  for(let i=Math.min(previous,count);i<Math.max(previous,count);i++)
+    entry.words[i].classList.toggle('sung',i<count);
 }
+let previousTrack;
 function sync(){
   const audio=panel.querySelector('.song-player audio');
   const track=audio?.closest('.track');
   const playing=!!audio&&!audio.paused&&!audio.ended&&!audio.error&&!audio.seeking&&audio.readyState>=3;
-  for(const t of tracks){
-  const eq=t.querySelector('.music-eq');if(eq&&eq.hidden===(playing&&t===track))eq.hidden=!(playing&&t===track);for(const entry of maps.get(t)){const lit=playing&&t===track&&audio.currentTime>=entry.time&&audio.currentTime<entry.end;shadeCue(entry,lit,audio?.currentTime);for(const phrase of entry.phrases)phrase.classList.toggle('music-highlight',lit);}}}
+  const current=playing?track:null;
+  function paint(t,active){
+    if(!maps.has(t))return;
+    const eq=t.querySelector('.music-eq');
+    if(eq && eq.hidden===active)eq.hidden=!active;
+    for(const entry of maps.get(t)){
+      const lit=active && audio.currentTime>=entry.time && audio.currentTime<entry.end;
+      shadeCue(entry,lit,audio?.currentTime);
+      if(!!entry.lit===lit)continue;
+      entry.lit=lit;
+      for(const phrase of entry.phrases)phrase.classList.toggle('music-highlight',lit);
+    }
+  }
+  if(previousTrack!==current)paint(previousTrack,false);
+  paint(current,true);
+  previousTrack=current;
+}
 for(const event of ['playing','play','pause','ended','timeupdate','seeked','seeking','loadeddata','canplay','error','waiting','stalled'])panel.addEventListener(event,sync,true);
 new MutationObserver(records=>{if(records.some(r=>r.type==='attributes'?r.target===panel||r.target.matches('.song-player'):Array.from(r.addedNodes).concat(Array.from(r.removedNodes)).some(n=>n.nodeType===1&&(n.matches('audio,.song-player')||n.querySelector('audio,.song-player')))))sync();}).observe(panel,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 // Soft synthesized paper and wax sounds; no external assets or changes to the music players.

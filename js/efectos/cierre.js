@@ -29,6 +29,7 @@
   openingLight.className='opening-light';
   openingLight.setAttribute('aria-hidden','true');
   q('#cover').prepend(openingLight);
+  q('#cover .envelope').insertAdjacentHTML('beforeend','<span aria-hidden="true" class="gilt-edge"></span>');
   let folding;
   function closeReader(e){
     if(reduce.matches || !reader.open || !pages.animate)return;
@@ -112,6 +113,11 @@
     if(heard.has(id(t)))heardTrack(t);
     const arm=t.querySelector('.arm-wobble path:nth-child(3)');
     if(arm){
+      const shade=arm.cloneNode(false);
+      shade.setAttribute('class','arm-penumbra');
+      shade.setAttribute('stroke','#180917');
+      shade.setAttribute('stroke-width','10');
+      arm.parentNode.prepend(shade);
       const reflection=arm.cloneNode(false);
       reflection.setAttribute('stroke','#fff8dd');
       reflection.setAttribute('stroke-width','1.25');
@@ -245,7 +251,7 @@
   end.hidden=true;
   end.setAttribute('aria-labelledby','last-line');
   end.innerHTML='<div class="final-card">'+emblem+'<div class="final-date" aria-hidden="true">07 · 01 · 2027</div><p id="last-line"><span>Si volviera a nacer,</span> <span>volvería a querer conocerte&nbsp;<svg aria-hidden="true" class="ink-heart" viewBox="0 0 42 39"><path pathLength="1" d="M19 35C14 29 1 17 4 9C7 1 16 6 19 15C24 0 40 0 38 12C37 20 24 29 17 36"/></svg></span></p>'+signature+
-    '</div><nav><button type="button" class="watch-again">Repetir despedida</button><button type="button" class="back-home">Volver a la web</button></nav>';
+    '<div class="final-seal" aria-hidden="true"></div></div><nav><button type="button" class="watch-again">Repetir despedida</button><button type="button" class="back-home">Volver a la web</button></nav>';
   scene.append(end);
   const replay=end.querySelector('.watch-again'), back=end.querySelector('.back-home');
   const nav=end.querySelector('nav');
@@ -281,13 +287,14 @@
   function show(){
     if(!end.hidden)return;
     nav.hidden=true;
+    end.querySelector('.final-seal').textContent=q('#cover').classList.contains('birthday-seal')?'16':'A';
     end.hidden=false;
     end.setAttribute('open','');
     party.inert=true;
     scene.classList.add('signed');
     end.tabIndex=-1;
     end.focus({preventScroll:true});
-    schedule(reduce.matches?0:5600,()=>{nav.hidden=false;});
+    schedule(reduce.matches?0:6700,()=>{nav.hidden=false;});
   }
   function resetEnd(){
     clearStage();
@@ -367,6 +374,11 @@
   document.addEventListener('adri-final-surprise-opened',()=>{
     if(scene.open)return;
     savedY=scrollY;
+    if(!light()){
+      const origin=opener.getBoundingClientRect();
+      scene.style.setProperty('--source-x',(origin.left+origin.width/2)+'px');
+      scene.style.setProperty('--source-y',(origin.top+origin.height/2)+'px');
+    }
 
     document.body.style.setProperty('--cinema-scroll',-savedY+'px');
     html.classList.add('in-cinema');

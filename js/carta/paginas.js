@@ -521,9 +521,9 @@
     const fraction=index/Math.max(1,pages.length-1);
     stage.style.setProperty('--bound-left',(5+fraction*7)+'px');
     stage.style.setProperty('--bound-right',(12-fraction*7)+'px');
-    if(step && index && dialog.open && !reducedMotion.matches){
-      ribbons[index-1]?.animate?.([0,8,-4,1.5,0].map(angle=>({rotate:angle*step+'deg'})),
-        {duration:680,easing:'ease-out'});
+    if(step && index && dialog.open && !reducedMotion.matches && !document.documentElement.classList.contains('light-fx')){
+      ribbons[index-1]?.animate?.([0,7,-3.6,1.45,-.5,0].map(angle=>({rotate:angle*Math.sign(step)+'deg',easing:'ease-in-out'})),
+        {duration:860});
     }
     if (dialog.open && index > 0 && index !== lastRead) {
       lastRead = index;
@@ -624,7 +624,7 @@
     const rotation = (forward ? progress : 1 - progress) * (single ? (cover ? .58 : .76) : 1);
     const angle = Math.PI * rotation;
     const lift = Math.sin(angle);
-    const curl = lift * (cover ? .08 : 2.12);
+    const curl = lift * (cover ? .08 : 2.26);
     const strength = Math.sin(Math.PI * progress);
     const perspective = width * 4.3;
     const stripWidth = width / strips;
@@ -641,7 +641,7 @@
     const arch = Math.min(verticalLift, height * .1) - Math.abs(bend);
     for (let i = 1; i <= strips; i++) {
       const u = (i - .5) / strips;
-      const theta = angle + curl * (u - .5 + .18 * u * (1 - u));
+      const theta = angle + curl * (u - .5 + .24 * u * (1 - u));
       x += Math.cos(theta) * stripWidth;
       depth += Math.sin(theta) * stripWidth;
       edges[i] = x * perspective / (perspective - depth);
@@ -653,10 +653,11 @@
     if (strength > .005) {
       const edgeX = single || rotation < .5 ? ridge : farEdge;
       const direction = edgeX < 0 ? -1 : 1;
-      const reach = direction * width * (.055 + .31 * lift);
+      const reach = direction * width * (.042 + .35 * lift);
       const shade = ctx.createLinearGradient(edgeX - reach * .05, height/2, edgeX + reach, height/2 + bend*.36);
       shade.addColorStop(0, '#391d10');
-      shade.addColorStop(.24, '#4c281684');
+      shade.addColorStop(.09, '#44200fbe');
+      shade.addColorStop(.28, '#4c281672');
       shade.addColorStop(.65, '#60391c25');
       shade.addColorStop(1, '#60391c00');
       ctx.globalAlpha = strength * .43;
@@ -757,7 +758,7 @@
       const gloss = ctx.createLinearGradient(0,0,ridge,0);
       gloss.addColorStop(0,'#41211054');
       gloss.addColorStop(.24,'#93522808');
-      gloss.addColorStop(.62,'#fffaf244');
+      gloss.addColorStop(.47 + rotation * .25,'#fffaf24d');
       gloss.addColorStop(.88,'#74401c29');
       gloss.addColorStop(.98,'#44231155');
       gloss.addColorStop(1,'#fff1c859');

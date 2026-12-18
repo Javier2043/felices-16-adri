@@ -163,10 +163,18 @@
   dialog.addEventListener('adri-letter-view',refresh);
   dialog.addEventListener('close',refresh);
   const sky = byId('cg-sky');
+  const heart=byId('cg-heart');
+  const glint=heart.cloneNode(false);
+  glint.removeAttribute('id');
+  glint.setAttribute('class','heart-glint');
+  glint.setAttribute('aria-hidden','true');
+  heart.after(glint);
   const burst = new MutationObserver(records=>{
     if(light()) return;
     for (const {target,oldValue} of records) {
       if(oldValue!=='false'||target.getAttribute('aria-pressed')!=='true')continue;
+      target.animate?.([{scale:'1'},{scale:'1.14',offset:.32},{scale:'.98',offset:.72},{scale:'1'}],
+        {duration:640,easing:'ease-in-out'});
       // Follow each point of light with two smaller, delayed grains.
       for(let i=0;i<12;i++){
         const dot=document.createElement('i');
@@ -197,10 +205,24 @@
   function checkLoading(){
     const modal=document.querySelector('dialog[open]');
     const frame=modal?.querySelector('#yt-video iframe');
+    const player=!modal && !document.hidden && [...document.querySelectorAll('.song-player audio,#postscript-player audio')]
+      .find(audio=>!audio.paused && !audio.error && (audio.seeking||audio.readyState<3));
     const pending=modal ? frame && !readyFrames.has(frame) :
-      [...visibleImages].some(img=>!img.complete) ||
-      [...document.querySelectorAll('.song-player audio,#postscript-player audio')].some(audio=>
-        !audio.paused && !audio.error && (audio.seeking||audio.readyState<3));
+      player || [...visibleImages].some(img=>!img.complete);
+    // Show coverage for the requested interval only, never guess a download percentage.
+    if(player && loading.isConnected){
+      const start=Number(player.dataset.waitStart)||0;
+      const end=Math.min(Number(player.dataset.waitEnd)||Infinity,player.duration);
+      let covered=0;
+      const ranges=player.buffered;
+      for(let i=0;i<ranges.length;i++)
+        covered+=Math.max(0,Math.min(end,ranges.end(i))-Math.max(start,ranges.start(i)));
+      const fraction=Number.isFinite(end)&&end>start ? covered/(end-start) : 0;
+      loading.classList.toggle('buffering',fraction>0);
+      loading.style.setProperty('--buffered',Math.min(1,fraction)||0);
+    }else loading.classList.remove('buffering');
+    const label=player?'Cargando canción…':'Cargando…';
+    if(loading.textContent!==label)loading.textContent=label;
     const host=modal||document.body;
     if(loading.parentNode!==host)loading.remove();
     if(!pending){
@@ -228,6 +250,9 @@
     });
     document.querySelectorAll('.card-stock img,.cover-art img,#cg-party img').forEach(img=>observer.observe(img));
   },{once:true});
+  document.addEventListener('progress',e=>{
+    if(loading.isConnected && e.target.matches?.('.song-player audio,#postscript-player audio'))checkLoading();
+  },true);
   for(const name of ['load','error','play','playing','waiting','pause','canplay','seeking','seeked','emptied']){
     document.addEventListener(name,e=>{
       if(e.target instanceof HTMLIFrameElement)readyFrames.add(e.target);
@@ -253,12 +278,14 @@
   glow.className='album-light';
   glow.setAttribute('aria-hidden','true');
   panel.prepend(glow);
+  const mini=q('#fusion-mini');
   function illuminate(){
     const playing=panel.querySelector('.track.fusion-playing');
     if(playing){
       const tint=playing.style.getPropertyValue('--album')||'139 65 78';
       glow.style.backgroundColor='rgb('+tint+')';
-    }
+      mini?.style.setProperty('--mini-tint',tint);
+    }else mini?.style.removeProperty('--mini-tint');
     glow.classList.toggle('illuminated',!!playing);
   }
   const changes=new MutationObserver(illuminate);

@@ -111,6 +111,11 @@ function checkLetters(event) {
     if (next < 0) {
       q('#cover').classList.add('key-complete');
       secretFeedback.textContent = 'Has formado la llave ' + locked.join('') + '.';
+      if(window.adriSongs?.deferred()){
+        secretFeedback.textContent+=' Ahorro de datos activo. Preparar las canciones puede consumir unos 39 MB.';
+        submit.textContent='Cargar y abrir el sobre';
+        skipData.hidden=false;
+      }
       q('#riddle-submit').focus();
       break;
     }
@@ -136,9 +141,54 @@ passageButton.addEventListener('click', () => {
   });
 });
 
+const riddle=q('#entry-riddle'), submit=q('#riddle-submit');
+const normalLabel=submit.textContent;
+const skipData=document.createElement('button');
+skipData.type='button';
+skipData.className='btn outline';
+skipData.textContent='Abrir sin descargar';
+skipData.hidden=true;
+submit.after(skipData);
+skipData.addEventListener('click',()=>{if(current<0&&!waiting)openLetter();});
+let waiting=false, allowSkip=false, slowTimer;
+function resetWait(){
+  clearTimeout(slowTimer);
+  if(waiting)secretFeedback.textContent='';
+  waiting=false;
+  allowSkip=false;
+  submit.disabled=false;
+  submit.textContent=normalLabel;
+}
+function updateWait(){
+  if(!waiting || !riddle.open || document.hidden)return;
+  const {ready,total,pending}=window.adriSongs.status();
+  if(ready===total){openLetter();return;}
+  if(!pending)allowSkip=true;
+  secretFeedback.textContent=pending
+    ? 'Preparando las canciones… '+ready+' de '+total
+    : 'Se han cargado '+ready+' de '+total+'. Las demás se intentarán cargar al reproducirlas.';
+  submit.disabled=!allowSkip;
+  submit.textContent=allowSkip?'Abrir sin esperar':'Preparando…';
+}
+document.addEventListener('adri-song-progress',updateWait);
+document.addEventListener('visibilitychange',updateWait);
+riddle.addEventListener('close',()=>{if(waiting)resetWait();});
 q('#secret-form').addEventListener('submit', event => {
   event.preventDefault();
-  if (current >= 0) return;
+  if(current>=0 || (waiting&&!allowSkip))return;
+  if(!window.adriSongs || allowSkip || window.adriSongs.status().ready===window.adriSongs.status().total){
+    openLetter();
+    return;
+  }
+  skipData.hidden=true;
+  waiting=true;
+  slowTimer=setTimeout(()=>{allowSkip=true;updateWait();},15000);
+  window.adriSongs.request();
+  updateWait();
+});
+function openLetter(){
+  resetWait();
+  skipData.hidden=true;
   riddleUnlocked = true;
   document.dispatchEvent(new Event('adri-entry-riddle-solved'));
   q('#entry-riddle').close();
@@ -149,7 +199,7 @@ q('#secret-form').addEventListener('submit', event => {
   secretFeedback.textContent = '';
   selectClue(0);
   q('#discover').click();
-});
+}
 q('#riddle-cancel').addEventListener('click', () => q('#entry-riddle').close());
 
 })();

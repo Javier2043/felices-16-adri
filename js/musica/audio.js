@@ -291,13 +291,30 @@ const canPrefetch = /^https?:$/.test(location.protocol) && typeof fetch==='funct
 const saveData = () => connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType);
 const firstButtons = [...document.querySelectorAll('#playlist .track')]
   .map(card => card.querySelector('.song-play')).filter(Boolean);
-const firstSongs = firstButtons.map(button => sourceFor(button)[0]);
+const tracks = new Set([...document.querySelectorAll('#playlist .song-play:not([data-background])')]
+  .map(button=>sourceFor(button)[0]).filter(Boolean));
+tracks.add('assets/audio/canciones/luces-de-navidad.webm');
 const initialFile = files[bgIndex];
-const queue = [...new Set([...firstSongs.slice(0,2),files[nextIndex()],...firstSongs,
-  'assets/audio/canciones/luces-de-navidad.webm',...bgOrder.map(i=>files[i])])]
+const queue = [...new Set([...tracks,files[nextIndex()],...bgOrder.map(i=>files[i])])]
   .filter(file=>file && file!==initialFile);
-let initialLoading = true;
-let started = false;
+let requested=false;
+const retried=new Set();
+function statusSongs(){
+  let ready=0, pending=0;
+  for(const file of tracks){
+    if(localFiles.has(file))ready++;
+    else if(queue.includes(file)||inFlight.has(file))pending++;
+  }
+  return {ready,total:tracks.size,pending};
+}
+window.adriSongs=canPrefetch ? {
+  status:statusSongs,
+  deferred:()=>saveData()&&!requested,
+  request(){
+    requested=true;
+    pump();
+  }
+} : null;
 function localSource(file){
   if(localFiles.has(file))return localFiles.get(file);
   // Never wait behind a speculative fetch after a real tap.
@@ -326,9 +343,10 @@ function primeAvailable(file){
 async function preloadFile(file){
   const controller=new AbortController();
   inFlight.set(file,controller);
-  const timeout=setTimeout(()=>controller.abort(),30000);
+  const song=tracks.has(file);
+  const timeout=setTimeout(()=>controller.abort(),song?90000:30000);
   try{
-    const response=await fetch(file,{cache:'default',priority:'low',signal:controller.signal});
+    const response=await fetch(file,{cache:'default',priority:song?'high':'low',signal:controller.signal});
     if(response.status!==200||response.headers.has('content-range'))return;
     const blob=await response.blob();
     if(controller.signal.aborted||!blob.size||blob.type.startsWith('text/'))return;
@@ -339,27 +357,26 @@ async function preloadFile(file){
   }finally{
     clearTimeout(timeout);
     inFlight.delete(file);
+    if(song && !localFiles.has(file) && !retried.has(file) && !closing){
+      retried.add(file);
+      queue.unshift(file);
+    }
     pump();
+    if(song)document.dispatchEvent(new Event('adri-song-progress'));
   }
 }
 function pump(){
-  if(!started||!canPrefetch||document.hidden||closing||saveData())return;
-  const slots=initialLoading?1:2;
-  while(queue.length && inFlight.size<slots)preloadFile(queue.shift());
+  if(!canPrefetch||document.hidden||closing||(saveData()&&!requested))return;
+  const slots=saveData()?2:connection?.effectiveType==='3g'?3:4;
+  while(queue.length && inFlight.size<slots){
+    const index=queue.findIndex(file=>tracks.has(file));
+    if(index>=0)preloadFile(queue.splice(index,1)[0]);
+    else if(!saveData() && inFlight.size<2 && ![...inFlight.keys()].some(file=>tracks.has(file))){
+      preloadFile(queue.shift());
+    }else break;
+  }
 }
-function initialReady(){
-  initialLoading=false;
-  pump();
-}
-for(const type of ['canplaythrough','suspend','error'])bg.addEventListener(type,initialReady,{once:true});
-if(bg.readyState>=4 || bg.networkState===1)initialReady();
-function beginPreload(){started=true;pump();}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',beginPreload,{once:true});
-else beginPreload();
-document.addEventListener('adri-envelope-begin',()=>{
-  for(const file of [...firstSongs].reverse())prioritize(file);
-  beginPreload();
-});
+pump();
 window.addEventListener('pageshow',()=>queueMicrotask(pump));
 document.addEventListener('visibilitychange',()=>queueMicrotask(pump));
 connection?.addEventListener?.('change',pump);

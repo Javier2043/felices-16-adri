@@ -230,7 +230,7 @@
   end.id='last-scene';
   end.hidden=true;
   end.setAttribute('aria-labelledby','last-line');
-  end.innerHTML='<div class="final-card">'+emblem+'<div class="final-date" aria-hidden="true">07 · 01 · 2027</div><p id="last-line"><span>Si volviera a nacer,</span> <span>volvería a querer conocerte&nbsp;<svg aria-hidden="true" class="ink-heart" viewBox="0 0 42 39"><path pathLength="1" d="M19 35C14 29 1 17 4 9C7 1 16 6 19 15C24 0 40 0 38 12C37 20 24 29 17 36"/></svg></span></p>'+signature+
+  end.innerHTML='<div class="final-card">'+emblem+'<div class="final-date" aria-hidden="true">07 · 01 · 2027</div><p id="last-line"><span>Si volviera a nacer,</span> <span>volvería a querer conocerte&nbsp;<svg aria-hidden="true" class="ink-heart" viewBox="0 0 42 39"><path pathLength="1" d="M19 35C14 29 1 17 4 9C7 1 16 6 19 15C24 0 40 0 38 12C37 20 24 29 17 36"/></svg></span> <span class="last-dedication">En ti gastaría todos mis te&nbsp;amos.</span></p>'+signature+
     '<div class="final-seal" aria-hidden="true"></div></div><nav><button type="button" class="watch-again">Repetir despedida</button><button type="button" class="back-home">Volver a la web</button></nav>';
   scene.append(end);
   const replay=end.querySelector('.watch-again'), back=end.querySelector('.back-home');
@@ -274,7 +274,7 @@
     scene.classList.add('signed');
     end.tabIndex=-1;
     end.focus({preventScroll:true});
-    schedule(reduce.matches?0:6700,()=>{nav.hidden=false;});
+    schedule(reduce.matches?0:8500,()=>{nav.hidden=false;});
   }
   function resetEnd(){
     clearStage();

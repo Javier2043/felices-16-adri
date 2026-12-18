@@ -372,6 +372,33 @@
     return ribbon;
   });
 
+  // Keep the margin buttons beside their paragraphs, reserving room for later groups.
+  if ('ResizeObserver' in window) {
+    const fitNotes = new ResizeObserver(entries => {
+      for (const {target, contentRect} of entries) {
+        const height = contentRect.height;
+        if (!height) continue;
+        const groups = [...target.querySelectorAll('.letter-margin:not(.letter-margin-signature)')];
+        const notes = groups.map(group => group.querySelectorAll('.letter-note'));
+        let remaining = notes.reduce((sum, list) => sum + list.length, 0);
+        if (!remaining) continue;
+        const pitch = Math.min(29, (height - 6) / remaining);
+        let next = 3;
+        groups.forEach((group, i) => {
+          const desired = parseFloat(group.style.getPropertyValue('--letter-margin-top')) * height / 100;
+          const top = Math.max(next, Math.min(desired, height - 3 - remaining * pitch));
+          group.style.top = top + 'px';
+          for (const note of notes[i]) {
+            note.style.width = note.style.height = (pitch - 2) + 'px';
+          }
+          remaining -= notes[i].length;
+          next = top + notes[i].length * pitch;
+        });
+      }
+    });
+    pages.slice(1).forEach(page => fitNotes.observe(page));
+  }
+
   const signatureObserver = new IntersectionObserver(entries => {
     const visible = entries.find(entry => entry.isIntersecting && dialog.open);
     if (!visible) return;

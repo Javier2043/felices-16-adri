@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="css/lector-de-carta.css">
 <link rel="stylesheet" href="css/animacion-del-sobre.css">
 
-<link rel="stylesheet" href="css/estrellas-musicales.css?v=6">
+<link rel="stylesheet" href="css/estrellas-musicales.css?v=7">
 <link rel="stylesheet" href="css/guia-de-entrada.css">
 <script defer src="js/portada/guia-de-entrada.js"></script>
 <link rel="stylesheet" href="css/vista-banda-sonora.css">
@@ -211,15 +211,15 @@ body #background-music-options #background-music-select{flex:0 1 auto}
 
 <dialog class="extra-dialog pdf-dialog" id="pdf-dialog"><div class="dialog-head"><strong><span class="letter-heading">La carta<span class="letter-handwriting">Para Adri</span></span></strong><button aria-label="Cerrar carta" class="dialog-close" type="button">×</button></div><div id="letter-pages" tabindex="0" role="region" aria-label="Páginas de la carta"><figure class="letter-page book-cover-page"><img alt="Cubierta del libro: Felices 16" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22596%22%20height%3D%22842%22%20viewBox%3D%220%200%20596%20842%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%3E%3Cstop%20stop-color%3D%22%23421226%22%2F%3E%3Cstop%20offset%3D%22.22%22%20stop-color%3D%22%23812e45%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2353182d%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%23ab8046%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23f3d9a0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b58b51%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22596%22%20height%3D%22842%22%20rx%3D%228%22%20fill%3D%22url%28%23b%29%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2219%22%20width%3D%22558%22%20height%3D%22804%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%2229%22%20width%3D%22538%22%20height%3D%22784%22%20rx%3D%223%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M12%200V842%22%20stroke%3D%22%232d0b19%22%20stroke-width%3D%2212%22%20opacity%3D%22.5%22%2F%3E%3Cg%20fill%3D%22%23e9c98e%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%3E%3Ctext%20x%3D%22298%22%20y%3D%22320%22%20font-size%3D%2219%22%20letter-spacing%3D%225%22%3E7%20DE%20ENERO%3C%2Ftext%3E%3Ctext%20x%3D%22298%22%20y%3D%22425%22%20font-size%3D%2275%22%20font-style%3D%22italic%22%3EFelices%2016%3C%2Ftext%3E%3Cpath%20d%3D%22M155%20468H441%22%20stroke%3D%22url%28%23g%29%22%2F%3E%3Ctext%20x%3D%22298%22%20y%3D%22520%22%20font-size%3D%2227%22%20font-style%3D%22italic%22%3ELa%20carta%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E"></figure><figure class="letter-page"><img loading="lazy" decoding="async" src="assets/carta/manuscrita/pagina-1.webp" alt="Página 1 de 4 de la carta" width="1192" height="1684"><figcaption>1 / 4</figcaption></figure><figure class="letter-page"><img loading="lazy" decoding="async" src="assets/carta/manuscrita/pagina-2.webp" alt="Página 2 de 4 de la carta" width="1192" height="1684"><figcaption>2 / 4</figcaption></figure><figure class="letter-page"><img loading="lazy" decoding="async" src="assets/carta/manuscrita/pagina-3.webp" alt="Página 3 de 4 de la carta" width="1192" height="1684"><figcaption>3 / 4</figcaption></figure><figure class="letter-page"><img loading="lazy" decoding="async" src="assets/carta/manuscrita/pagina-4.webp" alt="Página 4 de 4 de la carta" width="1192" height="1684"><figcaption>4 / 4</figcaption></figure></div><div id="letter-audio-player" class="letter-audio" role="group" aria-label="Fragmento musical de la carta" hidden><span id="letter-audio-title"></span><button id="letter-audio-play" type="button" class="btn outline">Reproducir</button><button id="letter-audio-close" type="button" aria-label="Cerrar fragmento musical">×</button><p id="letter-audio-status" role="status" hidden></p></div><div class="letter-actions"><button id="letter-resume" class="btn outline" type="button" hidden>Retomar lectura</button><button id="letter-mode" class="btn outline" type="button" aria-controls="letter-pages" aria-pressed="false" hidden>Modo lectura</button><button class="btn outline" id="letter-zoom" type="button" aria-label="Ampliar carta" aria-controls="letter-pages" aria-pressed="false" hidden>Ampliar</button><button class="btn" id="pdf-download" type="button">Descargar carta en PDF</button></div></dialog>
 <script src="js/carta/pistas-de-acceso.js"></script>
-<script src="js/carta/cuenta-atras-dialogos-y-acertijo.js"></script>
+<script src="js/carta/cuenta-atras-dialogos-y-acertijo.js?v=2"></script>
 <aside id="background-music-controls" aria-label="Música de fondo">
   <button id="background-music-disclosure" type="button" aria-label="Opciones de música de fondo" aria-controls="background-music-options" aria-expanded="false"><span aria-hidden="true">♪</span></button>
   <div id="background-music-options"><button id="background-music-toggle" type="button" aria-pressed="true">♫ Fondo: activado</button><select id="background-music-select" aria-label="Elegir música de fondo"><option value="1">Fondo 1</option><option value="4" selected>Fondo 2</option><option value="2">Fondo 3</option><option value="3">Fondo 4</option><option value="0">Fondo 5</option><option value="6">Fondo 6</option><option value="7">Fondo 7</option></select><span id="background-music-status" role="status"></span></div>
 </aside>
-<script src="js/efectos/estrellas-musicales.js?v=9"></script><script src="js/musica/audio.js?v=10"></script>
+<script src="js/efectos/estrellas-musicales.js?v=10"></script><script src="js/musica/audio.js?v=10"></script>
 
 <script src="js/carta/contenido-lector.js"></script>
-<script id="letter-flip-script" src="js/carta/paginas.js?v=11"></script>
+<script id="letter-flip-script" src="js/carta/paginas.js?v=12"></script>
 <script src="js/carta/audio-lector.js"></script>
 
 
@@ -237,7 +237,7 @@ body #background-music-options #background-music-select{flex:0 1 auto}
 <script id="cinematic-upgrade-script" src="js/efectos/vinilos.js"></script>
 
 
-<script id="artisan-upgrades-script" src="js/efectos/ambiente.js?v=9"></script>
+<script id="artisan-upgrades-script" src="js/efectos/ambiente.js?v=10"></script>
 
 
 <script id="performance-scroll" src="js/efectos/desplazamiento.js"></script>

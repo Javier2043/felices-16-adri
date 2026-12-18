@@ -6,8 +6,10 @@ stars.setAttribute('aria-hidden', 'true');
 document.body.append(stars);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const guide=document.getElementById('entry-guide');
-function resting(){return document.hidden || reduce.matches || guide.open || document.documentElement.classList.contains('light-fx');}
+const readerOverlay=document.getElementById('pdf-dialog');
+function resting(){return document.hidden || reduce.matches || guide.open || readerOverlay.open || document.documentElement.classList.contains("in-cinema") || document.documentElement.classList.contains('light-fx');}
 let starTimer;function scheduleStar(){clearTimeout(starTimer);if(resting())return;starTimer=setTimeout(()=>{if(!resting()){const star=document.createElement('i');star.className='artisan-star';star.style.left=(5+Math.random()*85)+'%';star.style.top=(5+Math.random()*80)+'%';stars.append(star);setTimeout(()=>star.remove(),2300);}scheduleStar();},1800+Math.random()*2600);}
+document.addEventListener('adri-overlay-change',scheduleStar);
 scheduleStar();document.addEventListener('visibilitychange',scheduleStar);
 reduce.addEventListener?.('change',scheduleStar);
 guide.addEventListener('close',scheduleStar);

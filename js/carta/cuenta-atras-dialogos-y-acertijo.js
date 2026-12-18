@@ -5,7 +5,17 @@ if (q('#cover-action').textContent !== action) q('#cover-action').textContent = 
 q('.envelope').setAttribute('aria-label', action);
 q('#cover').classList.toggle('birthday-seal', now >= birthdayStart && now < birthdayEnd);
 const hideGreeting=now<birthdayStart||now>=birthdayEnd;if(greeting.hidden!==hideGreeting)greeting.hidden=hideGreeting;if(left>0){const seconds=Math.floor(left/1000);const values=[Math.floor(seconds/86400),Math.floor(seconds%86400/3600),Math.floor(seconds%3600/60),seconds%60];['days','hours','minutes','seconds'].forEach((key,i)=>{const el=q('#cd-'+key),v=String(values[i]).padStart(2,'0');if(el.textContent!==v)el.textContent=v;});}}
-tick();setInterval(tick,1000);
+const clockCover=q('#cover');
+let clockTimer;
+function syncClock(){
+  clearInterval(clockTimer);
+  if(document.hidden || clockCover.hidden)return;
+  tick();
+  clockTimer=setInterval(tick,1000);
+}
+new MutationObserver(syncClock).observe(clockCover,{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',syncClock);
+syncClock();
 const pdf=q('#pdf-dialog');pdf.querySelector('.dialog-close').addEventListener('click',()=>pdf.close());pdf.addEventListener('click',e=>{if(e.target===pdf)pdf.close();});
 pdf.close?.();q('#read-letter').addEventListener('click',()=>{pdf.showModal();q('#letter-pages').scrollTop=0;});q('#pdf-download').addEventListener('click',()=>q('#download-letter').click());
 q('#read-letter').addEventListener('click', () => {

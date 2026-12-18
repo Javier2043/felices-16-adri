@@ -50,3 +50,5 @@
   55% { transform: translate(var(--drift-x), 3px) rotate(5deg); }
   to { transform: translateY(22px) rotate(16deg); }
 }
+
+body:has(#pdf-dialog[open]) :is(.music-stars,#fusion-dust,.vinyl-deck) *{animation-play-state:paused!important}

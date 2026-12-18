@@ -19,10 +19,13 @@
 
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const guide = document.getElementById('entry-guide');
+  const reader = document.getElementById('pdf-dialog');
+  const root = document.documentElement;
+  const obscured = () => reader.open || root.classList.contains('in-cinema');
   let changeTimer;
   function scheduleChange() {
     clearTimeout(changeTimer);
-    if (document.hidden || quiet.matches || guide.open) return;
+    if (document.hidden || quiet.matches || guide.open || obscured()) return;
     changeTimer = setTimeout(() => {
       const count = stars.filter(path => path.classList.contains('visible')).length;
       const add = count === 2 || (count < 5 && Math.random() < .5);
@@ -130,7 +133,7 @@
   function sync() {
     cancelAnimationFrame(frame);
     reset();
-    if (playing.size && !document.hidden && !quiet.matches && !guide.open) frame = requestAnimationFrame(sample);
+    if (playing.size && !document.hidden && !quiet.matches && !guide.open && !obscured()) frame = requestAnimationFrame(sample);
   }
 
   window.adriEstrellas = {conectar(audio, gain) {
@@ -151,6 +154,15 @@
   }};
   document.addEventListener('visibilitychange', sync);
   function refreshMotion() { scheduleChange(); sync(); }
+  let covered = obscured();
+  const overlays = new MutationObserver(() => {
+    if (covered === obscured()) return;
+    covered = obscured();
+    refreshMotion();
+    document.dispatchEvent(new Event('adri-overlay-change'));
+  });
+  overlays.observe(reader, {attributes:true, attributeFilter:['open']});
+  overlays.observe(root, {attributes:true, attributeFilter:['class']});
   quiet.addEventListener?.('change', refreshMotion);
   guide.addEventListener('close', refreshMotion);
 })();

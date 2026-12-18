@@ -62,9 +62,9 @@ body #quick-nav-tools button{min-width:0;min-height:32px;padding:3px 5px;font-si
 body #background-music-controls{right:6px;max-width:calc(62vw - 18px);box-sizing:border-box;padding:2px;gap:2px;align-items:center}
 body #background-music-controls #background-music-disclosure{width:32px;height:32px;min-height:32px;font-size:19px}
 body #background-music-options{min-width:0;flex:1;gap:2px;padding:0;flex-wrap:wrap}
-body #background-music-options #background-music-toggle,body #background-music-options #background-music-select{min-height:30px;min-width:0;padding:3px 5px;font-size:10px;letter-spacing:0;max-width:100%}
+body #background-music-options #background-music-toggle,body #background-music-options #background-music-select,body #background-music-options #background-music-picker{min-height:30px;min-width:0;padding:3px 5px;font-size:10px;letter-spacing:0;max-width:100%}
 body #background-music-options #background-music-toggle{flex:1 1 auto;white-space:normal}
-body #background-music-options #background-music-select{flex:0 1 auto}
+body #background-music-options #background-music-select,body #background-music-options #background-music-picker{flex:0 1 auto}
 }
 @media(max-width:350px){body #quick-nav-tools{flex-wrap:wrap}body #quick-nav-tools button{flex:1}}
 </style>
@@ -221,7 +221,7 @@ body #background-music-options #background-music-select{flex:0 1 auto}
 <script src="js/carta/cuenta-atras-dialogos-y-acertijo.js?v=3"></script>
 <aside id="background-music-controls" aria-label="Música de fondo">
   <button id="background-music-disclosure" type="button" aria-label="Opciones de música de fondo" aria-controls="background-music-options" aria-expanded="false"><span aria-hidden="true">♪</span></button>
-  <div id="background-music-options"><button id="background-music-toggle" type="button" aria-pressed="false">♫ Fondo: desactivado</button><select id="background-music-select" aria-label="Elegir música de fondo">
+  <div id="background-music-options"><button id="background-music-toggle" type="button" aria-pressed="false">♫ Fondo: desactivado</button><button id="background-music-picker" type="button" aria-expanded="false" aria-controls="background-music-list" aria-label="Elegir música de fondo">Fondo 2 ▾</button><select id="background-music-select" aria-label="Elegir música de fondo" hidden>
     <option value="1" data-title="Buenas - Quevedo, Saiko" data-cover="assets/imagenes/portadas/fondo-1.png">Fondo 1</option>
     <option value="4" data-title="Inside Out" data-cover="assets/imagenes/portadas/fondo-2.png" selected>Fondo 2</option>
     <option value="2" data-title="Interstellar X Experience (Tony Ann - The Interstellar Experience)" data-cover="assets/imagenes/portadas/fondo-3.jpg">Fondo 3</option>
@@ -230,6 +230,9 @@ body #background-music-options #background-music-select{flex:0 1 auto}
     <option value="6" data-title="Sordo de un pie - Lucho RK" data-cover="assets/imagenes/portadas/fondo-6.png">Fondo 6</option>
     <option value="7" data-title="Sia - Snowman" data-cover="assets/imagenes/portadas/fondo-7.jpg">Fondo 7</option>
   </select><span id="background-music-status" role="status"></span></div>
+  <div id="background-music-list" role="group" aria-label="Elegir música de fondo" hidden>
+    <button id="background-music-off" type="button" class="entry-track">Sin música</button>
+  </div>
 </aside>
 <script src="js/efectos/estrellas-musicales.js?v=10"></script><script src="js/musica/audio.js?v=15"></script>
 

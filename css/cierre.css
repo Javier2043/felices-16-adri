@@ -34,13 +34,7 @@
 }
 html.light-fx #fusion-mini{backdrop-filter:none;-webkit-backdrop-filter:none}
 
-/* Keep the signature in the space reserved for the immersive toolbar. */
 #pdf-dialog .quiet-signature{display:none}
-#pdf-dialog.immersive .quiet-signature:not([hidden]){
- display:block;position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;
- transform:translateX(-50%);color:#eac484;pointer-events:none;z-index:5
-}
-#pdf-dialog.immersive .quiet-signature .javi-ink{width:clamp(64px,18vw,82px);height:34px}
 #constellation #cg-party.reset-ending,#constellation #cg-party.reset-ending::before,
 #constellation #cg-party.reset-ending *{transition:none!important}
 

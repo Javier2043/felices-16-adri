@@ -38,14 +38,7 @@
 @keyframes gold-float{from{translate:0 6px;opacity:.34}to{translate:6px -9px;opacity:.93}}
 #playlist .intro h2,#birthday-greeting em{font-family:Sacramento,"Segoe Script",cursive;font-weight:400}
 #pdf-dialog .dialog-head{gap:6px}
-#pdf-dialog .reading-full{margin-left:auto;border:1px solid #c9ab8e;border-radius:22px;min-height:38px;padding:6px 12px;color:#752b42;background:#fffbf3;font:500 13px system-ui;cursor:pointer}
-#pdf-dialog .dialog-close{margin:0;flex:none}
-#pdf-dialog[open].immersive{width:100%;height:100dvh;max-height:100dvh;max-width:100%;margin:0;border:none;border-radius:0;padding: max(8px,env(safe-area-inset-top)) 6px max(8px,env(safe-area-inset-bottom));background:#451728;gap:4px}
-#pdf-dialog.immersive :is(.letter-nav-hint,.letter-actions,.letter-dots,.dialog-head strong){display:none}
-#pdf-dialog.immersive .letter-nav-status{color:#ffe7bd}
-#pdf-dialog.immersive .letter-nav button{background:#fff8ec;color:#72283f}
-#pdf-dialog.immersive #letter-pages.flip-ready{padding-inline:12px;border:0;box-shadow:none}
-#pdf-dialog.immersive .letter-nav{margin:0;padding:0}
+#pdf-dialog .dialog-close{margin:0;margin-left:auto;flex:none}
 #pdf-dialog .letter-bookmark{background:repeating-linear-gradient(90deg,transparent 0 2px,#ffffff0d 2px 3px),linear-gradient(90deg,#4c152c,#a44e61 35%,#7d2a42 66%,#54172d);box-shadow:inset 1px 0 #f6c28766,inset -1px 0 #f6c28766}
 #letter-pages .letter-page:not(.book-cover-page){border-radius:2px 5px 8px 2px}
 #letter-pages .letter-page:not(.book-cover-page)::after{box-shadow:inset 0 0 14px #91633044,inset -2px -2px 3px #90623144}
@@ -68,7 +61,7 @@
  #pdf-dialog .letter-actions .btn{min-height:32px;font-size:12px}
  #pdf-dialog .dialog-head{margin:0}
 }
-@media(max-width:365px){#pdf-dialog .reading-full{font-size:11px;padding:5px 8px}#pdf-dialog .letter-actions .btn{font-size:11px;padding:5px 7px}}
+@media(max-width:365px){#pdf-dialog .letter-actions .btn{font-size:11px;padding:5px 7px}}
 @media(prefers-reduced-motion:no-preference){
  .extra-dialog[open]:not(#pdf-dialog):not(#entry-riddle),#yt-modal[open]{animation:section-arrival .28s ease-out}
  dialog[open]::backdrop{animation:pdf-backdrop-open .24s ease-out}
@@ -183,7 +176,7 @@ body:has(#entry-guide[open]) #cover .sparkles i{animation-play-state:paused!impo
 :where(button,.btn,summary){touch-action:manipulation;-webkit-tap-highlight-color:#bc874225}
 :where(button,.btn,summary):focus-visible{outline:2px solid #bd8c44;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){
- :where(.letter-nav button,.letter-actions button,.dialog-close,.reading-full,#entry-guide button,#cg-final button,#cg-panel button,.back-actions button,.btn):not(:disabled):active{scale:.97;filter:brightness(.93)}
+ :where(.letter-nav button,.letter-actions button,.dialog-close,#entry-guide button,#cg-final button,#cg-panel button,.back-actions button,.btn):not(:disabled):active{scale:.97;filter:brightness(.93)}
  #playlist .tracktop .sleeve-cover{transition:scale .18s ease,filter .18s ease}
  #playlist summary:active .sleeve-cover{scale:.945;filter:brightness(.93)}
  #pdf-dialog .dialog-head,#pdf-dialog .letter-nav{animation:section-arrival .24s ease-out}
@@ -233,11 +226,6 @@ body:has(#entry-guide[open]) #cover .sparkles i{animation-play-state:paused!impo
  content:"";position:absolute;inset:0;pointer-events:none;
  background:linear-gradient(90deg,#78431955,transparent 4%,transparent 96%,#78431955),linear-gradient(#924f2044,transparent 3%,transparent 97%,#924f2044),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 425' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%237c4b26' stroke-width='2' opacity='.6' stroke-dasharray='1 2 7 11 2 1 4 17 10 5 1 1 3 6 19 3' d='M0 0L300 0V425H0Z'/%3E%3C/svg%3E") center/100% 100%,url("../assets/imagenes/texturas/algodon-fino.webp") center/cover;
 }
-#pdf-dialog.immersive :is(.dialog-head,.letter-nav,.letter-bookmark,.letter-notes){transition:opacity .32s ease}
-#pdf-dialog.immersive.quiet-reader :is(.dialog-head,.letter-nav,.letter-bookmark,.letter-notes){opacity:0;pointer-events:none}
-#pdf-dialog.immersive.quiet-reader :is(.dialog-head,.letter-nav,.letter-notes) *{pointer-events:none}
-#pdf-dialog.immersive::after{content:"Toca la hoja para ver u ocultar los controles";position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:7px 12px;border-radius:20px;background:#401325eb;color:#fff4db;font:13px system-ui;pointer-events:none;z-index:20;animation:reader-tip 2.6s both}
-@keyframes reader-tip{0%,100%{opacity:0}12%,84%{opacity:1}}
 #constellation #cg-party>p:last-child{animation:none;opacity:0}
 #constellation #cg-party.afterglow>p:last-child{opacity:1}
 #constellation #cg-party .party-fx,#constellation #cg-sky{transition:opacity 5.2s ease}
@@ -255,7 +243,7 @@ body:has(#entry-guide[open]) #cover .sparkles i{animation-play-state:paused!impo
  }
 }
 @media(prefers-reduced-motion:reduce){
- html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal),html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal)::backdrop,#constellation #cg-party .party-fx,#constellation #cg-sky,#pdf-dialog.immersive :is(.dialog-head,.letter-nav){transition:none!important}
+ html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal),html body dialog:is(#pdf-dialog,#entry-guide,#entry-riddle,#yt-modal)::backdrop,#constellation #cg-party .party-fx,#constellation #cg-sky{transition:none!important}
  .resource-wait::before{animation:none}
 }
 

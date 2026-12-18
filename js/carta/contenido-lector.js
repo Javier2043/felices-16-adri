@@ -137,7 +137,7 @@ window.adriCartaContenido = [
       ]
     },
     {
-      "texto": "Y decir que esto no lo he leído 100 veces, que he reescrito la carta 5 veces y que la he escrito desde principios de noviembre sería mentir. He añadido un par de canciones que me gustan, algunas son de cantantes que sé que escuchas, y pues las canciones creo que te las dedicaría, pero me da mucha vergüenza decírtelo directamente, así que prefiero ponerlas en un papel. El código QR es para que las puedas ver. Y quiero que tengas algo muy claro, esto no lo hago para que me tengas que responder o corresponder de alguna manera.",
+      "texto": "Y decir que esto no lo he leído 100 veces, que he reescrito la carta 5 veces y que la he escrito desde principios de noviembre sería mentir. He añadido un par de canciones que me gustan, algunas son de cantantes que sé que escuchas, y pues las canciones creo que te las dedicaría, pero me da mucha vergüenza decírtelo directamente, así que prefiero ponerlas en un papel. Y quiero que tengas algo muy claro, esto no lo hago para que me tengas que responder o corresponder de alguna manera.",
       "top": 28.92
     },
     {

@@ -106,43 +106,6 @@
       bar.style.setProperty('--level',(.12+.88*level/255).toFixed(2));
     });
   };
-  const full = document.createElement('button');
-  full.type='button';full.className='reading-full';full.setAttribute('aria-controls','letter-pages');
-  dialog.querySelector('.dialog-close').before(full);
-  let hideTimer;
-  function showChrome(){
-    clearTimeout(hideTimer);
-    dialog.classList.remove('quiet-reader');
-    if(dialog.classList.contains('immersive')&&!reduce.matches)
-      hideTimer=setTimeout(()=>dialog.classList.add('quiet-reader'),2700);
-  }
-  let touchPoint;
-  pages.addEventListener('pointerdown',e=>{
-    touchPoint=e.isPrimary?[e.clientX,e.clientY]:null;
-  });
-  pages.addEventListener('click',e=>{
-    if(!dialog.classList.contains('immersive') || e.target.closest('button,a') || !touchPoint)return;
-    if(Math.hypot(e.clientX-touchPoint[0],e.clientY-touchPoint[1])>9)return;
-    if(dialog.classList.contains('quiet-reader'))showChrome();
-    else {clearTimeout(hideTimer);dialog.classList.add('quiet-reader');}
-  });
-  dialog.addEventListener('keydown',()=>{showChrome();clearTimeout(hideTimer);});
-  dialog.addEventListener('click',e=>{
-    if(e.target.closest('.letter-nav,.dialog-head'))showChrome();
-  });
-  function immersive(on) {
-    dialog.classList.toggle('immersive',on);
-    showChrome();
-    full.textContent = on ? 'Salir' : 'Pantalla completa';
-    full.setAttribute('aria-pressed',String(on));
-    full.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa');
-  }
-  immersive(false);
-  full.onclick = () => immersive(!dialog.classList.contains('immersive'));
-  dialog.addEventListener('close',()=>immersive(false));
-  dialog.addEventListener('cancel',e=>{
-    if(dialog.classList.contains('immersive')){e.preventDefault();immersive(false);}
-  });
   const status = document.createElement('span');
   status.className='paper-wait';status.setAttribute('role','status');status.hidden=true;
   pages.after(status);

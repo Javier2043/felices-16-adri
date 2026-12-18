@@ -1,30 +1,42 @@
 (()=>{
 const files=['assets/audio/fondo/fondo-1.webm','assets/audio/fondo/buenas.m4a','assets/audio/fondo/fondo-3.m4a','assets/audio/fondo/fondo-4.webm','assets/audio/fondo/fondo5-6.m4a','assets/audio/fondo/fondo5-6.m4a','assets/audio/fondo/fondo-6.mp3?v=20261217-2','assets/audio/fondo/si-no.mp3'];
 const songs={'66IRBm1bKJY':'assets/audio/canciones/se-de-ti.m4a','RDul2PPB2LE':'assets/audio/canciones/especial-bb.mp3','gavOTxXGUJw':'assets/audio/canciones/contigo.m4a','jqDEKHwpOJ0':'assets/audio/canciones/que-bonito-es-querer.mp3','XH9jnG1Ylwc':'assets/audio/canciones/el-principio-de-algo.m4a'};
-const bgOrder=[1,4,2,3,0,6,7], bgStarts=[3,0,3,4,16,565,0,0], bgEnds=[Infinity,Infinity,Infinity,Infinity,55,725,Infinity,Infinity];
+const bgOrder=[1,4,2,3,0,6,7], bgStarts=[3,0,3,4,16,565,16,0], bgEnds=[Infinity,Infinity,Infinity,Infinity,55,725,107,Infinity];
 let bg=new Audio(), standby=null, standbyIndex=-1;bg.preload='auto';bg.volume=0;
 let bgIndex=4;
 function loadBackground(i){bgIndex=i;const start=bgStarts[i];bg.src=files[i]+'#t='+start;bg.load();}
 loadBackground(bgIndex);
 const toggle=document.getElementById('background-music-toggle'),select=document.getElementById('background-music-select'),status=document.getElementById('background-music-status');
+const bgPicker=document.getElementById('background-music-picker'),bgList=document.getElementById('background-music-list'),bgOff=document.getElementById('background-music-off');
 const guideToggle=document.getElementById('entry-music-toggle');
 const guideList=document.getElementById('entry-music-list');
 const guideOff=document.getElementById('entry-music-off');
 const guideHint=document.querySelector('.entry-music-hint');
-const guideTracks=new Map();
+const guideTracks=new Map(),bgTracks=new Map();
 let enabled=false,active=null,blocked=false,bgRequest=0,ytOpen=false,closing=document.hidden;
 let bgPausedByPage=document.hidden;
 const musicPlayers=new Set();
 let cgOpen=false;function occupied(){return ytOpen || cgOpen || !!(active?.wantsPlay && !active.ending);}
 function refresh(){
   const needsResume=enabled&&(bgPausedByPage||(blocked&&!occupied()));
+  const activeBg=enabled&&!needsResume;
   guideToggle.textContent=enabled?'Cambiar música':'Activar música';
   for(const [value,button] of guideTracks){
-    button.setAttribute('aria-pressed',String(enabled&&!needsResume&&String(bgIndex)===value));
+    button.setAttribute('aria-pressed',String(activeBg&&String(bgIndex)===value));
   }
   guideOff.setAttribute('aria-pressed',String(!enabled));
+  if(bgTracks.size){
+    for(const [value,button] of bgTracks){
+      button.setAttribute('aria-pressed',String(activeBg&&String(bgIndex)===value));
+    }
+  }
+  if(bgOff)bgOff.setAttribute('aria-pressed',String(!enabled));
+  if(bgPicker){
+    const currentLabel=select.selectedOptions[0]?.textContent||'Fondo';
+    bgPicker.textContent=currentLabel+' ▾';
+  }
   toggle.textContent=needsResume?'♫ Reanudar fondo':enabled?'♫ Fondo: activado':'♫ Fondo: desactivado';
-  toggle.setAttribute('aria-pressed',String(enabled&&!needsResume));
+  toggle.setAttribute('aria-pressed',String(activeBg));
   const msg=!enabled?'':occupied()?'Fondo en pausa':bg.error?'Error de audio':blocked?'Activa el sonido':'';
   const detail=!enabled?'':occupied()?'Pausado mientras escuchas una canción':bg.error?'No se ha podido cargar el fondo':blocked?'Pulsa para activar el sonido':'';
   if(status.textContent!==msg)status.textContent=msg;
@@ -293,39 +305,71 @@ function expandGuideMusic(expanded){
   guideList.hidden=!expanded;
   guideToggle.setAttribute('aria-expanded',String(expanded));
 }
+function expandBgMusic(expanded){
+  if(!bgList||!bgPicker)return;
+  bgList.hidden=!expanded;
+  bgPicker.setAttribute('aria-expanded',String(expanded));
+}
 guideToggle.addEventListener('click',()=>{
   finishEntryChoice();
   expandGuideMusic(guideList.hidden);
 });
-for(const option of select.options){
-  const {title,cover}=option.dataset;
-  const button=document.createElement('button');
-  button.type='button';
-  button.className='entry-track';
-  const art=document.createElement(cover?'img':'span');
-  art.className='entry-track-art';
-  if(cover){art.alt='';art.src=cover;}
-  else{art.setAttribute('aria-hidden','true');art.textContent='♪';}
-  const label=document.createElement('span');
-  if(title){
-    const number=document.createElement('small');
-    number.textContent=option.label;
-    label.append(number,title);
-  }else label.textContent=option.label;
-  button.append(art,label);
-  button.addEventListener('click',()=>{
-    window.adriBgControl.choose(Number(option.value));
-    expandGuideMusic(false);
-    guideToggle.focus({preventScroll:true});
-  });
-  guideOff.before(button);
-  guideTracks.set(option.value,button);
+function populateTrackList(offBtn,tracksMap,onSelect){
+  for(const option of select.options){
+    const {title,cover}=option.dataset;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='entry-track';
+    const art=document.createElement(cover?'img':'span');
+    art.className='entry-track-art';
+    if(cover){art.alt='';art.src=cover;}
+    else{art.setAttribute('aria-hidden','true');art.textContent='♪';}
+    const label=document.createElement('span');
+    if(title){
+      const number=document.createElement('small');
+      number.textContent=option.label;
+      label.append(number,title);
+    }else label.textContent=option.label;
+    button.append(art,label);
+    button.addEventListener('click',()=>{
+      window.adriBgControl.choose(Number(option.value));
+      onSelect();
+    });
+    offBtn.before(button);
+    tracksMap.set(option.value,button);
+  }
 }
+populateTrackList(guideOff,guideTracks,()=>{
+  expandGuideMusic(false);
+  guideToggle.focus({preventScroll:true});
+});
 guideOff.addEventListener('click',()=>{
   setBackgroundEnabled(false);
   expandGuideMusic(false);
   guideToggle.focus({preventScroll:true});
 });
+if(bgPicker&&bgList&&bgOff){
+  populateTrackList(bgOff,bgTracks,()=>{
+    expandBgMusic(false);
+    bgPicker.focus({preventScroll:true});
+  });
+  bgPicker.addEventListener('click',()=>expandBgMusic(bgList.hidden));
+  bgOff.addEventListener('click',()=>{
+    setBackgroundEnabled(false);
+    expandBgMusic(false);
+    bgPicker.focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+    if(!bgList.hidden&&!e.target.closest('#background-music-controls'))expandBgMusic(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!bgList.hidden){
+      e.preventDefault();
+      expandBgMusic(false);
+      bgPicker.focus({preventScroll:true});
+    }
+  });
+}
 select.addEventListener('change',()=>{bgPausedByPage=false;if(enabled)close(false,true);choose(Number(select.value));});
 document.querySelectorAll('.postscript-funds [data-background]').forEach(button => {
   button.addEventListener('click', () => open(button));
@@ -336,7 +380,7 @@ function bindBackground(deck){musicPlayers.add(deck);for(const ev of ['play','pl
 bindBackground(bg);
 // Retry in the browser's gesture handler when autoplay needs user interaction.
 function retryBackground(event){
-  if(event.target.closest?.('#entry-guide,#background-music-toggle,#background-music-select,.song-play,#fusion-mini,.postscript-funds'))return;
+  if(event.target.closest?.('#entry-guide,#background-music-controls,.song-play,#fusion-mini,.postscript-funds'))return;
   if(enabled&&!occupied()&&!pendingBg&&bg.paused&&!document.hidden){
     resumeBg();
   }

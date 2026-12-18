@@ -119,7 +119,8 @@ body.fusion-mini-open{padding-bottom:calc(var(--song-bar-height,110px) + var(--b
     color: var(--wine);
   }
 
-  #background-music-disclosure[aria-expanded="false"] + #background-music-options {
+  #background-music-disclosure[aria-expanded="false"] + #background-music-options,
+  #background-music-disclosure[aria-expanded="false"] ~ #background-music-list {
     display: none;
   }
 
@@ -132,9 +133,55 @@ body.fusion-mini-open{padding-bottom:calc(var(--song-bar-height,110px) + var(--b
   }
 
   #background-music-options #background-music-toggle,
-  #background-music-options #background-music-select {
+  #background-music-options #background-music-select,
+  #background-music-options #background-music-picker {
     min-height: 40px;
   }
+}
+
+#background-music-list:not([hidden]) {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  width: min(320px, calc(100vw - 24px));
+  max-height: min(60dvh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: .4rem;
+  padding: 8px;
+  background: #fffaf1fa;
+  border: 1px solid #cdb394;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px #39262a33;
+  z-index: 25;
+}
+
+#background-music-controls #background-music-list .entry-track {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  min-height: 0;
+  padding: .45rem .65rem;
+  border: 1px solid #d6bfa3;
+  border-radius: .45rem;
+  color: #482d31;
+  background: #fffaf1;
+  text-align: left;
+  font: 400 .9rem/1.25 var(--type-reading, Georgia, serif);
+  cursor: pointer;
+}
+
+#background-music-controls #background-music-list .entry-track[aria-pressed="true"] {
+  border-color: #822e46;
+  background: #f8e9e5;
+  color: #482d31;
+}
+
+#background-music-controls #background-music-list #background-music-off {
+  justify-content: center;
+  font-weight: 600;
 }
 
 /* fragment-timing-adjustments */

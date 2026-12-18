@@ -5,19 +5,19 @@ window.adriCartaContenido = [
       "top": 5.11
     },
     {
-      "texto": "Antes de nada sé que es bastante largo, pero un día como hoy quería aprovechar para decirte algunas cosas que llevo dentro.",
+      "texto": "Antes de nada, sé que es bastante largo, pero un día como hoy quería aprovechar para decirte algunas cosas que llevo dentro.",
       "top": 9.26
     },
     {
-      "texto": "Primero de todo espero que tengas un día increíble, que seas muy feliz y que la vida te de todo lo bueno que te mereces, porque de verdad si hay alguien a quien le deseo lo mejor de este mundo eres tú.",
+      "texto": "Primero de todo, espero que tengas un día increíble, que seas muy feliz y que la vida te dé todo lo bueno que te mereces, porque, de verdad, si hay alguien a quien le deseo lo mejor de este mundo, eres tú.",
       "top": 13.42
     },
     {
-      "texto": "Feliz cumpleaños Adri. Ojalá esta nueva etapa venga cargada de aventuras. Que te rías tanto que te duela la barriga. Que vivas momentos que recuerdes por años. Y que tengas experiencias que te ayuden a crecer como persona. No pierdas esa forma tan tuya de ser. Disfruta de cada pequeña cosa.",
+      "texto": "Feliz cumpleaños, Adri. Ojalá esta nueva etapa venga cargada de aventuras. Que te rías tanto que te duela la barriga. Que vivas momentos que recuerdes por años. Y que tengas experiencias que te ayuden a crecer como persona. No pierdas esa forma tan tuya de ser. Disfruta de cada pequeña cosa.",
       "top": 19.3
     },
     {
-      "texto": "Te quiero mucho, y por mucho que intente explicártelo, siento que nunca voy a encontrar las palabras suficientes. Ojalá pudieras verte con mis ojos aunque fuera un segundo, porque entenderías por qué eres tan especial para mí, y por qué entre todas las personas que existen, mi corazón sigue eligiéndote a ti, ya que, sé que en ti puedo encontrar, esa voz que me abriga si el tiempo va mal, todo es perfecto si estás. Conozco tu historia, tu amor, tu forma de ser, cuando te conocí supe que no te iba a olvidar, hay miles de millones y te sé reconocer.",
+      "texto": "Te quiero mucho, y por mucho que intente explicártelo, siento que nunca voy a encontrar las palabras suficientes. Ojalá pudieras verte con mis ojos aunque fuera un segundo, porque entenderías por qué eres tan especial para mí, y por qué entre todas las personas que existen, mi corazón sigue eligiéndote a ti, ya que sé que en ti puedo encontrar, esa voz que me abriga si el tiempo va mal, todo es perfecto si estás. Conozco tu historia, tu amor, tu forma de ser, cuando te conocí supe que no te iba a olvidar, hay miles de millones y te sé reconocer.",
       "top": 26.9,
       "pistas": [
         "fragment-player-7-1",
@@ -29,7 +29,7 @@ window.adriCartaContenido = [
       "top": 37.95
     },
     {
-      "texto": "Hay veces que me apetece escribirte para saber cómo estás, como te ha ido el día o simplemente hablar un rato contigo, pero a veces no lo hago porque no sé si a ti también te apetece. Porque la verdad es que disfruto mucho hablando contigo, incluso cuando hablamos de cualquier tontería.",
+      "texto": "Hay veces que me apetece escribirte para saber cómo estás, cómo te ha ido el día o simplemente hablar un rato contigo, pero a veces no lo hago porque no sé si a ti también te apetece. Porque la verdad es que disfruto mucho hablando contigo, incluso cuando hablamos de cualquier tontería.",
       "top": 47.27
     },
     {
@@ -40,14 +40,14 @@ window.adriCartaContenido = [
       ]
     },
     {
-      "texto": "Sinceramente, no se me ocurre un plan mejor que pasar un día entero contigo. Quedar sin tener ninguna prisa, salir a dar una vuelta, pasear sin rumbo mientras hablamos de cualquier tontería, ir a cenar juntos y después acabar en el sofá viendo alguna peli, abrazados y terminar el día quedándonos dormidos juntos sin preocuparnos de nada más. Porque de verdad, no necesito grandes planes ni cosas especiales para ser feliz. si estoy contigo, hasta el día más normal se convertiría en uno de mis favoritos. Solo quiero pasar los días contigo, quiero casarme contigo, viajar el mundo contigo, poco más yo puedo pedir.",
+      "texto": "Sinceramente, no se me ocurre un plan mejor que pasar un día entero contigo. Quedar sin tener ninguna prisa, salir a dar una vuelta, pasear sin rumbo mientras hablamos de cualquier tontería, ir a cenar juntos y después acabar en el sofá viendo alguna peli, abrazados y terminar el día quedándonos dormidos juntos sin preocuparnos de nada más. Porque de verdad, no necesito grandes planes ni cosas especiales para ser feliz. Si estoy contigo, hasta el día más normal se convertiría en uno de mis favoritos. Solo quiero pasar los días contigo, quiero casarme contigo, viajar el mundo contigo, poco más yo puedo pedir.",
       "top": 60.76,
       "pistas": [
         "fragment-player-8-1"
       ]
     },
     {
-      "texto": "No sabes lo feliz que me haces cada vez que me miras, me sonríes o me abrazas. Igual para ti es una tontería o un abrazo más que a los cinco minutos se te olvida, pero para mí significa muchísimo. Hay veces que me gustaría parar el tiempo cuando me abrazas y quedarme ahí un ratito más, porque sin darte cuenta consigues alegrarme hasta el peor de mis días. Todos tenemos una persona que deja marca casi sin ganas, y que solamente con una muestra de cariño cambian tu forma de ver el mundo. Y por mucho tiempo que pase, creo que nunca voy a poder mirarte a los ojos sin poder sentir nada. Y es que tienes una forma de mirarme y sonreírme que consigues ponerme nervioso sin que tú te des ni cuenta. Y mira que intento comportarme con normalidad cuando estoy contigo, pero a veces me sonríes y se me olvida hasta lo que te iba a decir.",
+      "texto": "No sabes lo feliz que me haces cada vez que me miras, me sonríes o me abrazas. Igual para ti es una tontería o un abrazo más que a los cinco minutos se te olvida, pero para mí significa muchísimo. Hay veces que me gustaría parar el tiempo cuando me abrazas y quedarme ahí un ratito más, porque sin darte cuenta consigues alegrarme hasta el peor de mis días. Todos tenemos una persona que deja marca casi sin ganas, y que solamente con una muestra de cariño cambia tu forma de ver el mundo. Y por mucho tiempo que pase, creo que nunca voy a poder mirarte a los ojos sin poder sentir nada. Y es que tienes una forma de mirarme y sonreírme que consigue ponerme nervioso sin que tú te des ni cuenta. Y mira que intento comportarme con normalidad cuando estoy contigo, pero a veces me sonríes y se me olvida hasta lo que te iba a decir.",
       "top": 73.53,
       "pistas": [
         "fragment-player-2-1"
@@ -56,7 +56,7 @@ window.adriCartaContenido = [
   ],
   [
     {
-      "texto": "No sé explicarte por qué, pero cuando pienso en alguien con quien compartir mis momentos más bonitos, siempre apareces tú, porque prefiero intentarlo mil veces contigo que intentarlo con mil personas. Y es que si estas navidades hubiera podido pedir algo, habría pedido un amor que no tuviera fecha de caducidad. Un amor bonito, sincero, de esos que duran toda la vida. Y aunque no se lo que deparará el futuro, si pudiera elegir con quién vivir ese amor, no tendría que pensármelo ni un segundo, porque te elegiría a ti. Ya que eres experto en robarle latidos a mí corazón.",
+      "texto": "No sé explicarte por qué, pero cuando pienso en alguien con quien compartir mis momentos más bonitos, siempre apareces tú, porque prefiero intentarlo mil veces contigo que intentarlo con mil personas. Y es que si estas navidades hubiera podido pedir algo, habría pedido un amor que no tuviera fecha de caducidad. Un amor bonito, sincero, de esos que duran toda la vida. Y aunque no sé lo que deparará el futuro, si pudiera elegir con quién vivir ese amor, no tendría que pensármelo ni un segundo, porque te elegiría a ti. Ya que eres experto en robarle latidos a mi corazón.",
       "top": 5.11,
       "pistas": [
         "fragment-player-10-2"
@@ -78,7 +78,7 @@ window.adriCartaContenido = [
       ]
     },
     {
-      "texto": "Hay algo que me da muchísimo miedo, y es pensar que algún día nuestros caminos se separarán, que dejaremos de vernos y que llegará un momento en el que apenas sepamos nada uno del otro. Me duele pensar que con el paso del tiempo, conocerás a nuevas personas, vivirás nuevas experiencias y quizás los momentos que hemos compartido se queden en un bonito recuerdo. No se por dónde empezar a olvidar a alguien, no sé cómo terminar de querer a alguien. Pero quiero que sepas que, aunque pasen años sin hablarnos, siempre vas a poder contar conmigo. Hoy en día me paro en frente del espejo, y sigo viendo tus ojos cada vez que miro a los míos, estaré aquí si necesitas que te quieran, cuando te fallen tus brazos recuerda que están los míos. Y si hay algo que me gustaría es poder seguir compartiendo momentos contigo, reírnos de cualquier tontería y disfrutar de aquellas pequeñas cosas que hacen que todo sea especial. Contigo bailaré aunque me tropiece, aunque se me pase el tiempo hasta no saber lo que digo, y si algún día necesitas desahogarte, conmigo llora si te apetece, cuenta tus estupideces. Adri, soy todo oídos. Y si algún día la vida nos separa y después de muchos años volvemos a encontrarnos, quiero que sepas que no me importaría volver a conocerte desde cero. Y si un día tienes ganas de hablar conmigo, por favor, nunca te escondas, la vida da vueltas y vueltas, y vueltas como una rotonda, confío en la suerte, el destino y que hay algo ahí arriba que tiene memoria. Volver a descubrir tu sonrisa, tus tonterías, tu forma de hablar y todas esas pequeñas cosas que hicieron que te convirtieras en alguien tan especial para mí. Ojalá si llega ese momento, poder abrazarte otra vez y sentir que nada a cambiado.",
+      "texto": "Hay algo que me da muchísimo miedo, y es pensar que algún día nuestros caminos se separarán, que dejaremos de vernos y que llegará un momento en el que apenas sepamos nada uno del otro. Me duele pensar que con el paso del tiempo conocerás a nuevas personas, vivirás nuevas experiencias y quizás los momentos que hemos compartido se queden en un bonito recuerdo. No sé por dónde empezar a olvidar a alguien, no sé cómo terminar de querer a alguien. Pero quiero que sepas que, aunque pasen años sin hablarnos, siempre vas a poder contar conmigo. Hoy en día me paro en frente del espejo, y sigo viendo tus ojos cada vez que miro a los míos, estaré aquí si necesitas que te quieran, cuando te fallen tus brazos recuerda que están los míos. Y si hay algo que me gustaría es poder seguir compartiendo momentos contigo, reírnos de cualquier tontería y disfrutar de aquellas pequeñas cosas que hacen que todo sea especial. Contigo bailaré aunque me tropiece, aunque se me pase el tiempo hasta no saber lo que digo, y si algún día necesitas desahogarte, conmigo llora si te apetece, cuenta tus estupideces. Adri, soy todo oídos. Y si algún día la vida nos separa y después de muchos años volvemos a encontrarnos, quiero que sepas que no me importaría volver a conocerte desde cero. Y si un día tienes ganas de hablar conmigo, por favor, nunca te escondas, la vida da vueltas y vueltas, y vueltas como una rotonda, confío en la suerte, el destino y que hay algo ahí arriba que tiene memoria. Volver a descubrir tu sonrisa, tus tonterías, tu forma de hablar y todas esas pequeñas cosas que hicieron que te convirtieras en alguien tan especial para mí. Ojalá si llega ese momento, poder abrazarte otra vez y sentir que nada ha cambiado.",
       "top": 36.52,
       "pistas": [
         "fragment-player-3-2",
@@ -101,14 +101,14 @@ window.adriCartaContenido = [
       ]
     },
     {
-      "texto": "Y de verdad, que bonito es saber que siempre estás ahí, quiero que sepas que voy a cuidar de ti, qué bonito es querer y poder confiar. Afortunado yo por tener tu amistad.",
+      "texto": "Y de verdad, qué bonito es saber que siempre estás ahí, quiero que sepas que voy a cuidar de ti, qué bonito es querer y poder confiar. Afortunado yo por tener tu amistad.",
       "top": 30.65,
       "pistas": [
         "fragment-player-5-2"
       ]
     },
     {
-      "texto": "De corazón espero que este año esté lleno de felicidad, de momentos increíbles, de personas que te quieran y te cuiden muchísimo, cumplir todos tus sueños que te propongas. Y ojalá seguir estando ahí para verte conseguirlos y alegrarme de cada uno de tus logros.",
+      "texto": "De corazón, espero que este año esté lleno de felicidad, de momentos increíbles, de personas que te quieran y te cuiden muchísimo y que puedas cumplir todos los sueños que te propongas. Y ojalá seguir estando ahí para verte conseguirlos y alegrarme de cada uno de tus logros.",
       "top": 34.8
     },
     {
@@ -122,7 +122,7 @@ window.adriCartaContenido = [
   ],
   [
     {
-      "texto": "¿Sabes qué es lo que más me gustaría?, que algún día, cuando recuerdes esta etapa de tu vida, te acuerdes de mí con una sonrisa. Que recuerdes esas tonterías, nuestros abrazos y todos esos momentos que para mí, significaron tanto. Porque has sido una de las partes más importantes de mi vida.",
+      "texto": "¿Sabes qué es lo que más me gustaría? Que algún día, cuando recuerdes esta etapa de tu vida, te acuerdes de mí con una sonrisa. Que recuerdes esas tonterías, nuestros abrazos y todos esos momentos que para mí significaron tanto. Porque has sido una de las partes más importantes de mi vida.",
       "top": 5.11
     },
     {
@@ -137,7 +137,7 @@ window.adriCartaContenido = [
       ]
     },
     {
-      "texto": "Y decir que esto no lo he leído 100 veces, que he reescrito la carta 5 veces y que la he escrito desde principios desde noviembre, sería mentir. He añadido un par de canciones que me gustan, algunas son de cantantes que sé que escuchas, y pues las canciones creo que te las dedicaría pero me da mucha vergüenza decirtelo directamente, así que prefiero ponerlas en un papel. El codigo QR es para que las puedas ver. Y quiero que tengas algo muy claro, esto no lo hago para que me tengas que responder o corresponder de alguna manera.",
+      "texto": "Y decir que esto no lo he leído 100 veces, que he reescrito la carta 5 veces y que la he escrito desde principios de noviembre sería mentir. He añadido un par de canciones que me gustan, algunas son de cantantes que sé que escuchas, y pues las canciones creo que te las dedicaría, pero me da mucha vergüenza decírtelo directamente, así que prefiero ponerlas en un papel. El código QR es para que las puedas ver. Y quiero que tengas algo muy claro, esto no lo hago para que me tengas que responder o corresponder de alguna manera.",
       "top": 28.92
     },
     {

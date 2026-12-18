@@ -153,7 +153,7 @@
     },
     'fragment-player-10-2': {
       bold: true,
-      phrases: ["que eres experto en robarle latidos a mí corazón."],
+      phrases: ["que eres experto en robarle latidos a mi corazón."],
       boxes: [
         { page: 2, top: 13.72, height: 1.72, left: 53.71, width: 34.92 },
         { page: 2, top: 15.44, height: 1.72, left: 9.74, width: 7.6 }
@@ -167,7 +167,7 @@
       ]
     },
     'fragment-player-2-1': {
-      phrases: ["Todos tenemos una persona que deja marca casi sin ganas, y que solamente con una muestra de cariño cambian tu forma de ver el mundo."],
+      phrases: ["Todos tenemos una persona que deja marca casi sin ganas, y que solamente con una muestra de cariño cambia tu forma de ver el mundo."],
       boxes: [
         { page: 1, top: 78.69, height: 1.72, left: 78.15, width: 5.14 },
         { page: 1, top: 80.41, height: 1.72, left: 9.74, width: 79.7 },
@@ -196,7 +196,7 @@
       ]
     },
     'fragment-player-3-2': {
-      phrases: ["No se por dónde empezar a olvidar a alguien, no sé cómo terminar de querer a alguien."],
+      phrases: ["No sé por dónde empezar a olvidar a alguien, no sé cómo terminar de querer a alguien."],
       boxes: [
         { page: 2, top: 43.41, height: 1.72, left: 18.06, width: 68.91 },
         { page: 2, top: 45.14, height: 1.72, left: 9.74, width: 6.98 }
@@ -238,7 +238,7 @@
       ]
     },
     'fragment-player-5-2': {
-      phrases: ["que bonito es saber que siempre estás ahí, quiero que sepas que voy a cuidar de ti, qué bonito es querer y poder confiar. Afortunado yo por tener tu amistad."],
+      phrases: ["qué bonito es saber que siempre estás ahí, quiero que sepas que voy a cuidar de ti, qué bonito es querer y poder confiar. Afortunado yo por tener tu amistad."],
       boxes: [
         { page: 3, top: 30.65, height: 1.72, left: 20.74, width: 68.59 },
         { page: 3, top: 32.37, height: 1.72, left: 9.74, width: 69.41 }

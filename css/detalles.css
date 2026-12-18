@@ -27,7 +27,11 @@
 #cover .countdown-number{font-variant-numeric:tabular-nums;display:inline-block}
 #cd-seconds{animation:none}
 #cover:not(.physical-opening) .envelope::after{animation:seal-light 8s ease-in-out infinite}
-@keyframes seal-light{0%,68%,100%{filter:none}79%{filter:brightness(1.23) saturate(1.07)}}
+/* Keep the wax reflection on the embossed letter, without a moving filter. */
+@keyframes seal-light{
+  0%,68%,100%{color:#f5d6a6;text-shadow:0 -1px 1px #380511,0 1px #fff3cc61,0 0 0 #ffd39000}
+  79%{color:#fff3ce;text-shadow:0 -1px 1px #380511,0 1px #fff3cc61,0 0 8px #ffd390}
+}
 #cover:not(.physical-opening) .envelope{box-shadow:calc(0px - var(--cast-x,0px)) calc(18px + var(--cast-y,0px)) 26px -8px #52322254,0 8px 13px -6px #40271e56,0 2px 3px #643c253b,inset 0 1px #fff9}
 #cover .sparkles i{animation:gold-float 7s ease-in-out infinite alternate}
 #cover .sparkles i:nth-child(even){animation-duration:9s;animation-direction:alternate-reverse}

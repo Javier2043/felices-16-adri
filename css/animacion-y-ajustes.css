@@ -143,16 +143,16 @@ body.fusion-mini-open{padding-bottom:calc(var(--song-bar-height,110px) + var(--b
   position: absolute;
   bottom: calc(100% + 8px);
   right: 0;
-  width: min(320px, calc(100vw - 24px));
-  max-height: min(60dvh, 420px);
+  width: min(240px, calc(100vw - 24px));
+  max-height: min(44dvh, 270px);
   overflow-y: auto;
   overscroll-behavior: contain;
   display: grid;
-  gap: .4rem;
-  padding: 8px;
+  gap: 4px;
+  padding: 6px;
   background: #fffaf1fa;
   border: 1px solid #cdb394;
-  border-radius: 16px;
+  border-radius: 14px;
   box-shadow: 0 12px 32px #39262a33;
   z-index: 25;
 }
@@ -160,17 +160,27 @@ body.fusion-mini-open{padding-bottom:calc(var(--song-bar-height,110px) + var(--b
 #background-music-controls #background-music-list .entry-track {
   display: flex;
   align-items: center;
-  gap: .8rem;
+  gap: 8px;
   width: 100%;
   min-height: 0;
-  padding: .45rem .65rem;
+  padding: 4px 7px;
   border: 1px solid #d6bfa3;
-  border-radius: .45rem;
+  border-radius: 8px;
   color: #482d31;
   background: #fffaf1;
   text-align: left;
-  font: 400 .9rem/1.25 var(--type-reading, Georgia, serif);
+  font: 400 12px/1.2 var(--type-reading, Georgia, serif);
   cursor: pointer;
+}
+
+#background-music-controls #background-music-list .entry-track-art {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+}
+
+#background-music-controls #background-music-list .entry-track small {
+  font-size: 10px;
 }
 
 #background-music-controls #background-music-list .entry-track[aria-pressed="true"] {
@@ -181,6 +191,7 @@ body.fusion-mini-open{padding-bottom:calc(var(--song-bar-height,110px) + var(--b
 
 #background-music-controls #background-music-list #background-music-off {
   justify-content: center;
+  padding: 5px 8px;
   font-weight: 600;
 }
 

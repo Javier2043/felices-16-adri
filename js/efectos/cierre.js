@@ -162,6 +162,7 @@
   // One modal for the whole sequence. Keep the existing player and its event handlers.
   const scene=document.createElement('dialog');
   scene.id='adri-cinema';
+  scene.autofocus=true;
   scene.setAttribute('aria-label','La última canción para Adri');
   party.before(scene);
   scene.append(party);
@@ -180,7 +181,7 @@
     to.id='adri-cinema';
     inline.hidden=modal;
     to.prepend(party);
-    party.dispatchEvent(new Event('sky-ready'));
+    if(!modal)party.dispatchEvent(new Event('sky-ready'));
   }
   function syncPlay(){
     const playing=party.classList.contains('party-playing');
@@ -196,101 +197,131 @@
   sky.setAttribute('aria-hidden','true');
   const shape=q('#cg-heart').getAttribute('d');
   const stars=[[160,234],[49,128],[72,24],[160,71],[248,24],[271,128]];
-  const points=stars.map(([x,y],i)=>`<g transform="translate(${x} ${y})">
-    <g class="star-home" style="--dx:${160-x}px;--dy:${130-y}px;--order:${i}">
-      <g class="north-star"><circle r="15" fill="url(#glint-halo)"/>
-      <path d="M0 -12 Q1 -1 9 0 Q1 1 0 12 Q-1 1 -9 0 Q-1 -1 0 -12" fill="#ffefbf"/>
-      <circle r="1.85" fill="white"/></g>
-    </g></g>`).join('');
-  sky.innerHTML=`<svg viewBox="-20 -12 360 284" focusable="false">
+  // Use the same six coordinates for the animation and the small closing emblem.
+  const points=stars.map(([x,y],i)=>{
+    const dx=(x-160)*100/360, dy=(y-130)*100/284;
+    return `<span class="star-home" style="--sx:${dx.toFixed(3)}%;--sy:${dy.toFixed(3)}%;--order:${i}"><i class="north-star"></i></span>`;
+  }).join('');
+  const emblem=`<svg class="memory-mark" viewBox="0 0 320 260" aria-hidden="true">
+    <path d="${shape}" pathLength="1" stroke="currentColor" stroke-width="3.3" fill="none"/>
+    ${stars.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffdfa1"/>`).join('')}
+  </svg>`;
+  // A single, static layer of fine gold flecks opens with the three pulses.
+  const dust=Array.from({length:54},(_,i)=>{
+    const r=39+(i*31%88),a=i*2.39996;
+    return `<circle cx="${(130+r*Math.cos(a)).toFixed(1)}" cy="${(130+r*Math.sin(a)).toFixed(1)}" r="${i%7===0?1.1:.58}" opacity="${.28+.09*(i%7)}"/>`;
+  }).join('');
+  sky.innerHTML=`<svg class="sky-drawing" viewBox="-20 -12 360 284" focusable="false">
     <defs>
       <linearGradient id="warm-thread" x1="0%" y1="0%" x2="95%" y2="68%">
-        <stop stop-color="#a95c41"/><stop offset=".29" stop-color="#ffeac1"/><stop offset=".65" stop-color="#d39654"/><stop offset="1" stop-color="#ffdaa0"/>
+        <stop stop-color="#b8744e"/><stop offset=".29" stop-color="#fff3c7"/><stop offset=".64" stop-color="#d69656"/><stop offset="1" stop-color="#ffe2ac"/>
       </linearGradient>
-      <radialGradient id="glint-halo"><stop stop-color="#fff5c9"/><stop offset=".23" stop-color="#ffc367" stop-opacity=".6"/><stop offset="1" stop-color="#dd722f" stop-opacity="0"/></radialGradient>
-      <radialGradient id="wine-heart"><stop stop-color="#d14857" stop-opacity=".21"/><stop offset="1" stop-color="#d14857" stop-opacity=".035"/></radialGradient>
+      <radialGradient id="wine-heart"><stop stop-color="#fa8762" stop-opacity=".14"/><stop offset="1" stop-color="#dc4857" stop-opacity=".025"/></radialGradient>
     </defs>
     <g class="sky-lines" fill="none" stroke="url(#warm-thread)">
-      <path d="${shape}" pathLength="1" class="heart-thread" stroke-width="1.2" fill="url(#wine-heart)"/>
-      <path d="${shape}" pathLength="1" class="heart-echo" transform="translate(160 130) scale(1.055) translate(-160 -130)" stroke-width=".6"/>
-      <path d="${shape}" pathLength="1" class="light-run" stroke="#fff4dd" stroke-linecap="round" stroke-width="1.7"/>
+      <path d="${shape}" pathLength="1" class="heart-thread" stroke-width="1.3" fill="url(#wine-heart)"/>
+      <path d="${shape}" pathLength="1" class="heart-echo" transform="translate(160 130) scale(1.055) translate(-160 -130)" stroke-width=".65"/>
+      <path d="${shape}" pathLength="1" class="light-run" stroke="#fff9dc" stroke-linecap="round" stroke-width="2.8"/>
     </g>
-    ${points}
     <g class="adri-script" transform="translate(94 95)" fill="none" stroke="#ffe8b7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
       <path pathLength="1" d="M0 49 C19 58 45 4 55 6 C60 9 27 72 56 48 M16 40 Q39 34 61 36"/>
       <path pathLength="1" d="M73 40 C69 27 47 57 59 57 C70 57 100 1 91 5 C86 6 62 57 74 57 C80 57 96 34 91 33 C86 33 90 43 103 34 C95 42 100 51 115 36 C97 68 123 55 135 41 M119 26 l1 -2"/>
       <path pathLength="1" d="M29 70 Q74 60 112 66"/>
     </g></svg>
-    <div class="ember"><i></i><i></i><i></i></div>`;
+    <div class="six-lights">${points}</div>
+    <div class="ember">
+      <svg class="ember-dust" viewBox="0 0 260 260" fill="#ffdda0" focusable="false">${dust}</svg>
+      <i></i><i></i><i></i>
+      <span class="last-spark">
+        <svg viewBox="0 0 100 100" focusable="false">
+          <path d="M50 29 C36 0 3 6 6 34 C7 51 35 74 50 89 C65 74 93 51 94 34 C97 6 64 0 50 29Z" fill="none" stroke="#ffefbb" stroke-width=".85"/>
+          <path d="M11 33 Q11 14 29 15" fill="none" stroke="#fffae2" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+      </span>
+    </div>`;
   party.insertBefore(sky,party.querySelector('.party-player'));
-  sky.querySelector('.ember').append(party.querySelector('.last-spark'));
   const end=document.createElement('section');
   end.id='last-scene';
   end.hidden=true;
   end.setAttribute('aria-labelledby','last-line');
-  end.innerHTML='<div><div class="final-date" aria-hidden="true">07 · 01 · 2027</div><p id="last-line">Si volviera a nacer, volvería a querer conocerte&nbsp;<svg aria-hidden="true" class="ink-heart" viewBox="0 0 42 39"><path pathLength="1" d="M19 35C14 29 1 17 4 9C7 1 16 6 19 15C24 0 40 0 38 12C37 20 24 29 17 36"/></svg></p>'+signature+
+  end.innerHTML='<div class="final-card">'+emblem+'<div class="final-date" aria-hidden="true">07 · 01 · 2027</div><p id="last-line"><span>Si volviera a nacer,</span> <span>volvería a querer conocerte&nbsp;<svg aria-hidden="true" class="ink-heart" viewBox="0 0 42 39"><path pathLength="1" d="M19 35C14 29 1 17 4 9C7 1 16 6 19 15C24 0 40 0 38 12C37 20 24 29 17 36"/></svg></span></p>'+signature+
     '</div><nav><button type="button" class="watch-again">Repetir despedida</button><button type="button" class="back-home">Volver a la web</button></nav>';
   scene.append(end);
   const replay=end.querySelector('.watch-again'), back=end.querySelector('.back-home');
   const nav=end.querySelector('nav');
-  let revealButtons;
-  let timer,started=false,leaving=false,savedY=0;
-  let deadline=0,remaining=0;
+  // Keep the intro, the gathering and the signature on one pausable clock.
   const html=document.documentElement;
-  function show(){
+  let timer=0, deadline=0, remaining=0, pending=null;
+  let started=false, leaving=false, savedY=0;
+  function clearStage(){
     clearTimeout(timer);
+    pending=null;
     remaining=0;
-    if(!scene.open || leaving || !end.hidden)return;
+  }
+  function schedule(ms,action){
+    clearTimeout(timer);
+    pending=action;
+    remaining=ms;
+    if(document.hidden){scene.classList.add('held');return;}
+    deadline=performance.now()+ms;
+    timer=setTimeout(()=>{
+      pending=null;
+      if(scene.open && !leaving)action();
+    },ms);
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(!scene.open || leaving)return;
+    scene.classList.toggle('held',document.hidden);
+    if(!pending)return;
+    if(document.hidden){
+      clearTimeout(timer);
+      remaining=Math.max(1,deadline-performance.now());
+    }else schedule(remaining,pending);
+  });
+  function show(){
+    if(!end.hidden)return;
     nav.hidden=true;
     end.hidden=false;
-    revealButtons=setTimeout(()=>{nav.hidden=false;},reduce.matches?0:5400);
     end.setAttribute('open','');
     party.inert=true;
     scene.classList.add('signed');
     end.tabIndex=-1;
     end.focus({preventScroll:true});
+    schedule(reduce.matches?0:5600,()=>{nav.hidden=false;});
   }
-  function schedule(ms){
-    clearTimeout(timer);
-    remaining=ms;
-    if(document.hidden)return;
-    deadline=performance.now()+ms;
-    timer=setTimeout(()=>{
-      if(!scene.open || leaving)return;
-      if(started)show();
-      else party.dispatchEvent(new Event('adri-finale'));
-    },ms);
-  }
-  document.addEventListener('visibilitychange',()=>{
-    if(!scene.open || !remaining)return;
-    if(document.hidden){
-      clearTimeout(timer);
-      remaining=Math.max(1,deadline-performance.now());
-      scene.classList.add('held');
-    }else{
-      scene.classList.remove('held');
-      schedule(remaining);
-    }
-  });
   function resetEnd(){
-    clearTimeout(revealButtons);
+    clearStage();
     scene.classList.remove('signed','held');
+    nav.hidden=true;
     end.hidden=true;
     end.removeAttribute('open');
     party.inert=false;
   }
-  function exit(){
+  // Cross through the same dark frame on replay and on return to the inline card.
+  const veil=document.createElement('div');
+  veil.className='cinema-return-veil';
+  veil.setAttribute('aria-hidden','true');
+  function depart(repeat){
     if(leaving || !scene.open)return;
-    clearTimeout(timer);
-    remaining=0;
+    clearStage();
     leaving=true;
-    if(reduce.matches || !scene.animate){scene.close();return;}
+    function finish(animate){
+      if(repeat && !party.hidden){
+        leaving=false;
+        restart();
+        if(animate)scene.animate([{opacity:0},{opacity:1}],{duration:640,easing:'ease-out'});
+      }else{
+        // Cover the native dialog close before the browser restores focus and scroll.
+        if(animate)document.body.append(veil);
+        scene.close();
+      }
+    }
+    if(reduce.matches || !scene.animate){finish(false);return;}
     const fade=scene.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-in',fill:'forwards'});
-    fade.onfinish=()=>{scene.close();fade.cancel();};
+    fade.onfinish=()=>{fade.cancel();finish(true);};
   }
+  function exit(){ depart(false); }
   scene.addEventListener('close',()=>{
-    clearTimeout(timer);
-    remaining=0;
     leaving=false;
     resetEnd();
     html.classList.remove('in-cinema');
@@ -302,6 +333,10 @@
       opener.focus({preventScroll:true});
       inline.scrollIntoView({block:'center',behavior:'instant'});
     }else window.scrollTo({top:savedY,behavior:'instant'});
+    if(veil.isConnected){
+      const fade=veil.animate([{opacity:1},{opacity:0}],{duration:540,easing:'ease-out',fill:'both'});
+      fade.onfinish=()=>{veil.remove();fade.cancel();};
+    }
   });
   scene.addEventListener('cancel',e=>{e.preventDefault();if(!end.hidden && !nav.hidden)exit();});
   scene.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
@@ -315,28 +350,28 @@
   function restart(){
     if(leaving)return;
     resetEnd();
-    if(started)sky.getAnimations({subtree:true}).forEach(anim=>{if(anim.animationName)anim.currentTime=0;});
+    if(party.classList.contains('showing-ending')){
+      // Reset only on replay. A first visit should not force synchronous layout.
+      party.classList.add('reset-ending');
+      party.classList.remove('afterglow','showing-ending');
+      void party.offsetWidth;
+      party.classList.remove('reset-ending');
+    }
     started=false;
-    party.classList.add('reset-ending');
-    party.classList.remove('afterglow','showing-ending');
-    void party.offsetWidth;
-    party.classList.remove('reset-ending');
+    party.dispatchEvent(new Event('sky-ready'));
     scene.focus({preventScroll:true});
     // Draw the six stars and the name while the song starts.
-    schedule(reduce.matches?1600:5600);
+    schedule(reduce.matches?1600:6100,()=>party.dispatchEvent(new Event('adri-finale')));
   }
-  replay.onclick=restart;
+  replay.onclick=()=>depart(true);
   document.addEventListener('adri-final-surprise-opened',()=>{
     if(scene.open)return;
     savedY=scrollY;
 
     document.body.style.setProperty('--cinema-scroll',-savedY+'px');
     html.classList.add('in-cinema');
-    resetEnd();
     if(!inline.hidden)mount(true);
     scene.showModal();
-    scene.tabIndex=-1;
-    scene.focus({preventScroll:true});
     restart();
   });
   party.addEventListener('adri-finale',()=>{
@@ -344,14 +379,14 @@
     started=true;
     if(!scene.open){opener.textContent='✧ Repetir despedida';return;}
     if(leaving)return;
-    party.classList.add('showing-ending');
-    schedule(reduce.matches?4000:13400);
+    party.classList.add('afterglow','showing-ending');
+    schedule(reduce.matches?4000:13400,show);
   });
   new MutationObserver(()=>{
     if(!party.hidden)return;
-    clearTimeout(timer);
+    clearStage();
     started=false;
-    party.classList.remove('showing-ending');
+    party.classList.remove('afterglow','showing-ending');
     if(!inline.hidden)mount(true);
     opener.textContent=original;
     if(scene.open)exit();

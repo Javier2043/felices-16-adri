@@ -3,7 +3,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
   const dialog = byId('pdf-dialog'), pages = byId('letter-pages');
-  const cover = byId('cover'), party = byId('cg-party');
+  const cover = byId('cover');
   const light = () => reduce.matches || root.classList.contains('light-fx');
   if (navigator.connection?.saveData || navigator.deviceMemory <= 2) root.classList.add('light-fx');
   // Pause only looping decorations, never the reader or opening animations.
@@ -26,16 +26,6 @@
     requestAnimationFrame(frame);
   }
   document.addEventListener('adri-envelope-opened', assess, {once:true});
-  function write(el, duration) {
-    if (!el?.animate || reduce.matches) return;
-    // A broad feathered edge lets the ink deepen without slicing the letters.
-    const soft = CSS.supports('mask-image','linear-gradient(black,transparent)');
-    const frames = soft ? ['100% 50%','0% 50%'].map(maskPosition => ({
-      maskImage:'linear-gradient(100deg,#000 30%,rgba(0,0,0,.92) 39%,rgba(0,0,0,.42) 50%,rgba(0,0,0,.12) 63%,rgba(0,0,0,.12) 100%)',
-      maskSize:'360% 100%',maskRepeat:'no-repeat',maskPosition
-    })) : [{opacity:.12},{opacity:1}];
-    return el.animate(frames,{duration,easing:'cubic-bezier(.36,.1,.25,1)'});
-  }
   const digits = new MutationObserver(records => {
     if (light() || cover.hidden || document.hidden || byId('entry-guide').open) return;
     for (const {target} of records) target.animate?.([
@@ -247,42 +237,17 @@
   const changes=new MutationObserver(checkLoading);
   document.querySelectorAll('dialog').forEach(el=>changes.observe(el,{attributes:true,attributeFilter:['open']}));
   document.querySelectorAll('#yt-video,.song-player,#postscript-player').forEach(el=>changes.observe(el,{childList:true}));
-  const wish=party.querySelector(':scope > p:last-child');
-  let finishInk;
-  party.addEventListener('adri-finale',()=>{
-    if(party.classList.contains("afterglow"))return;
-    finishInk?.cancel();
-    party.classList.add('afterglow');
-    if(!reduce.matches && wish?.animate){
-      finishInk=write(wish,4000);
-      finishInk.effect.updateTiming({delay:7850,fill:'backwards'});
-    }
-  });
-  new MutationObserver(()=>{
-    if(party.hidden){
-      finishInk?.cancel();
-      party.classList.remove('afterglow');
-    }
-  }).observe(party,{attributes:true,attributeFilter:['hidden']});
 })();
 
 (() => {
   const q=s=>document.querySelector(s);
-  const panel=q('#revealed'), party=q('#cg-party'), reader=q('#pdf-dialog');
+  const panel=q('#revealed'), reader=q('#pdf-dialog');
   const tracks=[...panel.querySelectorAll('.track')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const mist=document.createElement('span');
   mist.className='sky-glow';
   mist.setAttribute('aria-hidden','true');
   q('#cg-sky').prepend(mist);
-  const last=document.createElement('span');
-  last.className='last-spark';
-  last.setAttribute('aria-hidden','true');
-  party.querySelector('.party-kicker').prepend(last);
-  party.querySelectorAll('.party-star').forEach((el,i)=>{
-    el.style.setProperty('--vanish',((i*17)%30)*.105+'s');
-  });
-
   // One ambient layer follows the current sleeve, including changes between tracks.
   const glow=document.createElement('div');
   glow.className='album-light';

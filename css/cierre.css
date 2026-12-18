@@ -1,7 +1,5 @@
 /* Superficies y controles */
 #fusion-mini{background:linear-gradient(115deg,#fffdfaeb,#fff3e1dc)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
-#playlist .number{position:relative}
-#playlist .heard-mark{position:absolute;top:100%;left:0;width:100%;text-align:center;font:12px system-ui;color:#886426}
 .metal-glint{opacity:0;stroke-dasharray:6 60}
 .song-play,#cg-music{position:relative}
 .play-ring{position:absolute;pointer-events:none;left:calc(50% - 17px);top:calc(50% - 17px);width:34px;height:34px;border-radius:50%;border:1px solid #cda059}

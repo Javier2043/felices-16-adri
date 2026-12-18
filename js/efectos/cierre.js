@@ -96,21 +96,7 @@
       {duration:1250}).onfinish=()=>glow.remove();
   });
 
-  const key='adri:listened:v1';
-  let heard=new Set();
-  try{heard=new Set(JSON.parse(localStorage.getItem(key)||'[]'));}catch{}
-  function heardTrack(t){
-    if(t.querySelector('.heard-mark'))return;
-    const badge=document.createElement('span');
-    badge.className='heard-mark';
-    badge.setAttribute('aria-label','Escuchada');
-    badge.title='Escuchada';
-    badge.textContent='✓';
-    t.querySelector('.number')?.append(badge);
-  }
-  const id=t=>t.querySelector('.cover-art img')?.getAttribute('src');
   for(const t of document.querySelectorAll('#playlist .track')){
-    if(heard.has(id(t)))heardTrack(t);
     const arm=t.querySelector('.arm-wobble path:nth-child(3)');
     if(arm){
       const shade=arm.cloneNode(false);
@@ -125,12 +111,6 @@
       arm.after(reflection);
     }
   }
-  document.addEventListener('playing',e=>{
-    const t=e.target.closest?.('.track');
-    if(!t || !id(t) || heard.has(id(t)))return;
-    heard.add(id(t));heardTrack(t);
-    try{localStorage.setItem(key,JSON.stringify([...heard]));}catch{}
-  },true);
   document.addEventListener('click',e=>{
     if(light())return;
     const play=e.target.closest('.song-play,#cg-music');

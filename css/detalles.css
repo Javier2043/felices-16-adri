@@ -267,7 +267,7 @@ body:has(#entry-guide[open]) #cover .sparkles i{animation-play-state:paused!impo
 }
 #playlist .card-stock img{aspect-ratio:1}
 #playlist .phrase-final.music-highlight .cue-word{color:#744859}
-#playlist .phrase-final.music-highlight .cue-word.sung{color:#451328;text-shadow:0 0 6px #cc8e4844}
+#playlist .phrase-final.music-highlight .cue-word.sung{color:#23151a;text-shadow:0 0 6px #cc8e4844}
 .album-light{position:fixed;inset:0 0 auto;height:62vh;z-index:0;pointer-events:none;opacity:0;mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 71%)}
 .album-light.illuminated{opacity:.105}
 #cg-sky{isolation:isolate}
@@ -292,7 +292,7 @@ body:has(#entry-guide[open]) #cover .sparkles i{animation-play-state:paused!impo
  #letter-pages .book-stage::before{transition:left .46s,right .46s}
  #playlist summary .card-stock{transition:transform .38s ease,scale .2s,filter .2s}
  #playlist summary:active .card-stock{transform:perspective(310px) rotateY(-12deg) rotateX(5deg)}
- #playlist .cue-word{transition:color .28s,text-shadow .32s,background-size .34s ease-out}
+ #playlist .cue-word{transition:color .055s linear,text-shadow .08s linear}
  .album-light{transition:background-color 1.45s ease,opacity 1.15s ease}
  :where(button,.btn,summary):active:not(:disabled){filter:brightness(.93)}
  #constellation.complete:not(.party-mode) :is(#cg-heart,.heart-glint){transform-box:fill-box;transform-origin:center;animation:pulse-line 3.2s 1.9s ease-in-out infinite}
@@ -352,7 +352,7 @@ body #fusion-mini{
  background:linear-gradient(90deg,#d9af6659,#dfb36c8c) left 94%/0 .095em no-repeat;
  -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
-#playlist .phrase-final.music-highlight .cue-word.sung{background-size:100% .095em}
+#playlist .phrase-final.music-highlight .cue-word.sung{background-size:var(--sung-width,100%) .095em}
 .resource-wait.buffering::after{
  content:"";position:absolute;inset:auto 12% 3px;height:2px;background:#ffe4a4;border-radius:4px;
  transform-origin:left;transform:scaleX(var(--buffered,0));
